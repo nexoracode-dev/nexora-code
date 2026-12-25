@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-demo-title="PulseAI Ops — AI Web Application" data-demo-title-ar="نظام بالس — تطبيق ويب ذكي">PulseAI Ops — AI Web Application</title>
+  <meta name="description" content="AI dashboard concept by NEXORA CODE.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <style>
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 22px;
+      display: block;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+    }
+    .feature-card .feature-img {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--obs-elev);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .feature-card .feature-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .feature-card h4 { margin-bottom: 10px; }
+    .feature-card p { color: var(--tx-2); font-size: 0.9rem; }
+    .cmd {
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .cmd-row { display: flex; gap: 10px; margin-bottom: 14px; }
+    .cmd input { flex: 1; background: var(--obs-elev); border: 1px solid var(--border); color: var(--tx-1); padding: 12px 16px; border-radius: 12px; outline: none; }
+    .cmd input:focus { border-color: var(--em); }
+    .cmd-output { background: rgba(0,0,0,0.2); border-radius: 10px; padding: 14px; font-family: ui-monospace, monospace; font-size: 0.9rem; color: var(--em-l); min-height: 48px; }
+    .agents-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    .agent-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; text-align: center; }
+    .agent-card .avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--em); color: var(--on-em); margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; }
+    .agent-card h4 { margin-bottom: 8px; }
+    .agent-card p { color: var(--tx-2); font-size: 0.88rem; }
+    @media (max-width: 768px) {
+      .feature-grid, .agents-grid { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link" data-ar="تخطي إلى المحتوى" data-en="Skip to content">Skip to content</a>
+  <div class="demo-bar">
+    <div class="container demo-bar-inner">
+      <a class="back-link" href="../../index.html#work" data-ar="← العودة إلى نيكسورا" data-en="← Back to NEXORA">← Back to NEXORA</a>
+      <span class="demo-note" data-ar="نموذج ذكاء اصطناعي — نيكسورا كود" data-en="AI SaaS demo — NEXORA CODE">AI SaaS demo — NEXORA CODE</span>
+    </div>
+  </div>
+
+  <header class="site-nav">
+    <div class="container nav-row">
+      <a class="brand" href="#top">PULSE<span class="brand-dot">.</span>AI</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#dash" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a>
+        <a href="#agents" data-en="AI Agents" data-ar="الوكلاء">AI Agents</a>
+        <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="demoLang" type="button">عربي</button>
+        <a class="btn btn-primary" href="#contact" data-en="Start a Project" data-ar="ابدأ مشروعك">Start a Project</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse-dot"></span> <span data-en="AI Web Application" data-ar="تطبيق ويب ذكي">AI Web Application</span></span>
+          <h1>Automate workflows, <em>not people.</em></h1>
+          <p data-en="Command bar, live telemetry, and agent orchestration in one operational dashboard." data-ar="شريط أوامر، مقاييس مباشرة، وتنسيق الوكلاء في لوحة عمليات واحدة.">Command bar, live telemetry, and agent orchestration in one operational dashboard.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#dash" data-en="Open Dashboard" data-ar="افتح لوحة التحكم">Open Dashboard</a>
+            <a class="btn" href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/hero-visual.webp" alt="PulseAI neural network visualization" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dash">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</span>
+          <h2 class="section-title" data-en="Live operations view." data-ar="عرض العمليات مباشرة.">Live operations view.</h2>
+        </div>
+        <div class="dash">
+          <div class="side">
+            <div class="item active" data-en="Overview" data-ar="نظرة عامة">Overview</div>
+            <div class="item" data-en="AI Agents" data-ar="الوكلاء">AI Agents</div>
+            <div class="item" data-en="Workflows" data-ar="التدفقات">Workflows</div>
+            <div class="item" data-en="Analytics" data-ar="التحليلات">Analytics</div>
+          </div>
+          <div class="main">
+            <div class="kpis">
+              <div class="kpi"><strong>98.4%</strong><span data-en="Automated" data-ar="أتمتة">Automated</span></div>
+              <div class="kpi"><strong>1.2s</strong><span data-en="Latency" data-ar="الاستجابة">Latency</span></div>
+              <div class="kpi"><strong>420</strong><span data-en="Daily tasks" data-ar="مهام يومية">Daily tasks</span></div>
+            </div>
+            <div class="panel" style="margin-top:20px">
+              <p style="color:var(--tx-2);margin-bottom:10px" data-en="AI workflow throughput — live" data-ar="معدل تدفق العمل بالذكاء الاصطناعي — مباشر">AI workflow throughput — live</p>
+              <img src="assets/analytics.webp" alt="Analytics chart" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--border);">
+            </div>
+            <div class="cmd" style="margin-top:20px">
+              <div class="cmd-row">
+                <input id="cmd" type="text" placeholder="Summarize leads & schedule follow-ups..." placeholder="لخّص العملاء وجدّل المتابعة..." data-en-ph="Summarize leads & schedule follow-ups..." data-ar-ph="لخّص العملاء وجدّل المتابعة...">
+                <button class="btn btn-primary" id="cmdRun" data-en="Run" data-ar="تشغيل">Run</button>
+              </div>
+              <div class="cmd-output" id="cmdOut" data-en="Ready." data-ar="مستعد.">Ready.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agents">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-en="AI Agents" data-ar="الوكلاء">AI Agents</span>
+          <h2 class="section-title" data-en="Intelligent agent orchestration." data-ar="تنسيق الوكلاء الذكي.">Intelligent agent orchestration.</h2>
+        </div>
+        <div class="agents-grid">
+          <div class="agent-card">
+            <div class="avatar">A</div>
+            <h4>Research Agent</h4>
+            <p data-en="Web research and data synthesis." data-ar="البحث على الويب وتركيب البيانات.">Web research and data synthesis.</p>
+          </div>
+          <div class="agent-card">
+            <div class="avatar">B</div>
+            <h4>Writer Agent</h4>
+            <p data-en="Content creation and copywriting." data-ar="إنشاء المحتوى والكتابة الإبداعية.">Content creation and copywriting.</p>
+          </div>
+          <div class="agent-card">
+            <div class="avatar">C</div>
+            <h4>Analyzer Agent</h4>
+            <p data-en="Data analysis and reporting." data-ar="تحليل البيانات والتقارير.">Data analysis and reporting.</p>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-img"><img src="assets/overview.webp" alt="Overview" loading="lazy"></div>
+            <h4>Unified Overview</h4>
+            <p data-en="Single dashboard for all AI operations." data-ar="لوحة تحكم موحدة لجميع عمليات الذكاء الاصطناعي.">Single dashboard for all AI operations.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-img"><img src="assets/agents.webp" alt="Agents" loading="lazy"></div>
+            <h4>Multi-Agent System</h4>
+            <p data-en="Specialized agents working together." data-ar="وكلاء متخصصون يعملون معاً.">Specialized agents working together.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-img"><img src="assets/workflows.webp" alt="Workflows" loading="lazy"></div>
+            <h4>Automated Workflows</h4>
+            <p data-en="End-to-end process automation." data-ar="أتمتة العمليات من البداية للنهاية.">End-to-end process automation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-en="Contact" data-ar="تواصل">Contact</span>
+          <h2 class="section-title" data-en="Build your AI layer." data-ar="ابنِ طبقة الذكاء الاصطناعي الخاصة بك.">Build your AI layer.</h2>
+        </div>
+        <form id="contactForm" class="card" style="max-width:720px">
+          <div class="form-grid">
+            <div class="field"><label for="name" data-en="Name" data-ar="الاسم">Name</label><input id="name" required placeholder="Your name" data-en-ph="Your name" data-ar-ph="اسمك"></div>
+            <div class="field"><label for="email" data-en="Email" data-ar="البريد">Email</label><input id="email" type="email" required placeholder="you@company.com" data-en-ph="you@company.com" data-ar-ph="بريدك"></div>
+            <div class="field" style="grid-column:1/-1"><label for="brief" data-en="Brief" data-ar="التفاصيل">Brief</label><textarea id="brief" required placeholder="What should we automate?" data-en-ph="What should we automate?" data-ar-ph="ماذا يجب أن نؤتمت؟"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" data-en="Send Inquiry" data-ar="إرسال الطلب">Send Inquiry</button>
+            <a class="btn" id="waLink" href="#" target="_blank" rel="noopener noreferrer" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 NEXORA CODE</span>
+      <span><a href="../../index.html" data-en="NEXORA CODE" data-ar="نيكسورا كود">NEXORA CODE</a></span>
+    </div>
+  </footer>
+
+  <script src="../_shared/demo.js"></script>
+  <script>
+    (function () {
+      const waNum = '966505639904';
+      const waLink = document.getElementById('waLink');
+      const status = document.getElementById('formStatus');
+      const isAr = () => document.documentElement.lang === 'ar';
+      if (waLink) waLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent('Hello NEXORA, I would like to start an AI project.')}`;
+
+      const cmd = document.getElementById('cmd');
+      const cmdRun = document.getElementById('cmdRun');
+      const cmdOut = document.getElementById('cmdOut');
+      const replies = {
+        en: ['Processing your request...', 'Agent assigned.', 'Workflow scheduled.', 'Report ready in the dashboard.'],
+        ar: ['يتم معالجة طلبك...', 'تم تخصيص وكيل.', 'تم جدولة العملية.', 'التقرير جاهز في لوحة التحكم.']
+      };
+      function runCmd() {
+        const text = cmd.value.trim();
+        if (!text) { cmdOut.textContent = isAr() ? 'اكتب أمرًا أولاً.' : 'Type a command first.'; return; }
+        cmdOut.textContent = isAr() ? 'يتم المعالجة...' : 'Processing...';
+        setTimeout(() => {
+          const r = replies[isAr() ? 'ar' : 'en'];
+          cmdOut.textContent = r[Math.floor(Math.random() * r.length)];
+        }, 900);
+      }
+      cmdRun.addEventListener('click', runCmd);
+      cmd.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runCmd(); } });
+
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const brief = document.getElementById('brief').value.trim();
+        if (!name || !email || !brief) { status.textContent = isAr() ? 'يرجى تعبئة الحقول.' : 'Please complete the fields.'; status.classList.add('error'); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = isAr() ? 'بريد غير صحيح.' : 'Invalid email.'; status.classList.add('error'); return; }
+        const body = `Name: ${name}\nEmail: ${email}\n\n${brief}`;
+        window.location.href = `mailto:nxoracode@gmail.com?subject=${encodeURIComponent('NEXORA AI Inquiry')}&body=${encodeURIComponent(body)}`;
+        status.classList.remove('error');
+        status.textContent = isAr() ? 'تم تجهيز الطلب للبريد.' : 'Inquiry prepared for your email client.';
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

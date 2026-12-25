@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-demo-title="VEYRA Essentials — E-Commerce Store" data-demo-title-ar="فيرا — متجر إلكتروني">VEYRA Essentials — E-Commerce Store</title>
+  <meta name="description" content="E-commerce store concept by NEXORA CODE.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <style>
+    .thumb {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--obs-elev);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 22px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link" data-ar="تخطي إلى المحتوى" data-en="Skip to content">Skip to content</a>
+  <div class="demo-bar">
+    <div class="container demo-bar-inner">
+      <a class="back-link" href="../../index.html#work" data-ar="← العودة إلى نيكسورا" data-en="← Back to NEXORA">← Back to NEXORA</a>
+      <span class="demo-note" data-ar="نموذج متجر — نيكسورا كود" data-en="E-commerce demo — NEXORA CODE">E-commerce demo — NEXORA CODE</span>
+    </div>
+  </div>
+
+  <header class="site-nav">
+    <div class="container nav-row">
+      <a class="brand" href="#top">VEYRA<span class="brand-dot">.</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#shop" data-en="Shop" data-ar="المتجر">Shop</a>
+        <a href="#about" data-en="About" data-ar="عنا">About</a>
+        <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="demoLang" type="button">عربي</button>
+        <button class="tray-btn" id="openCart" aria-label="Open cart" data-ar="السلة" data-en="Cart">
+          <svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7a3 3 0 1 1 6 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span id="cartCount">0</span>
+        </button>
+        <a class="btn btn-primary" href="#contact" data-en="Start a Project" data-ar="ابدأ مشروعك">Start a Project</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse-dot"></span> <span data-en="E-Commerce Storefront" data-ar="متجر إلكتروني">E-Commerce Storefront</span></span>
+          <h1>Minimal products, <em>fast checkout.</em></h1>
+          <p data-en="Uncluttered product presentation tuned for mobile-first purchasing and conversion." data-ar="عرض منتجات خفيف وسريع مصمم للشراء من الجوال وزيادة المبيعات.">Uncluttered product presentation tuned for mobile-first purchasing and conversion.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#shop" data-en="Browse Shop" data-ar="تصفّح المتجر">Browse Shop</a>
+            <a class="btn" href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/hero-visual.webp" alt="VEYRA Essentials storefront" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shop">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-en="Catalog" data-ar="الكتالوج">Catalog</span>
+          <h2 class="section-title" data-en="Products" data-ar="المنتجات">Products</h2>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="search" placeholder="Search products..." placeholder="ابحث عن منتج..." data-en-ph="Search products..." data-ar-ph="ابحث عن منتج...">
+          <select id="sort"><option value="default" data-en="Default" data-ar="افتراضي">Default</option><option value="price_asc" data-en="Price low to high" data-ar="السعر من الأقل للأعلى">Price low to high</option><option value="price_desc" data-en="Price high to low" data-ar="السعر من الأعلى للأقل">Price high to low</option></select>
+        </div>
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-en="Contact" data-ar="تواصل">Contact</span>
+          <h2 class="section-title" data-en="Start selling online." data-ar="ابدأ البيع عبر الإنترنت.">Start selling online.</h2>
+        </div>
+        <form id="contactForm" class="card" style="max-width:720px">
+          <div class="form-grid">
+            <div class="field"><label for="name" data-en="Name" data-ar="الاسم">Name</label><input id="name" required placeholder="Your name" data-en-ph="Your name" data-ar-ph="اسمك"></div>
+            <div class="field"><label for="email" data-en="Email" data-ar="البريد">Email</label><input id="email" type="email" required placeholder="you@company.com" data-en-ph="you@company.com" data-ar-ph="بريدك"></div>
+            <div class="field" style="grid-column:1/-1"><label for="brief" data-en="Brief" data-ar="التفاصيل">Brief</label><textarea id="brief" required placeholder="Tell us about your store" data-en-ph="Tell us about your store" data-ar-ph="أخبرنا عن متجرك"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" data-en="Send Inquiry" data-ar="إرسال الطلب">Send Inquiry</button>
+            <a class="btn" id="waLink" href="#" target="_blank" rel="noopener noreferrer" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-head">
+      <span data-en="Your cart" data-ar="سلتك">Your cart</span>
+      <button class="btn" id="closeCart" data-en="Close" data-ar="إغلاق">Close</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty" data-en="Your cart is empty." data-ar="سلتك فارغة.">Your cart is empty.</p>
+    </div>
+    <div class="cart-foot">
+      <div class="cart-total"><span data-en="Total" data-ar="الإجمالي">Total</span><strong id="cartTotal">0</strong> <small style="color:var(--tx-2)">SAR</small></div>
+      <button class="btn btn-primary" id="checkoutBtn" data-en="Checkout" data-ar="الدفع">Checkout</button>
+      <p class="cart-empty" id="cartMsg" style="margin-top:6px;font-size:0.8rem"></p>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 NEXORA CODE</span>
+      <span><a href="../../index.html" data-en="NEXORA CODE" data-ar="نيكسورا كود">NEXORA CODE</a></span>
+    </div>
+  </footer>
+
+  <script src="../_shared/demo.js"></script>
+  <script>
+    (function () {
+      const waNum = '966505639904';
+      const waLink = document.getElementById('waLink');
+      const status = document.getElementById('formStatus');
+      const isAr = () => document.documentElement.lang === 'ar';
+      if (waLink) waLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent('Hello NEXORA, I would like to start an e-commerce store project.')}`;
+
+      const products = [
+        { id: 'jacket', title: { en: 'Obsidian Jacket', ar: 'جاكيت أوبسيديان' }, price: 490, img: 'assets/jacket.webp' },
+        { id: 'chrono', title: { en: 'Minimal Chrono', ar: 'ساعة كرونو بسيطة' }, price: 680, img: 'assets/chrono.webp' },
+        { id: 'pack', title: { en: 'Carbon Pack', ar: 'حقيبة كربون' }, price: 360, img: 'assets/pack.webp' },
+        { id: 'tee', title: { en: 'Essential Tee', ar: 'تيشيرت أساسي' }, price: 120, img: 'assets/tee.webp' },
+        { id: 'hoodie', title: { en: 'Heavy Hoodie', ar: 'هودي ثقيل' }, price: 220, img: 'assets/hoodie.webp' },
+        { id: 'cap', title: { en: 'Logo Cap', ar: 'براند كابس' }, price: 95, img: 'assets/cap.webp' }
+      ];
+      const cart = [];
+      const elProducts = document.getElementById('products');
+      const elCount = document.getElementById('cartCount');
+      const elTotal = document.getElementById('cartTotal');
+      const elItems = document.getElementById('cartItems');
+      const elDrawer = document.getElementById('cartDrawer');
+      const elMsg = document.getElementById('cartMsg');
+
+      function t(key) { return isAr() ? key.ar : key.en; }
+
+      function renderProducts() {
+        elProducts.innerHTML = products.map(p => `
+          <article class="product">
+            <div class="thumb"><img src="${p.img}" alt="${t(p.title)}" loading="lazy"></div>
+            <div class="body">
+              <h3>${t(p.title)}</h3>
+              <span class="price">${p.price} SAR</span>
+              <button class="btn btn-primary add" data-id="${p.id}" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
+            </div>
+          </article>
+        `).join('');
+      }
+      function renderCart() {
+        elCount.textContent = String(cart.reduce((s, i) => s + i.qty, 0));
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        elTotal.textContent = total.toLocaleString();
+        if (!cart.length) {
+          elItems.innerHTML = '<p class="cart-empty" data-en="Your cart is empty." data-ar="سلتك فارغة.">Your cart is empty.</p>';
+          return;
+        }
+        elItems.innerHTML = cart.map((i, idx) => `
+          <div class="cart-item">
+            <div>${t(i.title)} × <strong>${i.qty}</strong></div>
+            <span>${(i.price * i.qty).toLocaleString()} SAR</span>
+            <button class="btn" data-rem="${idx}" data-en="Remove" data-ar="إزالة">×</button>
+          </div>
+        `).join('');
+      }
+      function openCart() { elDrawer.classList.add('open'); elDrawer.setAttribute('aria-hidden', 'false'); }
+      function closeCart() { elDrawer.classList.remove('open'); elDrawer.setAttribute('aria-hidden', 'true'); }
+
+      elProducts.addEventListener('click', (e) => {
+        const btn = e.target.closest('.add');
+        if (!btn) return;
+        const p = products.find(x => x.id === btn.dataset.id);
+        const exist = cart.find(x => x.id === p.id);
+        if (exist) exist.qty += 1; else cart.push({ ...p, qty: 1 });
+        renderCart(); openCart();
+      });
+      elItems.addEventListener('click', (e) => {
+        const rem = e.target.closest('[data-rem]');
+        if (!rem) return;
+        cart.splice(Number(rem.dataset.rem), 1);
+        renderCart();
+      });
+      document.getElementById('openCart').addEventListener('click', openCart);
+      document.getElementById('closeCart').addEventListener('click', closeCart);
+
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      checkoutBtn.addEventListener('click', () => {
+        if (!cart.length) { elMsg.textContent = isAr() ? 'السلة فارغة.' : 'Cart is empty.'; return; }
+        const lines = cart.map(i => `- ${t(i.title)} ×${i.qty} = ${(i.price * i.qty).toLocaleString()} SAR`).join('\n');
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        window.open(`https://wa.me/${waNum}?text=${encodeURIComponent('VEYRA Order:\n' + lines + '\nTotal: ' + total.toLocaleString() + ' SAR')}`, '_blank', 'noopener,noreferrer');
+        elMsg.textContent = isAr() ? 'تم فتح واتساب للدفع.' : 'WhatsApp opened for payment.';
+        cart.length = 0; renderCart(); closeCart();
+      });
+
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const brief = document.getElementById('brief').value.trim();
+        if (!name || !email || !brief) { status.textContent = isAr() ? 'يرجى تعبئة الحقول.' : 'Please complete the fields.'; status.classList.add('error'); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = isAr() ? 'بريد غير صحيح.' : 'Invalid email.'; status.classList.add('error'); return; }
+        const body = `Name: ${name}\nEmail: ${email}\n\n${brief}`;
+        window.location.href = `mailto:nxoracode@gmail.com?subject=${encodeURIComponent('NEXORA E-commerce Inquiry')}&body=${encodeURIComponent(body)}`;
+        status.classList.remove('error');
+        status.textContent = isAr() ? 'تم تجهيز الطلب للبريد.' : 'Inquiry prepared for your email client.';
+        form.reset();
+      });
+
+      renderProducts(); renderCart();
+    })();
+  </script>
+</body>
+</html>

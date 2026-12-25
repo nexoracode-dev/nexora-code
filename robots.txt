@@ -1,0 +1,8 @@
+# NEXORA CODE — robots.txt
+# GitHub Pages project site: https://YOUR_USERNAME.github.io/nexora-code/
+# Replace YOUR_USERNAME before production. No custom domain is configured yet.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://YOUR_USERNAME.github.io/nexora-code/sitemap.xml

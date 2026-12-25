@@ -1,0 +1,23 @@
+# GitHub Pages / static project ignore
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs / temp
+*.log
+tmp/
+temp/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# OS junk
+*.bak
+*.tmp

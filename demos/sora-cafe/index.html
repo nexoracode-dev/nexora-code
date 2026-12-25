@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سورا للقهوة المختصة — جدة | نموذج حي من نيكسورا</title>
+  <meta name="description" content="نموذج حي لموقع مقهى ومحمصة قهوة مختصة في جدة من تصميم استوديو نيكسورا الرقمي.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#hero" class="skip-link" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
+  <!-- Animated Roasted Coffee Beans Layer -->
+  <div class="beans-layer" id="beansLayer" aria-hidden="true"></div>
+  <div class="warm-vignette" aria-hidden="true"></div>
+
+  <!-- Subtle Demo Bar (Back to NEXORA) -->
+  <div class="demo-bar">
+    <div class="container demo-bar-inner">
+      <a href="../../index.html#work" class="back-link">
+        <span class="back-arrow" aria-hidden="true">←</span>
+        <span data-ar="العودة إلى نيكسورا" data-en="Back to NEXORA">العودة إلى نيكسورا</span>
+      </a>
+      <span class="demo-note" data-ar="نموذج حي لقطاع الكافيهات — تصميم نيكسورا" data-en="Live Hospitality Demo — Crafted by NEXORA">نموذج حي لقطاع الكافيهات — تصميم نيكسورا</span>
+    </div>
+  </div>
+
+  <!-- Cafe Header -->
+  <header class="cafe-nav" id="cafeNav">
+    <div class="container nav-row">
+      <a href="#hero" class="cafe-brand">
+        <span class="cafe-emblem" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <ellipse cx="16" cy="16" rx="11" ry="14" transform="rotate(-22 16 16)" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12.5 5.5c4 5.5-2 11.5 3 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="cafe-word" data-ar="سورا." data-en="SORA.">سورا.</span>
+      </a>
+
+      <nav class="cafe-links">
+        <a href="#menu" data-ar="المنيو" data-en="Menu">المنيو</a>
+        <a href="#reserve" data-ar="حجز طاولة" data-en="Reserve">حجز طاولة</a>
+        <a href="#visit" data-ar="الموقع" data-en="Visit Us">الموقع</a>
+      </nav>
+
+      <div class="cafe-actions">
+        <button type="button" class="cafe-lang" id="cafeLang">EN</button>
+        <button type="button" class="tray-btn" id="openTrayBtn">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7a3 3 0 1 1 6 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span data-ar="الطلب" data-en="Tray">الطلب</span>
+          <span class="tray-count" id="trayCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Atmospheric Hero with Floating Beans & Steam -->
+    <section class="cafe-hero" id="hero">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="roast-pill reveal-in">
+            <span class="roast-dot" aria-hidden="true"></span>
+            <span data-ar="محمصة ومقهى مختص · جدة" data-en="Specialty Coffee Roastery · Jeddah">محمصة ومقهى مختص · جدة</span>
+          </div>
+
+          <h1 class="cafe-h1 reveal-in" style="--delay: 80ms">
+            <span data-ar="قهوة محمّصة يومياً" data-en="Daily Roasted">قهوة محمّصة يومياً</span>
+            <span class="caramel-line" data-ar="بنكهة جدة الهادئة." data-en="Crafted Slowly.">بنكهة جدة الهادئة.</span>
+          </h1>
+
+          <p class="cafe-lead reveal-in" style="--delay: 160ms" data-ar="حبات بن مختارة من إثيوبيا وكولومبيا، تُطحن وتُحضّر أمامك لحظة بلحظة. تصفّح المنيو التفاعلي بالأسعار والسعرات والأحجام، أو احجز طاولتك مباشرة." data-en="Single-origin beans roasted in small batches and brewed to order. Explore our interactive menu with live sizes, calories, and Jeddah pricing, or reserve your table.">
+            حبات بن مختارة من إثيوبيا وكولومبيا، تُطحن وتُحضّر أمامك لحظة بلحظة. تصفّح المنيو التفاعلي بالأسعار والسعرات والأحجام، أو احجز طاولتك مباشرة.
+          </p>
+
+          <div class="hero-btns reveal-in" style="--delay: 240ms">
+            <a href="#menu" class="btn-cafe btn-caramel">
+              <span data-ar="تصفّح المنيو" data-en="Explore Menu">تصفّح المنيو</span>
+            </a>
+            <a href="#reserve" class="btn-cafe btn-outline-warm" data-ar="احجز طاولة" data-en="Reserve a Table">احجز طاولة</a>
+          </div>
+
+          <div class="hero-notes reveal-in" style="--delay: 320ms">
+            <div>
+              <strong data-ar="٧ ص – ١ ص" data-en="7 AM – 1 AM">٧ ص – ١ ص</strong>
+              <small data-ar="يومياً في حي الروضة" data-en="Daily · Al Rawdah">يومياً في حي الروضة</small>
+            </div>
+            <div>
+              <strong data-ar="٨٨+ نقطة" data-en="88+ Score">٨٨+ نقطة</strong>
+              <small data-ar="تقييم البن المختص" data-en="Specialty Grade Beans">تقييم البن المختص</small>
+            </div>
+            <div>
+              <strong data-ar="٣ أحجام" data-en="3 Sizes">٣ أحجام</strong>
+              <small data-ar="أسعار وسعرات واضحة" data-en="Clear Prices &amp; Calories">أسعار وسعرات واضحة</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-in" style="--delay: 180ms">
+          <div class="espresso-frame">
+            <!-- Rising Steam Animation -->
+            <video class="hero-video" autoplay muted loop playsinline poster="assets/hero-espresso.jpg">
+              <source src="assets/hero-espresso.webm" type="video/webm">
+              <source src="assets/hero-espresso.mp4" type="video/mp4">
+              <img src="assets/hero-espresso.jpg" alt="Freshly poured specialty espresso with roasted beans">
+            </video>
+          <div class="steam-wrap" aria-hidden="true">
+              <span class="steam s1"></span>
+              <span class="steam s2"></span>
+              <span class="steam s3"></span>
+            </div>
+            <div class="roast-badge">
+              <small data-ar="تحميص اليوم" data-en="TODAY'S ROAST">تحميص اليوم</small>
+              <strong data-ar="إثيوبيا قوجي · حلاوة كراميل وتوت" data-en="Ethiopia Guji · Caramel &amp; Berry">إثيوبيا قوجي · حلاوة كراميل وتوت</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cafe Menu -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="menu-head">
+          <div>
+            <span class="kicker" data-ar="قائمة المشروبات والحلى" data-en="THE CURATED MENU">قائمة المشروبات والحلى</span>
+            <h2 class="section-h2" data-ar="اختر مشروبك وحجمك المفضل." data-en="Pick your brew, size, and roast.">اختر مشروبك وحجمك المفضل.</h2>
+          </div>
+          <p class="menu-hint" data-ar="اضغط على الحجم (صغير · وسط · كبير) لتحديث السعر والسعرات الحرارية تلقائياً." data-ar-note="" data-en="Tap any size (S · M · L) to see live pricing and calories update automatically.">
+            اضغط على الحجم (صغير · وسط · كبير) لتحديث السعر والسعرات الحرارية تلقائياً.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar" id="filterBar" role="tablist">
+          <button type="button" class="filter-chip active" data-cat="all" data-ar="الكل" data-en="All">الكل</button>
+          <button type="button" class="filter-chip" data-cat="hot" data-ar="قهوة ساخنة" data-en="Hot Coffee">قهوة ساخنة</button>
+          <button type="button" class="filter-chip" data-cat="cold" data-ar="قهوة باردة" data-en="Iced &amp; Cold">قهوة باردة</button>
+          <button type="button" class="filter-chip" data-cat="filter" data-ar="القهوة المقطّرة" data-en="Pour-Over">القهوة المقطّرة</button>
+          <button type="button" class="filter-chip" data-cat="dessert" data-ar="الحلى" data-en="Desserts">الحلى</button>
+        </div>
+
+        <!-- Menu Cards Grid (rendered by app.js) -->
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Table Reservation Demo -->
+    <section class="reserve-section" id="reserve">
+      <div class="container">
+        <div class="reserve-card">
+          <div class="reserve-copy">
+            <span class="kicker" data-ar="حجز الطاولات" data-en="TABLE RESERVATION">حجز الطاولات</span>
+            <h2 class="section-h2" data-ar="احجز جلستك في سورا." data-en="Reserve your corner at SORA.">احجز جلستك في سورا.</h2>
+            <p data-ar="جلسات هادئة للعمل أو القهوة المسائية في فرع حي الروضة بجدة." data-en="Quiet seating for morning work or evening pours in Al Rawdah, Jeddah.">جلسات هادئة للعمل أو القهوة المسائية في فرع حي الروضة بجدة.</p>
+          </div>
+
+          <form class="reserve-form" id="reserveForm">
+            <div class="res-grid">
+              <div class="res-field">
+                <label for="resName" data-ar="الاسم" data-en="Name">الاسم</label>
+                <input id="resName" type="text" required placeholder="اسمك" data-ar-ph="اسمك" data-en-ph="Your name">
+              </div>
+              <div class="res-field">
+                <label for="resGuests" data-ar="عدد الأشخاص" data-en="Guests">عدد الأشخاص</label>
+                <select id="resGuests">
+                  <option value="1" data-ar="شخص واحد" data-en="1 Guest">شخص واحد</option>
+                  <option value="2" selected data-ar="شخصان" data-en="2 Guests">شخصان</option>
+                  <option value="4" data-ar="٤ أشخاص" data-en="4 Guests">٤ أشخاص</option>
+                  <option value="6" data-ar="٦ أشخاص" data-en="6 Guests">٦ أشخاص</option>
+                </select>
+              </div>
+              <div class="res-field">
+                <label for="resTime" data-ar="الوقت" data-en="Time">الوقت</label>
+                <select id="resTime">
+                  <option value="5:30 PM" data-ar="٥:٣٠ مساءً" data-en="5:30 PM">٥:٣٠ مساءً</option>
+                  <option value="7:30 PM" data-ar="٧:٣٠ مساءً" data-en="7:30 PM">٧:٣٠ مساءً</option>
+                  <option value="9:00 PM" selected data-ar="٩:٠٠ مساءً" data-en="9:00 PM">٩:٠٠ مساءً</option>
+                  <option value="10:30 PM" data-ar="١٠:٣٠ مساءً" data-en="10:30 PM">١٠:٣٠ مساءً</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn-cafe btn-caramel" data-ar="تأكيد حجز الطاولة" data-en="Confirm Table">تأكيد حجز الطاولة</button>
+            <p class="res-msg" id="resMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit / Jeddah Footer -->
+    <footer class="cafe-footer" id="visit">
+      <div class="container footer-grid">
+        <div>
+          <span class="cafe-word" data-ar="سورا." data-en="SORA.">سورا.</span>
+          <p class="foot-sub" data-ar="حي الروضة · شارع الأمير سلطان · جدة، المملكة العربية السعودية" data-en="Al Rawdah · Prince Sultan Rd · Jeddah, Saudi Arabia">حي الروضة · شارع الأمير سلطان · جدة، المملكة العربية السعودية</p>
+        </div>
+        <div class="foot-meta">
+          <p data-ar="ساعات العمل: يومياً من ٧ صباحاً حتى ١ صباحاً" data-en="Open daily: 7:00 AM – 1:00 AM">ساعات العمل: يومياً من ٧ صباحاً حتى ١ صباحاً</p>
+          <p class="foot-credit">
+            <span data-ar="نموذج موقع مقهى تجريبي من تصميم" data-en="Interactive cafe concept designed by">نموذج موقع مقهى تجريبي من تصميم</span>
+            <a href="../../index.html" data-ar="استوديو نيكسورا الرقمي" data-en="NEXORA Digital Studio">استوديو نيكسورا الرقمي</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Order Tray Drawer -->
+  <aside class="tray-drawer" id="trayDrawer" aria-hidden="true">
+    <div class="tray-backdrop" id="trayBackdrop"></div>
+    <div class="tray-panel">
+      <div class="tray-head">
+        <h3 data-ar="طلبك من سورا" data-en="Your SORA Tray">طلبك من سورا</h3>
+        <button type="button" class="tray-close" id="closeTrayBtn" aria-label="Close">×</button>
+      </div>
+      <div class="tray-items" id="trayItems"></div>
+      <div class="tray-foot">
+        <div class="tray-totals">
+          <div><span data-ar="إجمالي السعرات" data-en="Total Calories">إجمالي السعرات</span><strong id="trayCals">0</strong></div>
+          <div><span data-ar="الإجمالي" data-en="Total">الإجمالي</span><strong id="trayTotal">0</strong></div>
+        </div>
+        <button type="button" class="btn-cafe btn-caramel tray-submit" id="submitTrayBtn" data-ar="إرسال طلب تجريبي" data-en="Place Demo Order">إرسال طلب تجريبي</button>
+        <p class="tray-msg" id="trayMsg"></p>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NEXORA CODE sitemap
+     GitHub Pages project site base: https://YOUR_USERNAME.github.io/nexora-code/
+     Replace YOUR_USERNAME before indexing. Do not ship a domain that does not exist.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://YOUR_USERNAME.github.io/nexora-code/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
