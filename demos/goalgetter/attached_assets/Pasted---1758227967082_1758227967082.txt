@@ -1,0 +1,249 @@
+تمام — خذ “برومبت” واحد جاهز تنسخه لأي نموذج ذكاء اصطناعي مولِّد للكود، وهو بيعرف يطلع لك الواجهة كاملة متوافقة مع مشروعك الحالي. لا تغيّر شي في النص غير لو تبغى تفاصيل إضافية 👇
+
+---
+
+## البرومبت (انسخه كما هو)
+
+أريدك تبني لي واجهة React + TypeScript لمشروعي القائم. هذه مواصفات إلزامية دقيقة يجب الالتزام بها حرفيًا:
+
+### 1) التقنية والقيود
+
+* البيئة: **Vite + React + TypeScript**.
+* التنسيق: **Tailwind CSS v3.4** فقط (بدون مكتبات UI جاهزة، وبدون أي إعدادات Tailwind إضافية).
+* لا تُعدّل أي إعدادات موجودة لدي (tailwind.config.js / postcss.config.js / index.css). استخدمها كما هي.
+* إدارة البيانات: **TanStack Query (React Query)** و **axios**.
+* التوجيه: **React Router v6**.
+* التخزين: توكن JWT داخل localStorage باسم `token`.
+* ملف البيئة: استخدم `import.meta.env.VITE_API_URL` كـ baseURL للـ API.
+* الاتجاه: استخدم RTL عندما لغة الواجهة "ar" و LTR عندما "en".
+
+### 2) i18n موجود جاهز عندي – استخدمه كما هو
+
+* لدي ملف: `client/src/lib/i18n.ts` وفيه:
+
+  * `LanguageContext`, `languages`, `translations`, و type `TranslationKey`.
+* لدي hook: `client/src/hooks/useLanguage.tsx` يُرجع `{ currentLanguage, setLanguage, t }`.
+* استخدم `t("key.path")` لكل النصوص. لا تكتب نصوص ثابتة داخل JSX.
+* وفّر مفتاح تبديل اللغة في الهيدر: زر يبدّل بين **AR/EN** ويستدعي `setLanguage`.
+
+### 3) نماذج البيانات (طابق هذه الأشكال حرفيًا)
+
+```ts
+// Users
+type Role = "volunteer" | "admin";
+type User = {
+  id: number;
+  username: string;
+  role: Role;
+  name?: string;
+  email?: string;
+  university?: string;
+  createdAt: string; // ISO
+};
+type InsertUser = {
+  username: string;
+  password: string;
+  role?: Role; // default volunteer
+  name?: string;
+  email?: string;
+  university?: string;
+};
+
+// Volunteers
+type Volunteer = {
+  id: number;
+  userId: number;
+  major?: string;
+  year?: number;
+  phone?: string;
+};
+type InsertVolunteer = Omit<Volunteer, "id">;
+
+// Opportunities
+type Opportunity = {
+  id: number;
+  title: string;
+  description?: string;
+  organization?: string;
+  startDate: string; // ISO
+  endDate?: string;  // ISO
+};
+type InsertOpportunity = Omit<Opportunity, "id">;
+
+// Applications
+type ApplicationStatus = "pending" | "accepted" | "rejected";
+type Application = {
+  id: number;
+  volunteerId: number;
+  opportunityId: number;
+  status: ApplicationStatus;
+  appliedAt: string; // ISO
+};
+type InsertApplication = Omit<Application, "id" | "appliedAt"> & { status?: ApplicationStatus };
+
+// Hour Logs
+type HourLog = {
+  id: number;
+  volunteerId: number;
+  hours: number;
+  date: string; // ISO
+};
+type InsertHourLog = Omit<HourLog, "id">;
+
+// Certificates
+type Certificate = {
+  id: number;
+  volunteerId: number;
+  title: string;
+  issuedAt: string; // ISO
+};
+type InsertCertificate = Omit<Certificate, "id" | "issuedAt"> & { issuedAt?: string };
+```
+
+### 4) REST API (اربط الصفحات بهذه المسارات)
+
+* **Users**
+
+  * `POST /api/users` body: `InsertUser` → returns `User`
+  * `GET /api/users/:id` → returns `User`
+* **Volunteers**
+
+  * `GET /api/volunteers` → `Volunteer[]`
+  * `GET /api/volunteers/:id` → `Volunteer`
+  * `POST /api/volunteers` → `Volunteer`
+  * `PUT /api/volunteers/:id` → `Volunteer`
+  * `DELETE /api/volunteers/:id` → 204
+* **Opportunities**
+
+  * `GET /api/opportunities` → `Opportunity[]`
+  * `GET /api/opportunities/:id` → `Opportunity`
+  * `POST /api/opportunities` (يتطلب Admin + Bearer token) → `Opportunity`
+  * `PUT /api/opportunities/:id` (Admin) → `Opportunity`
+  * `DELETE /api/opportunities/:id` (Admin) → 204
+* **Applications**
+
+  * `GET /api/applications` → `Application[]`
+  * `POST /api/applications` → `Application`
+* **Hour Logs**
+
+  * `GET /api/hourlogs` → `HourLog[]`
+  * `POST /api/hourlogs` → `HourLog`
+* **Certificates**
+
+  * `GET /api/certificates` → `Certificate[]`
+  * `POST /api/certificates` → `Certificate`
+
+> المصادقة: أريد axios interceptor يقرأ التوكن من localStorage ويضيف Header:
+> `Authorization: Bearer <token>`. صفحات **إنشاء/تعديل/حذف الفرص** يجب منعها لغير الـ Admin.
+
+### 5) الصفحات والمكوّنات المطلوبة
+
+#### التخطيط العام
+
+* **Layout**:
+
+  * Navbar ثابت يحتوي:
+
+    * شعار (نص VolunteerLink)
+    * زر تغيير اللغة AR/EN (يستدعي `setLanguage`)
+    * (اختياري) زر تسجيل خروج يزيل `token`
+  * يدعم RTL/LTR حسب `currentLanguage.code`.
+* **ProtectedRoute**: استخدم مكوّني الحالي أو أنشئ واحد يقرأ `token` من localStorage؛ لو مافيه يوجّه `/login`.
+
+#### الصفحات
+
+1. **Login** `/login`
+
+   * نموذج حقول (username, password) + زر دخول.
+   * عند النجاح خزّن `token` و`role` في localStorage واذهب إلى `/dashboard`.
+   * (إذا API تسجيل الدخول غير متوفر، اجعل الطلب وهميًَّا لكن اترك الدالة قابلة للتبديل بسهولة).
+
+2. **Dashboard** `/dashboard`
+
+   * بطاقات إحصاءات بسيطة (عدد المتطوعين، الفرص، الطلبات، الساعات) بجلب سريع من الـ endpoints.
+   * جدول آخر 5 طلبات + آخر 5 ساعات.
+
+3. **Opportunities**
+
+   * **List** `/opportunities`: جدول ببحث/تصفية وPagination (عمود: العنوان، المنظمة، التواريخ) + عرض/تحرير/حذف للـ Admin فقط.
+   * **Create** `/opportunities/new`: نموذج `InsertOpportunity` مع Validation.
+   * **View** `/opportunities/:id`: عرض التفاصيل وزر “قدّم كمتطوّع” ينشئ `Application` إذا كان المستخدم متطوّعًا.
+
+4. **Volunteers**
+
+   * **List** `/volunteers` (Admin): جدول + فتح التفاصيل.
+   * **Create/Edit** (Admin): نموذج `InsertVolunteer`.
+
+5. **Applications**
+
+   * **List** `/applications`: جدول الطلبات (الحالة قابلة للتغيير للـ Admin)، الفلترة بالحالة.
+
+6. **Hour Logs**
+
+   * **List** `/hours`: جدول ساعات المتطوع (يعرض فقط سجلات المستخدم إن كان متطوّعًا – أو الكل للـ Admin).
+   * **Create**: نموذج بسيط (volunteerId لو Admin، غير ذلك يملأ تلقائيًا).
+
+7. **Certificates**
+
+   * **List** `/certificates`: جدول
+   * **Create** `/certificates/new`: نموذج إصدار شهادة لمتطوّع.
+
+> كل الجداول: استخدم Tailwind فقط (بدون مكتبات طرف ثالث)، مع عناوين مترجمة عبر `t()`.
+
+### 6) الهيكل المطلوب للملفات
+
+* `src/api/client.ts` — تهيئة axios + interceptors + baseURL من `VITE_API_URL`.
+* `src/api/{users,volunteers,opportunities,applications,hourlogs,certificates}.ts`
+
+  * دوال CRUD Typed تُستخدم داخل React Query.
+* `src/routes.tsx` — تعريف Routes واستخدام `ProtectedRoute`.
+* `src/pages/...` — الصفحات المذكورة أعلاه.
+* `src/components/...` — عناصر مشتركة (Table, FormField, PageHeader, Loader, EmptyState, ConfirmDialog).
+* لا تعدّل `main.tsx` إلا لإضافة `<BrowserRouter>` إذا لم يكن موجودًا.
+* لا تُنشئ أو تُعدّل ملفات config أو CSS خارج استعمال Tailwind الافتراضي.
+
+### 7) الـ UX والتنسيق
+
+* عناصر تتبع نظام الألوان الموجود في `index.css` (variables).
+* أزرار رئيسية: خلفية `bg-primary` ونص `text-primary-foreground`.
+* البطاقات: `rounded-2xl border p-6 shadow-sm`.
+* الحقول: `rounded-lg border px-3 py-2 focus:ring-2 focus:ring-primary/40 outline-none`.
+* استخدم `container/max-w-5xl` و `px-4` و `py-10` لتباعد مريح.
+* دعم كامل لـ RTL/LTR (اعتمد على `dir` في الـ root بناءً على اللغة).
+
+### 8) إدارة الصلاحيات
+
+* خزّن `role` في localStorage (admin/volunteer) بعد تسجيل الدخول.
+* أي صفحة إنشاء/تعديل/حذف فرص يجب أن تتحقق من أن الدور Admin (وإلا اعرض رسالة عدم سماح).
+* أزرار الواجهات يجب أن تختفي تلقائيًا للمستخدم غير المصرّح.
+
+### 9) الترجمة — أمثلة مفاتيح استخدمها
+
+أضف هذه المفاتيح (إن احتجت، افترض وجودها في ملف i18n عندي):
+
+```
+nav.dashboard, nav.opportunities, nav.volunteers, nav.applications, nav.hours, nav.certificates
+actions.save, actions.cancel, actions.delete, actions.edit, actions.create, actions.apply
+form.title, form.description, form.organization, form.startDate, form.endDate
+table.noData, table.search, table.status, status.pending, status.accepted, status.rejected
+auth.login, auth.logout, auth.username, auth.password
+```
+
+### 10) ما أريده في المخرجات
+
+* كود كامل جاهز يُلصق في مجلد `client/src/…` مع مسارات الملفات.
+* كل دالة API مرفقة بتواقيع Typed.
+* كل صفحة موثقة في رأس الملف (ما تفعله وكيف تُستدعى).
+* لا تستخدم أي تبعيات إضافية غير: react-router-dom, @tanstack/react-query, axios، (Tailwind موجود عندي).
+
+**أنتج كل الملفات الضرورية مباشرة مع محتواها (كود)، واذكر مكان كل ملف داخل المشروع.**
+
+---
+
+## ملاحظات سريعة لك
+
+* بعد ما يعطيك الذكاء الاصطناعي الملفات، انسخها للمسارات نفسها داخل `client/src/…`.
+* لو أعطاك صفحة Login وهمية، ما عليك—نربطها لاحقًا مع endpoint تسجيل الدخول عندك.
+* أي نص ثابت استبدله بـ `t("…")`، وإن ظهرت مفاتيح ناقصة، أضفها في `i18n.ts`.
+
+لو تبغى، أقدر أستقبل المخرجات اللي يعطيك إياها وأكيّفها فورًا على مشروعك الحالي 👍

@@ -1,0 +1,307 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(210 25% 7.8431%);
+  --card: hsl(180 6.6667% 97.0588%);
+  --card-foreground: hsl(210 25% 7.8431%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(210 25% 7.8431%);
+  --primary: hsl(203.8863 88.2845% 53.1373%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(210 25% 7.8431%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(240 1.9608% 90%);
+  --muted-foreground: hsl(210 25% 7.8431%);
+  --accent: hsl(211.5789 51.3514% 92.7451%);
+  --accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+  --destructive: hsl(356.3033 90.5579% 54.3137%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(201.4286 30.4348% 90.9804%);
+  --input: hsl(200 23.0769% 97.4510%);
+  --ring: hsl(202.8169 89.1213% 53.1373%);
+  --chart-1: hsl(203.8863 88.2845% 53.1373%);
+  --chart-2: hsl(159.7826 100% 36.0784%);
+  --chart-3: hsl(42.0290 92.8251% 56.2745%);
+  --chart-4: hsl(147.1429 78.5047% 41.9608%);
+  --chart-5: hsl(341.4894 75.2000% 50.9804%);
+  --sidebar: hsl(180 6.6667% 97.0588%);
+  --sidebar-foreground: hsl(210 25% 7.8431%);
+  --sidebar-primary: hsl(203.8863 88.2845% 53.1373%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(211.5789 51.3514% 92.7451%);
+  --sidebar-accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+  --sidebar-border: hsl(205.0000 25.0000% 90.5882%);
+  --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+  --font-sans: Open Sans, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 1.3rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(200 6.6667% 91.1765%);
+  --card: hsl(228 9.8039% 10%);
+  --card-foreground: hsl(0 0% 85.0980%);
+  --popover: hsl(0 0% 0%);
+  --popover-foreground: hsl(200 6.6667% 91.1765%);
+  --primary: hsl(203.7736 87.6033% 52.5490%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(195.0000 15.3846% 94.9020%);
+  --secondary-foreground: hsl(210 25% 7.8431%);
+  --muted: hsl(0 0% 9.4118%);
+  --muted-foreground: hsl(210 3.3898% 46.2745%);
+  --accent: hsl(205.7143 70% 7.8431%);
+  --accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+  --destructive: hsl(356.3033 90.5579% 54.3137%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(210 5.2632% 14.9020%);
+  --input: hsl(207.6923 27.6596% 18.4314%);
+  --ring: hsl(202.8169 89.1213% 53.1373%);
+  --chart-1: hsl(203.8863 88.2845% 53.1373%);
+  --chart-2: hsl(159.7826 100% 36.0784%);
+  --chart-3: hsl(42.0290 92.8251% 56.2745%);
+  --chart-4: hsl(147.1429 78.5047% 41.9608%);
+  --chart-5: hsl(341.4894 75.2000% 50.9804%);
+  --sidebar: hsl(228 9.8039% 10%);
+  --sidebar-foreground: hsl(0 0% 85.0980%);
+  --sidebar-primary: hsl(202.8169 89.1213% 53.1373%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(205.7143 70% 7.8431%);
+  --sidebar-accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+  --sidebar-border: hsl(205.7143 15.7895% 26.0784%);
+  --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+  --font-sans: Open Sans, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 1.3rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+}
+
+/* Student Theme - Vibrant and Modern */
+.student-theme {
+  --background: hsl(215 100% 99%);
+  --foreground: hsl(220 25% 15%);
+  --card: hsl(215 100% 97%);
+  --card-foreground: hsl(220 25% 15%);
+  --popover: hsl(215 100% 99%);
+  --popover-foreground: hsl(220 25% 15%);
+  --primary: hsl(210 98% 56%); /* Modern blue #3B82F6 */
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(159 67% 52%); /* Fresh green #10B981 */
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(215 50% 95%);
+  --muted-foreground: hsl(220 15% 45%);
+  --accent: hsl(258 89% 66%); /* Vibrant purple #8B5CF6 */
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(215 25% 88%);
+  --input: hsl(215 50% 96%);
+  --ring: hsl(210 98% 56%);
+  --chart-1: hsl(210 98% 56%); /* Blue */
+  --chart-2: hsl(159 67% 52%); /* Green */
+  --chart-3: hsl(188 86% 53%); /* Cyan #06B6D4 */
+  --chart-4: hsl(258 89% 66%); /* Purple */
+  --chart-5: hsl(285 85% 68%); /* Light purple #A855F7 */
+  --sidebar: linear-gradient(135deg, hsl(215 100% 97%) 0%, hsl(210 98% 98%) 100%);
+  --sidebar-foreground: hsl(220 25% 15%);
+  --sidebar-primary: hsl(210 98% 56%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(215 50% 95%);
+  --sidebar-accent-foreground: hsl(210 98% 56%);
+  --sidebar-border: hsl(215 25% 88%);
+  --sidebar-ring: hsl(210 98% 56%);
+}
+
+/* Student Theme Dark Mode */
+.student-theme.dark {
+  --background: hsl(220 27% 4%);
+  --foreground: hsl(215 20% 95%);
+  --card: hsl(220 25% 8%);
+  --card-foreground: hsl(215 15% 90%);
+  --popover: hsl(220 27% 4%);
+  --popover-foreground: hsl(215 20% 95%);
+  --primary: hsl(210 98% 65%); /* Brighter blue for dark mode */
+  --primary-foreground: hsl(220 27% 4%);
+  --secondary: hsl(159 67% 58%); /* Brighter green for dark mode */
+  --secondary-foreground: hsl(220 27% 4%);
+  --muted: hsl(220 15% 12%);
+  --muted-foreground: hsl(215 10% 60%);
+  --accent: hsl(258 89% 72%); /* Brighter purple for dark mode */
+  --accent-foreground: hsl(220 27% 4%);
+  --destructive: hsl(0 84% 65%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(220 15% 15%);
+  --input: hsl(220 20% 10%);
+  --ring: hsl(210 98% 65%);
+  --chart-1: hsl(210 98% 65%);
+  --chart-2: hsl(159 67% 58%);
+  --chart-3: hsl(188 86% 60%);
+  --chart-4: hsl(258 89% 72%);
+  --chart-5: hsl(285 85% 75%);
+  --sidebar: hsl(220 25% 8%);
+  --sidebar-foreground: hsl(215 15% 90%);
+  --sidebar-primary: hsl(210 98% 65%);
+  --sidebar-primary-foreground: hsl(220 27% 4%);
+  --sidebar-accent: hsl(220 15% 12%);
+  --sidebar-accent-foreground: hsl(210 98% 65%);
+  --sidebar-border: hsl(220 15% 15%);
+  --sidebar-ring: hsl(210 98% 65%);
+}
+
+/* Enhanced gradients and animations for student theme */
+.student-theme .student-gradient-bg {
+  background: linear-gradient(135deg, 
+    hsl(210 98% 56% / 0.05) 0%, 
+    hsl(188 86% 53% / 0.05) 50%, 
+    hsl(258 89% 66% / 0.05) 100%);
+}
+
+.student-theme .student-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.student-theme .student-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px hsl(210 98% 56% / 0.15);
+}
+
+.student-theme .student-primary-gradient {
+  background: linear-gradient(135deg, hsl(210 98% 56%) 0%, hsl(188 86% 53%) 100%);
+}
+
+.student-theme .student-accent-gradient {
+  background: linear-gradient(135deg, hsl(258 89% 66%) 0%, hsl(285 85% 68%) 100%);
+}
+
+/* Admin Theme - Professional and Authoritative */
+.admin-theme {
+  --background: hsl(210 20% 98%);
+  --foreground: hsl(210 22% 22%);
+  --card: hsl(210 20% 99%);
+  --card-foreground: hsl(210 22% 22%);
+  --popover: hsl(210 20% 98%);
+  --popover-foreground: hsl(210 22% 22%);
+  --primary: hsl(214 88% 27%); /* Deep professional blue #1E3A8A */
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(210 22% 27%); /* Rich charcoal #374151 */
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(215 16% 92%);
+  --muted-foreground: hsl(215 16% 47%);
+  --accent: hsl(43 96% 56%); /* Gold accent #F59E0B */
+  --accent-foreground: hsl(210 22% 22%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(214 20% 88%);
+  --input: hsl(210 20% 96%);
+  --ring: hsl(214 88% 27%);
+  --chart-1: hsl(214 88% 27%); /* Deep blue */
+  --chart-2: hsl(215 16% 47%); /* Gray */
+  --chart-3: hsl(43 96% 56%); /* Gold */
+  --chart-4: hsl(32 95% 44%); /* Darker gold #D97706 */
+  --chart-5: hsl(220 26% 14%); /* Dark slate */
+  --sidebar: hsl(210 20% 99%);
+  --sidebar-foreground: hsl(210 22% 22%);
+  --sidebar-primary: hsl(214 88% 27%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(215 16% 92%);
+  --sidebar-accent-foreground: hsl(214 88% 27%);
+  --sidebar-border: hsl(214 20% 88%);
+  --sidebar-ring: hsl(214 88% 27%);
+}
+
+/* Admin Theme Dark Mode */
+.admin-theme.dark {
+  --background: hsl(220 26% 6%);
+  --foreground: hsl(210 20% 98%);
+  --card: hsl(220 26% 8%);
+  --card-foreground: hsl(210 20% 90%);
+  --popover: hsl(220 26% 6%);
+  --popover-foreground: hsl(210 20% 98%);
+  --primary: hsl(214 88% 40%); /* Brighter blue for dark mode #1E40AF */
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(215 16% 47%); /* Lighter gray for dark mode */
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(220 26% 12%);
+  --muted-foreground: hsl(215 16% 60%);
+  --accent: hsl(43 96% 56%); /* Gold accent remains vibrant #F59E0B */
+  --accent-foreground: hsl(220 26% 6%);
+  --destructive: hsl(0 84% 65%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(220 26% 15%);
+  --input: hsl(220 26% 10%);
+  --ring: hsl(214 88% 40%);
+  --chart-1: hsl(214 88% 40%);
+  --chart-2: hsl(215 16% 60%);
+  --chart-3: hsl(43 96% 56%);
+  --chart-4: hsl(32 95% 50%);
+  --chart-5: hsl(210 20% 70%);
+  --sidebar: hsl(220 26% 8%);
+  --sidebar-foreground: hsl(210 20% 90%);
+  --sidebar-primary: hsl(214 88% 40%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(220 26% 12%);
+  --sidebar-accent-foreground: hsl(214 88% 40%);
+  --sidebar-border: hsl(220 26% 15%);
+  --sidebar-ring: hsl(214 88% 40%);
+}
+
+/* Enhanced professional styling for admin theme */
+.admin-theme .admin-gradient-bg {
+  background: linear-gradient(135deg, 
+    hsl(214 88% 27% / 0.03) 0%, 
+    hsl(43 96% 56% / 0.02) 50%, 
+    hsl(210 22% 27% / 0.03) 100%);
+}
+
+.admin-theme .admin-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.admin-theme .admin-card-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px hsl(214 88% 27% / 0.12);
+}
+
+.admin-theme .admin-primary-gradient {
+  background: linear-gradient(135deg, hsl(214 88% 27%) 0%, hsl(220 26% 14%) 100%);
+}
+
+.admin-theme .admin-accent-gradient {
+  background: linear-gradient(135deg, hsl(43 96% 56%) 0%, hsl(32 95% 44%) 100%);
+}
+
+.admin-theme .admin-header-gradient {
+  background: linear-gradient(135deg, hsl(214 88% 27%) 0%, hsl(214 88% 40%) 100%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
