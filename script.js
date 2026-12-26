@@ -6,7 +6,7 @@
   'use strict';
 
   const WHATSAPP_NUMBER = '966505639904';
-  const FORM_SPREE_ENDPOINT = ''; // Replace with your Formspree endpoint, e.g. 'https://formspree.io/f/xxxxxxx'
+  const FORM_SUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/nxoracode@gmail.com';
   const html = document.documentElement;
   const navbar = document.getElementById('navbar');
   const navLinks = document.getElementById('navLinks');
@@ -281,11 +281,67 @@
     const lang = currentLang;
     const t = (obj) => (obj ? obj[lang] || obj.en : '');
 
-    projectsGrid.innerHTML = window.NEXORA_PROJECTS.map((p) => {
+    projectsGrid.innerHTML = window.NEXORA_PROJECTS.filter((p) => !p.hiddenFromHome).map((p) => {
       const caseLabel = lang === 'ar' ? 'دراسة الحالة' : 'View Case Study';
       const liveLabel = lang === 'ar' ? 'معاينة حية ↗' : 'Live Demo ↗';
+
+      if (p.featured) {
+        const featuredEyebrow = lang === 'ar' ? 'المشروع الاستعراضي الرئيسي' : 'FEATURED SHOWCASE PROJECT';
+        const featuredLiveLabel = lang === 'ar' ? 'تجربة الموقع الحي ↗' : 'Launch Live Demo ↗';
+        const featuredCaseLabel = lang === 'ar' ? 'استعراض دراسة الحالة' : 'Explore Case Study';
+        const gallery = Array.isArray(p.featuredGallery) && p.featuredGallery.length
+          ? p.featuredGallery
+          : [{ src: p.images.desktop, label: { en: 'Desktop', ar: 'الكمبيوتر' }, isMobile: false }];
+        const highlights = (p.featuredHighlights && p.featuredHighlights[lang]) || [];
+
+        return `
+          <article class="portfolio-card is-featured" data-featured-project="${p.id}">
+            <div class="featured-visual-col">
+              <a href="${p.liveUrl || `case-study.html?project=${p.id}`}" class="portfolio-media featured-main-media" ${p.liveUrl ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${t(p.name)}">
+                <img src="${gallery[0].src}" alt="${t(p.name)} preview" class="featured-main-img" loading="eager">
+                <span class="demo-badge featured-pill">${t(p.badge)}</span>
+              </a>
+              ${gallery.length > 1 ? `
+                <div class="featured-thumbs" role="tablist" aria-label="${lang === 'ar' ? 'معاينة شاشات المشروع' : 'Project screens preview'}">
+                  ${gallery.map((g, idx) => `
+                    <button type="button" class="featured-thumb${idx === 0 ? ' active' : ''}" data-src="${g.src}" data-mobile="${g.isMobile ? '1' : '0'}" aria-selected="${idx === 0 ? 'true' : 'false'}">
+                      <span class="ft-img-wrap${g.isMobile ? ' is-mobile' : ''}">
+                        <img src="${g.src}" alt="${t(g.label)}" loading="lazy">
+                      </span>
+                      <span class="ft-label">${t(g.label)}</span>
+                    </button>
+                  `).join('')}
+                </div>` : ''}
+            </div>
+
+            <div class="portfolio-body">
+              <div class="featured-kicker-row">
+                <span class="featured-kicker"><span class="kicker-dot" aria-hidden="true"></span>${featuredEyebrow}</span>
+                <span class="portfolio-status">${t(p.status)}</span>
+              </div>
+              <div class="featured-title-group">
+                <span class="project-cat">${t(p.category)}</span>
+                <h3>${t(p.name)}</h3>
+                <p class="featured-subtitle">${t(p.subtitle)}</p>
+              </div>
+              <p class="portfolio-desc">${t(p.shortDesc)}</p>
+              ${highlights.length ? `
+                <ul class="featured-highlights">
+                  ${highlights.map((h) => `<li><span class="fh-check" aria-hidden="true">✓</span><span>${h}</span></li>`).join('')}
+                </ul>` : ''}
+              <div class="portfolio-tech">
+                ${p.tech.map((item) => `<span class="tech-pill">${item}</span>`).join('')}
+              </div>
+              <div class="portfolio-actions featured-actions">
+                ${p.liveUrl ? `<a href="${p.liveUrl}" class="btn btn-primary magnetic" target="_blank" rel="noopener noreferrer">${featuredLiveLabel}</a>` : ''}
+                <a href="case-study.html?project=${p.id}" class="btn btn-ghost magnetic">${featuredCaseLabel}</a>
+              </div>
+            </div>
+          </article>`;
+      }
+
       return `
-        <article class="portfolio-card${p.featured ? ' is-featured' : ''}">
+        <article class="portfolio-card">
           <a href="case-study.html?project=${p.id}" class="portfolio-media" aria-label="${t(p.name)}">
             <img src="${p.images.desktop}" alt="${t(p.name)} preview" loading="lazy">
             <span class="demo-badge${p.isActualProject ? ' is-actual' : ''}">${t(p.badge)}</span>
@@ -307,6 +363,25 @@
           </div>
         </article>`;
     }).join('');
+
+    // Wire interactive screenshot thumbnails inside Featured Project card
+    projectsGrid.querySelectorAll('.featured-thumb').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.portfolio-card.is-featured');
+        const mainImg = card && card.querySelector('.featured-main-img');
+        const mainWrap = card && card.querySelector('.featured-main-media');
+        if (!mainImg || !mainWrap) return;
+        const nextSrc = btn.dataset.src;
+        const isMobileShot = btn.dataset.mobile === '1';
+        mainImg.src = nextSrc;
+        mainWrap.classList.toggle('is-mobile-preview', isMobileShot);
+        card.querySelectorAll('.featured-thumb').forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+      });
+    });
   }
 
   /* ---------------- Pure Bilingual Switching (EN <-> AR) ---------------- */
@@ -343,7 +418,12 @@
 
   if (langToggle) {
     langToggle.addEventListener('click', () => {
+      const savedScrollY = window.scrollY;
       applyLanguage(currentLang === 'en' ? 'ar' : 'en');
+      window.scrollTo({ top: savedScrollY, behavior: 'auto' });
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: savedScrollY, behavior: 'auto' });
+      });
     });
   }
 
@@ -375,11 +455,11 @@
       // Smooth wave: 154° (Emerald) -> 188° (Cyan) -> 216° (Electric Blue) -> 262° (Violet)
       const hue = 154 + wave * 108;
 
-      // Boost lightness in blue/violet range (205°–275°) so buttons & labels stay vivid & crisp!
-      const blueFactor = Math.max(0, Math.min(1, (hue - 195) / 65));
-      const baseL = 42 + blueFactor * 20;      // 42% (emerald) -> 62% (bright indigo/violet)
+      // Boost lightness in blue/violet range (190°–275°) & switch to crisp white text on blue/violet
+      const blueFactor = Math.max(0, Math.min(1, (hue - 188) / 65));
+      const baseL = 44 + blueFactor * 14;      // 44% (emerald) -> 58% (vivid blue/violet)
       const brightL = 58 + blueFactor * 16;    // 58% -> 74% (always crisp on obsidian)
-      const onEm = hue > 218 ? '#ffffff' : '#03120c';
+      const onEm = hue > 188 ? '#ffffff' : '#03120c';
 
       const rootStyle = document.documentElement.style;
       rootStyle.setProperty('--accent-h', hue.toFixed(1));
@@ -561,107 +641,140 @@
   function getBriefValues() {
     const serviceSelect = document.getElementById('serviceType');
     const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+    const budgetSelect = document.getElementById('clientBudget');
+    const budgetOpt = budgetSelect && budgetSelect.options[budgetSelect.selectedIndex];
+    const timelineSelect = document.getElementById('clientTimeline');
+    const timelineOpt = timelineSelect && timelineSelect.options[timelineSelect.selectedIndex];
     return {
       name: document.getElementById('clientName').value.trim(),
       email: document.getElementById('clientEmail').value.trim(),
       service: selectedOption ? selectedOption.textContent.trim() : serviceSelect.value,
       company: document.getElementById('companyName').value.trim(),
+      budget: budgetSelect && budgetSelect.value ? (budgetOpt ? budgetOpt.textContent.trim() : budgetSelect.value) : '',
+      timeline: timelineSelect && timelineSelect.value ? (timelineOpt ? timelineOpt.textContent.trim() : timelineSelect.value) : '',
       brief: document.getElementById('projectBrief').value.trim()
     };
   }
 
-  function setStatus(message, isError = false) {
+  function clearInvalidFields() {
+    if (!form) return;
+    form.querySelectorAll('.field.is-invalid').forEach((f) => f.classList.remove('is-invalid'));
+  }
+
+  function markInvalid(id) {
+    const el = document.getElementById(id);
+    const field = el && el.closest('.field');
+    if (field) field.classList.add('is-invalid');
+  }
+
+  if (form) {
+    form.querySelectorAll('input, select, textarea').forEach((el) => {
+      el.addEventListener('input', () => {
+        const field = el.closest('.field');
+        if (field) field.classList.remove('is-invalid');
+      });
+    });
+  }
+
+  function setStatus(message, state = 'info') {
     if (!formStatus) return;
     formStatus.textContent = message;
-    formStatus.classList.toggle('error', isError);
+    formStatus.classList.toggle('error', state === true || state === 'error');
+    formStatus.classList.toggle('success', state === 'success');
   }
 
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearInvalidFields();
       const vals = getBriefValues();
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!vals.name || !vals.email || !vals.brief) {
+        if (!vals.name) markInvalid('clientName');
+        if (!vals.email) markInvalid('clientEmail');
+        if (!vals.brief) markInvalid('projectBrief');
         setStatus(
           currentLang === 'ar'
-            ? 'يرجى تعبئة الاسم والبريد الإلكتروني وتفاصيل المشروع.'
-            : 'Please complete your name, email address, and project brief.',
-          true
+            ? 'يرجى تعبئة الحقول المطلوبة: الاسم، البريد الإلكتروني، وتفاصيل المشروع.'
+            : 'Please complete the required fields: name, email address, and project brief.',
+          'error'
         );
         return;
       }
       if (!emailPattern.test(vals.email)) {
+        markInvalid('clientEmail');
         setStatus(
           currentLang === 'ar' ? 'يرجى إدخال بريد إلكتروني صحيح.' : 'Please enter a valid email address.',
-          true
-        );
-        return;
-      }
-
-      if (!FORM_SPREE_ENDPOINT) {
-        setStatus(
-          currentLang === 'ar'
-            ? 'خدمة البريد غير مُعدة بعد. استخدم واتساب أو تواصل معنا مباشرة.'
-            : 'Email service is not configured yet. Please use WhatsApp or contact us directly.',
-          true
+          'error'
         );
         return;
       }
 
       const submitBtn = form.querySelector('.form-submit');
+      const submitSpan = submitBtn && submitBtn.querySelector('span');
+      const prevBtnText = submitSpan ? submitSpan.textContent : '';
       if (submitBtn) submitBtn.disabled = true;
+      if (submitSpan) {
+        submitSpan.textContent = currentLang === 'ar' ? 'جاري الإرسال...' : 'Sending...';
+      }
       try {
-        const res = await fetch(FORM_SPREE_ENDPOINT, {
+        const res = await fetch(FORM_SUBMIT_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             name: vals.name,
             email: vals.email,
+            _replyto: vals.email,
+            _subject: `NEXORA CODE — New Inquiry: ${vals.service} (${vals.name})`,
+            _template: 'table',
+            _captcha: 'false',
             service: vals.service,
-            company: vals.company,
+            company: vals.company || '—',
+            budget: vals.budget || (currentLang === 'ar' ? 'لم تتحدد بعد' : 'Not decided yet'),
+            timeline: vals.timeline || (currentLang === 'ar' ? 'مرن' : 'Flexible'),
             message: vals.brief
           })
         });
-        if (!res.ok) throw new Error('Form submission failed');
+        const data = await res.json().catch(() => ({}));
+        const ok = res.ok && (data.success === true || data.success === 'true' || Object.keys(data).length === 0);
+        if (!ok) throw new Error(data.message || 'Form submission failed');
         setStatus(
           currentLang === 'ar'
-            ? 'تم إرسال طلبك بنجاح وسنرد عليك قريباً.'
-            : 'Your inquiry was sent successfully. We will reply shortly.'
+            ? 'تم استلام طلب مشروعك بنجاح! سنراجع التفاصيل ونرد عليك قريباً.'
+            : 'Your project inquiry was sent successfully! We will review and reply shortly.',
+          'success'
         );
         form.reset();
       } catch (err) {
         setStatus(
           currentLang === 'ar'
-            ? 'فشل إرسال الطلب. حاول مرة أخرى أو استخدم واتساب.'
-            : 'Failed to send your inquiry. Please try again or use WhatsApp.',
-          true
+            ? 'تعذر إرسال الطلب حالياً. يمكنك المحاولة مجدداً أو الإرسال مباشرة عبر واتساب.'
+            : 'Could not send your inquiry right now. Please try again or send directly via WhatsApp.',
+          'error'
         );
       } finally {
         if (submitBtn) submitBtn.disabled = false;
+        if (submitSpan) {
+          submitSpan.textContent = prevBtnText || (currentLang === 'ar' ? 'إرسال طلب المشروع' : 'Submit Inquiry');
+        }
       }
     });
   }
 
   if (sendWaBtn) {
     sendWaBtn.addEventListener('click', () => {
+      clearInvalidFields();
       const vals = getBriefValues();
 
-      if (!vals.name) {
+      if (!vals.name || !vals.brief) {
+        if (!vals.name) markInvalid('clientName');
+        if (!vals.brief) markInvalid('projectBrief');
         setStatus(
           currentLang === 'ar'
-            ? 'يرجى إدخال الاسم لإرسال الطلب عبر واتساب.'
-            : 'Please enter your name to send the inquiry via WhatsApp.',
-          true
-        );
-        return;
-      }
-      if (!vals.brief) {
-        setStatus(
-          currentLang === 'ar'
-            ? 'يرجى كتابة تفاصيل الطلب أو الرسالة.'
-            : 'Please write your project details or message.',
-          true
+            ? 'يرجى كتابة الاسم وتفاصيل المشروع لإرسال الطلب عبر واتساب.'
+            : 'Please enter your name and project details to send via WhatsApp.',
+          'error'
         );
         return;
       }
@@ -674,6 +787,8 @@
               vals.company ? `العلامة/الشركة: ${vals.company}` : null,
               vals.email ? `البريد: ${vals.email}` : null,
               `الخدمة: ${vals.service}`,
+              vals.budget ? `الميزانية التقديرية: ${vals.budget}` : null,
+              vals.timeline ? `موعد البدء المتوقع: ${vals.timeline}` : null,
               `التفاصيل: ${vals.brief}`
             ]
           : [
@@ -682,11 +797,19 @@
               vals.company ? `Brand/Company: ${vals.company}` : null,
               vals.email ? `Email: ${vals.email}` : null,
               `Service: ${vals.service}`,
+              vals.budget ? `Estimated Budget: ${vals.budget}` : null,
+              vals.timeline ? `Expected Start: ${vals.timeline}` : null,
               `Brief: ${vals.brief}`
             ];
 
-      const text = encodeURIComponent(lines.filter(Boolean).join('\n'));
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener,noreferrer');
+      const waUrl = `https://wa.me/966505639904?text=${encodeURIComponent(lines.filter(Boolean).join('\n'))}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      setStatus(
+        currentLang === 'ar'
+          ? 'تم تجهيز رسالتك وفتح واتساب — أرسل الرسالة هناك وسنرد عليك فوراً.'
+          : 'Your message is ready in WhatsApp — hit send there and we will reply shortly.',
+        'success'
+      );
     });
   }
 })();

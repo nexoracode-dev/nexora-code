@@ -85,8 +85,44 @@
           <a href="#csGallery" class="btn btn-ghost btn-lg magnetic" data-en="View Screenshots" data-ar="عرض لقطات الشاشة">View Screenshots</a>
         </div>
 
-        <div class="case-hero-preview reveal">
+        <div class="case-hero-preview reveal" id="csHeroPreview">
+          <div class="preview-chrome" id="csHeroChrome" hidden aria-hidden="true">
+            <span class="pc-dots"><i></i><i></i><i></i></span>
+            <span class="pc-url" id="csHeroUrl">nexora.studio/demos/nova-finance</span>
+            <span class="pc-tag" data-en="LIVE PREVIEW" data-ar="معاينة حية">LIVE PREVIEW</span>
+          </div>
           <img id="csHeroImg" src="" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- 1b. Optional Live Video Showcase (shown only when project.videoShowcase exists) -->
+    <section class="case-section case-video-sec" id="csVideoSec" hidden>
+      <div class="container">
+        <div class="case-sec-head reveal">
+          <span class="section-tag" data-en="MOTION SHOWCASE" data-ar="عرض الحركة الحية">MOTION SHOWCASE</span>
+          <h2 class="section-title" id="csVideoTitle" data-en="Live Application Recording" data-ar="تسجيل حي لحركة التطبيق">Live Application Recording</h2>
+          <p class="case-sec-sub" id="csVideoSub"></p>
+        </div>
+
+        <div class="video-stage reveal">
+          <div class="video-bezel">
+            <div class="preview-chrome" aria-hidden="true">
+              <span class="pc-dots"><i></i><i></i><i></i></span>
+              <span class="pc-url" id="csVideoUrl">nova-finance · interactive recording</span>
+              <span class="pc-tag" data-en="ACTUAL APP" data-ar="تسجيل حقيقي">ACTUAL APP</span>
+            </div>
+            <video id="csShowcaseVideo" controls muted loop playsinline preload="metadata" poster="">
+              <source id="csShowcaseSrc" src="" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-meta-row">
+            <p class="video-note" id="csVideoNote"></p>
+            <button type="button" class="audio-pill" id="csAudioToggle" hidden aria-pressed="false">
+              <span id="csAudioIcon" aria-hidden="true">🔇</span>
+              <span id="csAudioLabel" data-en="Unmute Ambient Audio" data-ar="تشغيل الموسيقى الهادئة">Unmute Ambient Audio</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -159,6 +195,17 @@
         </div>
 
         <div class="stack-grid" id="csStack"></div>
+      </div>
+    </section>
+
+    <!-- 6b. Optional Visual User Journey (shown only when project.journeySteps exists) -->
+    <section class="case-section case-section-alt" id="csJourneySec" hidden>
+      <div class="container">
+        <div class="case-sec-head reveal">
+          <span class="section-tag" data-en="USER JOURNEY" data-ar="رحلة المستخدم">USER JOURNEY</span>
+          <h2 class="section-title" id="csJourneyTitle" data-en="Receipt Scanning Workflow" data-ar="رحلة مسح الفاتورة خطوة بخطوة">Receipt Scanning Workflow</h2>
+        </div>
+        <div class="journey-grid" id="csJourneyGrid"></div>
       </div>
     </section>
 

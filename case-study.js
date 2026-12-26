@@ -34,6 +34,97 @@
     heroImg.src = project.images.desktop;
     heroImg.alt = `${t(project.name)} desktop preview`;
 
+    const heroPreview = document.getElementById('csHeroPreview');
+    const heroChrome = document.getElementById('csHeroChrome');
+    const heroUrl = document.getElementById('csHeroUrl');
+    if (heroPreview) heroPreview.classList.toggle('is-prominent', Boolean(project.prominentHero));
+    if (heroChrome) heroChrome.hidden = !project.prominentHero;
+    if (heroUrl && project.liveUrl) heroUrl.textContent = `nexora.studio/${project.liveUrl.replace(/\/index\.html$/, '')}`;
+
+    // Optional Live Video Showcase
+    const vidSec = document.getElementById('csVideoSec');
+    const vidEl = document.getElementById('csShowcaseVideo');
+    const vidSrc = document.getElementById('csShowcaseSrc');
+    if (vidSec && vidEl && vidSrc) {
+      if (project.videoShowcase && project.videoShowcase.src) {
+        vidSec.hidden = false;
+        document.getElementById('csVideoTitle').textContent = t(project.videoShowcase.title);
+        document.getElementById('csVideoSub').textContent = t(project.videoShowcase.subtitle);
+        document.getElementById('csVideoNote').textContent = t(project.videoShowcase.note);
+        const vidUrlEl = document.getElementById('csVideoUrl');
+        if (vidUrlEl) vidUrlEl.textContent = `${project.id} · interactive recording`;
+        vidEl.poster = project.videoShowcase.poster || '';
+        if (vidSrc.getAttribute('src') !== project.videoShowcase.src) {
+          vidSrc.src = project.videoShowcase.src;
+          vidEl.load();
+        }
+        const audioBtn = document.getElementById('csAudioToggle');
+        const audioIcon = document.getElementById('csAudioIcon');
+        const audioLbl = document.getElementById('csAudioLabel');
+        if (audioBtn) {
+          if (project.videoShowcase.hasEmbeddedAudio) {
+            audioBtn.hidden = false;
+            const updateAudioUI = (unmuted) => {
+              audioBtn.setAttribute('aria-pressed', String(unmuted));
+              if (audioIcon) audioIcon.textContent = unmuted ? '🔊' : '🔇';
+              if (audioLbl) {
+                audioLbl.textContent = unmuted
+                  ? (lang === 'ar' ? 'كتم الموسيقى' : 'Mute Ambient Audio')
+                  : (lang === 'ar' ? 'تشغيل الموسيقى الهادئة' : 'Unmute Ambient Audio');
+              }
+            };
+            updateAudioUI(!vidEl.muted);
+            if (!audioBtn.dataset.bound) {
+              audioBtn.dataset.bound = '1';
+              audioBtn.addEventListener('click', () => {
+                vidEl.muted = !vidEl.muted;
+                if (!vidEl.muted && vidEl.paused) vidEl.play().catch(() => {});
+                updateAudioUI(!vidEl.muted);
+              });
+              vidEl.addEventListener('volumechange', () => updateAudioUI(!vidEl.muted && vidEl.volume > 0));
+            }
+          } else {
+            audioBtn.hidden = true;
+          }
+        }
+
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReduced) {
+          vidEl.muted = true;
+          const p = vidEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } else {
+          vidEl.removeAttribute('autoplay');
+          vidEl.pause();
+        }
+      } else {
+        vidSec.hidden = true;
+        vidEl.pause();
+      }
+    }
+
+    // Optional Visual User Journey
+    const jSec = document.getElementById('csJourneySec');
+    const jGrid = document.getElementById('csJourneyGrid');
+    if (jSec && jGrid) {
+      if (project.journeySteps && project.journeySteps.length) {
+        jSec.hidden = false;
+        jGrid.innerHTML = project.journeySteps
+          .map(
+            (st, idx) => `
+          <article class="journey-step reveal visible">
+            <span class="js-num">${st.num || `0${idx + 1}`}</span>
+            <h3>${t(st.title)}</h3>
+            <p>${t(st.desc)}</p>
+          </article>`
+          )
+          .join('');
+      } else {
+        jSec.hidden = true;
+        jGrid.innerHTML = '';
+      }
+    }
+
     const liveLinks = [document.getElementById('csHeroLive'), document.getElementById('csFinalLive')];
     liveLinks.forEach((a) => {
       if (!a) return;
@@ -96,6 +187,9 @@
       .join('');
 
     // Gallery
+    const galSec = document.getElementById('csGallery');
+    if (galSec) galSec.classList.toggle('use-device-frames', Boolean(project.useDeviceFrames));
+
     const galD = document.getElementById('csGalDesktop');
     const galM = document.getElementById('csGalMobile');
     const galS = document.getElementById('csGalScreen');
@@ -112,13 +206,16 @@
         galExtra.hidden = false;
         galExtra.innerHTML = project.extraScreens
           .map(
-            (item) => `
-          <figure class="gallery-frame reveal visible">
-            <div class="gallery-img-wrap">
+            (item) => {
+              const isMob = item.device === 'mobile';
+              return `
+          <figure class="gallery-frame${isMob ? ' is-mobile-device' : ' is-desktop-device'} reveal visible">
+            <div class="gallery-img-wrap${isMob ? ' mobile-wrap' : ''}">
               <img src="${item.src}" alt="${t(item.caption)}" loading="lazy">
             </div>
             <figcaption>${t(item.caption)}</figcaption>
-          </figure>`
+          </figure>`;
+            }
           )
           .join('');
       } else {

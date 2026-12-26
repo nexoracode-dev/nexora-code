@@ -433,10 +433,36 @@
               </div>
             </div>
 
+            <div class="form-row">
+              <div class="field">
+                <label for="clientBudget" data-en="Project Budget (Optional)" data-ar="الميزانية التقديرية (اختياري)">Project Budget (Optional)</label>
+                <select id="clientBudget" name="budget">
+                  <option value="" data-en="Not decided yet" data-ar="لم تتحدد بعد">Not decided yet</option>
+                  <option value="Under 1,500 SAR" data-en="Under 1,500 SAR" data-ar="أقل من ١,٥٠٠ ريال">Under 1,500 SAR</option>
+                  <option value="1,500 – 3,500 SAR" data-en="1,500 – 3,500 SAR" data-ar="١,٥٠٠ – ٣,٥٠٠ ريال">1,500 – 3,500 SAR</option>
+                  <option value="3,500 – 7,000 SAR" data-en="3,500 – 7,000 SAR" data-ar="٣,٥٠٠ – ٧,٠٠٠ ريال">3,500 – 7,000 SAR</option>
+                  <option value="7,000+ SAR" data-en="7,000+ SAR" data-ar="أكثر من ٧,٠٠٠ ريال">7,000+ SAR</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="clientTimeline" data-en="Expected Start (Optional)" data-ar="موعد البدء المتوقع (اختياري)">Expected Start (Optional)</label>
+                <select id="clientTimeline" name="timeline">
+                  <option value="" data-en="Flexible / Exploring" data-ar="مرن / مرحلة استكشاف">Flexible / Exploring</option>
+                  <option value="Immediately (this week)" data-en="Immediately (this week)" data-ar="فوراً (هذا الأسبوع)">Immediately (this week)</option>
+                  <option value="Within 2–4 weeks" data-en="Within 2–4 weeks" data-ar="خلال ٢ – ٤ أسابيع">Within 2–4 weeks</option>
+                  <option value="In 1–2 months" data-en="In 1–2 months" data-ar="خلال شهر – شهرين">In 1–2 months</option>
+                </select>
+              </div>
+            </div>
+
             <div class="field">
               <label for="projectBrief" data-en="Project Brief" data-ar="تفاصيل المشروع">Project Brief</label>
               <textarea id="projectBrief" name="brief" rows="4" required placeholder="Tell us about your goals, pages, or target launch date..." data-en-ph="Tell us about your goals, pages, or target launch date..." data-ar-ph="اكتب أهداف مشروعك، المميزات المطلوبة، أو الموعد المتوقع للإطلاق..."></textarea>
             </div>
+
+            <p class="form-note" data-en="Quotes cover design, development, and launch setup; domains and hosting (when needed) are registered directly under the client's name." data-ar="التكلفة تشمل التصميم والتطوير والربط؛ ويُسجّل الدومين والاستضافة (إن وجدت) باسم العميل مباشرة لضمان ملكيته الكاملة.">
+              التكلفة تشمل التصميم والتطوير والربط؛ ويُسجّل الدومين والاستضافة (إن وجدت) باسم العميل مباشرة لضمان ملكيته الكاملة.
+            </p>
 
             <div class="form-actions">
               <button type="submit" class="btn btn-primary btn-lg magnetic form-submit">
