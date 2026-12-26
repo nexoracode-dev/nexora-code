@@ -41,6 +41,7 @@
       </a>
 
       <nav class="cafe-links">
+        <a href="#beans" data-ar="المحاصيل" data-en="Origins">المحاصيل</a>
         <a href="#menu" data-ar="المنيو" data-en="Menu">المنيو</a>
         <a href="#reserve" data-ar="حجز طاولة" data-en="Reserve">حجز طاولة</a>
         <a href="#visit" data-ar="الموقع" data-en="Visit Us">الموقع</a>
@@ -101,13 +102,27 @@
 
         <div class="hero-visual reveal-in" style="--delay: 180ms">
           <div class="espresso-frame">
-            <!-- Rising Steam Animation -->
-            <video class="hero-video" autoplay muted loop playsinline poster="assets/hero-espresso.jpg">
-              <source src="assets/hero-espresso.webm" type="video/webm">
+            <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-espresso.jpg">
               <source src="assets/hero-espresso.mp4" type="video/mp4">
-              <img src="assets/hero-espresso.jpg" alt="Freshly poured specialty espresso with roasted beans">
+              <img class="hero-bg-photo" src="assets/hero-espresso.jpg" alt="Freshly poured specialty espresso with roasted beans">
             </video>
-          <div class="steam-wrap" aria-hidden="true">
+            <div class="espresso-vignette" aria-hidden="true"></div>
+
+            <!-- Live Extraction Pill -->
+            <div class="extraction-pill" aria-hidden="true">
+              <span class="pulse-amber"></span>
+              <span data-ar="استخلاص مباشر · ٩ بار" data-en="LIVE EXTRACTION · 9 BAR">استخلاص مباشر · ٩ بار</span>
+            </div>
+
+            <!-- Floating Roasted Coffee Beans -->
+            <div class="hero-beans" aria-hidden="true">
+              <span class="hbean hb1"></span>
+              <span class="hbean hb2"></span>
+              <span class="hbean hb3"></span>
+            </div>
+
+            <!-- Rising Steam Animation -->
+            <div class="steam-wrap" aria-hidden="true">
               <span class="steam s1"></span>
               <span class="steam s2"></span>
               <span class="steam s3"></span>
@@ -118,6 +133,22 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Single-Origin Coffee Beans Store -->
+    <section class="beans-section" id="beans">
+      <div class="container">
+        <div class="menu-head">
+          <div>
+            <span class="kicker" data-ar="متجر محاصيل البن" data-en="ROASTERY BEANS STORE">متجر محاصيل البن</span>
+            <h2 class="section-h2" data-ar="اشترِ محصولك المفضل بالوزن والطحنة." data-en="Order whole-bean or ground specialty crops.">اشترِ محصولك المفضل بالوزن والطحنة.</h2>
+          </div>
+          <p class="menu-hint" data-ar="محاصيل مختارة بإيحاءات واضحة — اختر الوزن (٢٥٠ جم أو ٥٠٠ جم) واختر حبوب كاملة أو مطحون وأضفها لطلبك." data-en="Curated crops with clear tasting notes — pick your bag weight (250g or 500g) and whole bean or ground.">
+            محاصيل مختارة بإيحاءات واضحة — اختر الوزن (٢٥٠ جم أو ٥٠٠ جم) واختر حبوب كاملة أو مطحون وأضفها لطلبك.
+          </p>
+        </div>
+        <div class="beans-grid" id="beansGrid"></div>
       </div>
     </section>
 
@@ -222,7 +253,8 @@
           <div><span data-ar="إجمالي السعرات" data-en="Total Calories">إجمالي السعرات</span><strong id="trayCals">0</strong></div>
           <div><span data-ar="الإجمالي" data-en="Total">الإجمالي</span><strong id="trayTotal">0</strong></div>
         </div>
-        <button type="button" class="btn-cafe btn-caramel tray-submit" id="submitTrayBtn" data-ar="إرسال طلب تجريبي" data-en="Place Demo Order">إرسال طلب تجريبي</button>
+        <button type="button" class="btn-cafe btn-caramel tray-submit" id="submitTrayBtn" data-ar="إرسال الطلب للكاشير" data-en="Send Order to Cashier">إرسال الطلب للكاشير</button>
+        <p class="tray-hint" data-ar="لا يتطلب دفعاً إلكترونياً — يتم الدفع عند الكاشير." data-en="No online payment required — pay directly at the cashier." style="font-size:0.76rem;color:var(--cocoa);text-align:center;margin-top:8px;">لا يتطلب دفعاً إلكترونياً — يتم الدفع عند الكاشير.</p>
         <p class="tray-msg" id="trayMsg"></p>
       </div>
     </div>

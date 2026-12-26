@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study — NEXORA CODE Digital Studio</title>
+  <meta name="description" content="Detailed case study from NEXORA CODE Digital Studio.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+  <a href="#caseMain" class="skip-link" data-en="Skip to content" data-ar="تخطي إلى المحتوى">Skip to content</a>
+
+  <!-- Dynamic Obsidian Atmosphere (reused from NEXORA) -->
+  <div class="aurora-stage" aria-hidden="true">
+    <div class="aurora-blob blob-a"></div>
+    <div class="aurora-blob blob-b"></div>
+    <div class="aurora-blob blob-c"></div>
+  </div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#top" class="brand" aria-label="NEXORA Home" data-aria-en="NEXORA Home" data-aria-ar="الرئيسية - نيكسورا">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect class="logo-stroke" x="1.5" y="1.5" width="33" height="33" rx="9" fill="#0a0e0d" stroke-width="1.6"/>
+            <path d="M9.5 26V10h4.2l8.6 11.4V10h4.2v16h-4.2l-8.6-11.4V26H9.5z" fill="#F8FAFC"/>
+            <path class="logo-accent" d="M22.3 10h4.2v16h-4.2V10z"/>
+          </svg>
+        </span>
+        <span class="brand-word"><span class="brand-name" data-en="NEXORA CODE" data-ar="نيكسورا كود">NEXORA CODE</span><span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="index.html#services" data-en="Services" data-ar="الخدمات">Services</a>
+        <a href="index.html#work" class="active" data-en="Work" data-ar="الأعمال">Work</a>
+        <a href="index.html#why" data-en="Studio" data-ar="عن الاستوديو">Studio</a>
+        <a href="index.html#process" data-en="Process" data-ar="منهجيتنا">Process</a>
+        <a href="index.html#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">عربي</button>
+        <a href="index.html#contact" class="btn btn-sm btn-primary magnetic nav-cta" data-en="Start a Project" data-ar="ابدأ مشروعك">Start a Project</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="caseMain" class="case-main">
+    <!-- 1. Hero Section -->
+    <section class="case-hero">
+      <div class="container">
+        <a href="index.html#work" class="case-back reveal">
+          <span class="back-arrow" aria-hidden="true">←</span>
+          <span data-en="Back to Projects" data-ar="العودة إلى المشاريع">Back to Projects</span>
+        </a>
+
+        <div class="case-hero-meta reveal">
+          <span class="case-pill" id="csCategory"></span>
+          <span class="case-status" id="csStatus"></span>
+        </div>
+
+        <h1 class="case-title reveal" id="csTitle"></h1>
+        <p class="case-lead reveal" id="csLead"></p>
+
+        <div class="case-hero-actions reveal">
+          <a href="#" id="csHeroLive" class="btn btn-primary btn-lg magnetic" target="_blank" rel="noopener noreferrer">
+            <span data-en="Open Live Demo" data-ar="افتح النموذج الحي">Open Live Demo</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#csGallery" class="btn btn-ghost btn-lg magnetic" data-en="View Screenshots" data-ar="عرض لقطات الشاشة">View Screenshots</a>
+        </div>
+
+        <div class="case-hero-preview reveal">
+          <img id="csHeroImg" src="" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Project Overview -->
+    <section class="case-section">
+      <div class="container">
+        <div class="case-sec-head reveal">
+          <span class="section-tag" data-en="01 / PROJECT OVERVIEW" data-ar="٠١ / نظرة عامة">01 / PROJECT OVERVIEW</span>
+          <h2 class="section-title" data-en="Project Overview" data-ar="نظرة عامة على المشروع">Project Overview</h2>
+        </div>
+
+        <div class="overview-grid">
+          <article class="case-card reveal">
+            <h3 data-en="What it is" data-ar="ما هو المشروع">What it is</h3>
+            <p id="csWhat"></p>
+          </article>
+          <article class="case-card reveal">
+            <h3 data-en="Purpose" data-ar="الهدف">Purpose</h3>
+            <p id="csPurpose"></p>
+          </article>
+          <article class="case-card reveal">
+            <h3 data-en="Target Audience" data-ar="الفئة المستهدفة">Target Audience</h3>
+            <p id="csAudience"></p>
+          </article>
+        </div>
+
+        <div class="honesty-banner reveal" id="csHonestyBox">
+          <strong data-en="Transparency &amp; Scope" data-ar="نطاق التنفيذ والشفافية">Transparency &amp; Scope</strong>
+          <p id="csHonesty"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 & 4. Challenge & Solution -->
+    <section class="case-section case-section-alt">
+      <div class="container challenge-grid">
+        <article class="case-card cs-block reveal">
+          <span class="section-tag" data-en="02 / THE CHALLENGE" data-ar="٠٢ / التحدي">02 / THE CHALLENGE</span>
+          <h2 class="cs-h2" data-en="The Challenge" data-ar="المشكلة والتحدي">The Challenge</h2>
+          <p id="csChallenge"></p>
+        </article>
+
+        <article class="case-card cs-block reveal">
+          <span class="section-tag" data-en="03 / THE SOLUTION" data-ar="٠٣ / الحل">03 / THE SOLUTION</span>
+          <h2 class="cs-h2" data-en="The Solution" data-ar="الحل التصميمي والتقني">The Solution</h2>
+          <p id="csSolution"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Key Features -->
+    <section class="case-section">
+      <div class="container">
+        <div class="case-sec-head reveal">
+          <span class="section-tag" data-en="04 / KEY FEATURES" data-ar="٠٤ / المميزات الرئيسية">04 / KEY FEATURES</span>
+          <h2 class="section-title" data-en="Key Features" data-ar="أبرز المميزات">Key Features</h2>
+        </div>
+
+        <div class="features-grid" id="csFeatures"></div>
+      </div>
+    </section>
+
+    <!-- 6. Technology Stack -->
+    <section class="case-section case-section-alt">
+      <div class="container">
+        <div class="case-sec-head reveal">
+          <span class="section-tag" data-en="05 / TECHNOLOGY STACK" data-ar="٠٥ / التقنيات المستخدمة">05 / TECHNOLOGY STACK</span>
+          <h2 class="section-title" data-en="Technology Stack" data-ar="التقنيات المستخدمة">Technology Stack</h2>
+        </div>
+
+        <div class="stack-grid" id="csStack"></div>
+      </div>
+    </section>
+
+    <!-- 7. Project Gallery -->
+    <section class="case-section" id="csGallery">
+      <div class="container">
+        <div class="case-sec-head reveal">
+          <span class="section-tag" data-en="06 / PROJECT GALLERY" data-ar="٠٦ / معرض الصور">06 / PROJECT GALLERY</span>
+          <h2 class="section-title" data-en="Desktop, Mobile &amp; Interface Screens" data-ar="لقطات الكمبيوتر والجوال والواجهات">Desktop, Mobile &amp; Interface Screens</h2>
+        </div>
+
+        <div class="gallery-layout">
+          <figure class="gallery-frame gallery-desktop reveal">
+            <div class="gallery-img-wrap">
+              <img id="csGalDesktop" src="" alt="" loading="lazy">
+            </div>
+            <figcaption data-en="Desktop Interface (1440×900)" data-ar="واجهة الكمبيوتر (1440×900)">Desktop Interface (1440×900)</figcaption>
+          </figure>
+
+          <figure class="gallery-frame gallery-mobile reveal">
+            <div class="gallery-img-wrap mobile-wrap">
+              <img id="csGalMobile" src="" alt="" loading="lazy">
+            </div>
+            <figcaption data-en="Mobile Responsive View (390×844)" data-ar="واجهة الجوال المتجاوبة (390×844)">Mobile Responsive View (390×844)</figcaption>
+          </figure>
+
+          <figure class="gallery-frame gallery-screen reveal">
+            <div class="gallery-img-wrap">
+              <img id="csGalScreen" src="" alt="" loading="lazy">
+            </div>
+            <figcaption data-en="Key Feature Screen" data-ar="شاشة المميزات الرئيسية">Key Feature Screen</figcaption>
+          </figure>
+        </div>
+
+        <div class="gallery-extra-grid" id="csGalExtra" hidden></div>
+      </div>
+    </section>
+
+    <!-- 8. Final Actions & Next Project -->
+    <section class="case-section case-final">
+      <div class="container">
+        <div class="final-box reveal">
+          <div>
+            <span class="section-tag" data-en="EXPLORE FURTHER" data-ar="استكشف المزيد">EXPLORE FURTHER</span>
+            <h2 class="cs-h2" id="csFinalTitle"></h2>
+          </div>
+          <div class="final-actions">
+            <a href="#" id="csFinalLive" class="btn btn-primary btn-lg magnetic" target="_blank" rel="noopener noreferrer">
+              <span data-en="Live Demo" data-ar="معاينة حية">Live Demo</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#" id="csFinalGithub" class="btn btn-ghost btn-lg magnetic" target="_blank" rel="noopener noreferrer" hidden>
+              <span data-en="GitHub Repository" data-ar="مستودع GitHub">GitHub Repository</span>
+            </a>
+            <a href="index.html#work" class="btn btn-ghost btn-lg magnetic" data-en="Back to Projects" data-ar="العودة إلى المشاريع">Back to Projects</a>
+          </div>
+        </div>
+
+        <div class="case-switcher reveal" id="csSwitcher"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-word"><span class="brand-name" data-en="NEXORA CODE" data-ar="نيكسورا كود">NEXORA CODE</span><span class="brand-dot">.</span></span>
+        <span class="footer-tagline" data-en="BUILDING THE NEXT DIGITAL ERA." data-ar="نصنع الجيل الرقمي القادم.">BUILDING THE NEXT DIGITAL ERA.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#services" data-en="Services" data-ar="الخدمات">Services</a>
+        <a href="index.html#work" data-en="Work" data-ar="الأعمال">Work</a>
+        <a href="index.html#process" data-en="Process" data-ar="منهجيتنا">Process</a>
+        <a href="index.html#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+      </div>
+      <p class="footer-copy" data-en="© 2026 NEXORA CODE Digital Studio. All rights reserved." data-ar="© ٢٠٢٦ استوديو نيكسورا كود الرقمي. جميع الحقوق محفوظة.">© 2026 NEXORA CODE Digital Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="cs-lightbox" id="csLightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="cs-lightbox-close" id="csLightboxClose" aria-label="Close">×</button>
+    <img id="csLightboxImg" src="" alt="">
+    <p class="cs-lightbox-cap" id="csLightboxCap"></p>
+  </div>
+
+  <script src="projects-data.js"></script>
+  <script src="case-study.js"></script>
+</body>
+</html>

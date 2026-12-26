@@ -1,269 +1,889 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-demo-title="PulseAI Ops — AI Web Application" data-demo-title-ar="نظام بالس — تطبيق ويب ذكي">PulseAI Ops — AI Web Application</title>
-  <meta name="description" content="AI dashboard concept by NEXORA CODE.">
+  <title>PulseAI — منصة عمليات الذكاء الاصطناعي للأعمال | نموذج تفاعلي</title>
+  <meta name="description" content="نموذج تفاعلي لمنصة PulseAI لأتمتة عمليات خدمة العملاء والمبيعات والتقارير لفرق الأعمال في السعودية والخليج — تصميم استوديو نيكسورا.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070914'/%3E%3Cpath d='M7 17h4l2.5-6 3.5 11 2.5-5H25' fill='none' stroke='%2322d3ee' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../_shared/base.css">
-  <style>
-    .hero-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 22px;
-      display: block;
-    }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 40px;
-    }
-    .feature-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      text-align: center;
-    }
-    .feature-card .feature-img {
-      width: 100%;
-      height: 180px;
-      overflow: hidden;
-      border-radius: 14px;
-      background: var(--obs-elev);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .feature-card .feature-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .feature-card h4 { margin-bottom: 10px; }
-    .feature-card p { color: var(--tx-2); font-size: 0.9rem; }
-    .cmd {
-      margin-top: 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-    .cmd-row { display: flex; gap: 10px; margin-bottom: 14px; }
-    .cmd input { flex: 1; background: var(--obs-elev); border: 1px solid var(--border); color: var(--tx-1); padding: 12px 16px; border-radius: 12px; outline: none; }
-    .cmd input:focus { border-color: var(--em); }
-    .cmd-output { background: rgba(0,0,0,0.2); border-radius: 10px; padding: 14px; font-family: ui-monospace, monospace; font-size: 0.9rem; color: var(--em-l); min-height: 48px; }
-    .agents-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-    .agent-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; text-align: center; }
-    .agent-card .avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--em); color: var(--on-em); margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; }
-    .agent-card h4 { margin-bottom: 8px; }
-    .agent-card p { color: var(--tx-2); font-size: 0.88rem; }
-    @media (max-width: 768px) {
-      .feature-grid, .agents-grid { grid-template-columns: 1fr; }
-      .hero-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a href="#main" class="skip-link" data-ar="تخطي إلى المحتوى" data-en="Skip to content">Skip to content</a>
+  <a href="#main" class="skip-link" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
+
+  <!-- Ambient Mesh Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="mesh-orb orb-violet"></div>
+    <div class="mesh-orb orb-cyan"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- NEXORA Portfolio Demo Top Bar -->
   <div class="demo-bar">
     <div class="container demo-bar-inner">
-      <a class="back-link" href="../../index.html#work" data-ar="← العودة إلى نيكسورا" data-en="← Back to NEXORA">← Back to NEXORA</a>
-      <span class="demo-note" data-ar="نموذج ذكاء اصطناعي — نيكسورا كود" data-en="AI SaaS demo — NEXORA CODE">AI SaaS demo — NEXORA CODE</span>
+      <a href="../../index.html#work" class="back-link">
+        <span class="back-arrow" aria-hidden="true">←</span>
+        <span data-ar="العودة إلى نيكسورا" data-en="Back to NEXORA">العودة إلى نيكسورا</span>
+      </a>
+      <div class="demo-bar-meta">
+        <span class="concept-chip">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span data-ar="نموذج تفاعلي · بيانات محاكاة" data-en="Interactive Concept · Simulated Data">نموذج تفاعلي · بيانات محاكاة</span>
+        </span>
+        <span class="demo-note" data-ar="نموذج SaaS للذكاء الاصطناعي — تصميم نيكسورا" data-en="AI Ops SaaS Demo — Crafted by NEXORA">نموذج SaaS للذكاء الاصطناعي — تصميم نيكسورا</span>
+      </div>
     </div>
   </div>
 
-  <header class="site-nav">
-    <div class="container nav-row">
-      <a class="brand" href="#top">PULSE<span class="brand-dot">.</span>AI</a>
+  <!-- Primary Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="PulseAI Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="8" stroke="url(#brandGrad)" stroke-width="2"/>
+            <path d="M8 17h4l2.5-6 3.5 11 2.5-5H24" stroke="url(#brandGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8B5CF6"/>
+                <stop offset="1" stop-color="#22D3EE"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">Pulse<span class="brand-accent">AI</span></span>
+      </a>
+
       <nav class="nav-links" aria-label="Primary">
-        <a href="#dash" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a>
-        <a href="#agents" data-en="AI Agents" data-ar="الوكلاء">AI Agents</a>
-        <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+        <a href="#features" data-ar="المزايا" data-en="Features">المزايا</a>
+        <a href="#how-it-works" data-ar="كيف يعمل" data-en="How it works">كيف يعمل</a>
+        <a href="#demo" data-ar="التجربة التفاعلية" data-en="Live Demo">التجربة التفاعلية</a>
+        <a href="#pricing" data-ar="الباقات" data-en="Pricing">الباقات</a>
+        <a href="#faq" data-ar="الأسئلة" data-en="FAQ">الأسئلة</a>
       </nav>
+
       <div class="nav-actions">
-        <button class="lang-btn" id="demoLang" type="button">عربي</button>
-        <a class="btn btn-primary" href="#contact" data-en="Start a Project" data-ar="ابدأ مشروعك">Start a Project</a>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M3 12h2M19 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">EN</button>
+        <a href="#demo" class="btn btn-primary btn-sm nav-cta" data-ar="جرّب اللوحة" data-en="Try Live Demo">جرّب اللوحة</a>
       </div>
     </div>
   </header>
 
   <main id="main">
+    <!-- HERO SECTION -->
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow"><span class="pulse-dot"></span> <span data-en="AI Web Application" data-ar="تطبيق ويب ذكي">AI Web Application</span></span>
-          <h1>Automate workflows, <em>not people.</em></h1>
-          <p data-en="Command bar, live telemetry, and agent orchestration in one operational dashboard." data-ar="شريط أوامر، مقاييس مباشرة، وتنسيق الوكلاء في لوحة عمليات واحدة.">Command bar, live telemetry, and agent orchestration in one operational dashboard.</p>
+          <div class="hero-eyebrow">
+            <span class="pulse-beacon" aria-hidden="true"></span>
+            <span data-ar="مصمم لفرق العمليات في السعودية والخليج · نموذج محاكاة" data-en="Built for Saudi &amp; GCC Ops Teams · Interactive Concept">مصمم لفرق العمليات في السعودية والخليج · نموذج محاكاة</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-ar="وكلاء عمليات أذكياء" data-en="AI Operations Agents">وكلاء عمليات أذكياء</span>
+            <span class="gradient-text" data-ar="للدعم والمبيعات والتقارير." data-en="for Support, Sales &amp; Reporting.">للدعم والمبيعات والتقارير.</span>
+          </h1>
+
+          <p class="hero-lead" data-ar="وحّد خدمة العملاء، ومتابعة المبيعات، والتقارير اليومية في لوحة عمليات واحدة باللغتين العربية والإنجليزية. استكشف النموذج التفاعلي أدناه ببيانات تجريبية كاملة دون الحاجة لتسجيل." data-en="Unify customer support, sales follow-ups, and daily reporting in one bilingual Arabic/English operations hub. Explore the interactive dashboard below with simulated data — no sign-up required.">
+            وحّد خدمة العملاء، ومتابعة المبيعات، والتقارير اليومية في لوحة عمليات واحدة باللغتين العربية والإنجليزية. استكشف النموذج التفاعلي أدناه ببيانات تجريبية كاملة دون الحاجة لتسجيل.
+          </p>
+
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#dash" data-en="Open Dashboard" data-ar="افتح لوحة التحكم">Open Dashboard</a>
-            <a class="btn" href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+            <a href="#demo" class="btn btn-primary btn-lg">
+              <span data-ar="جرّب اللوحة التفاعلية" data-en="Try the Live Demo">جرّب اللوحة التفاعلية</span>
+              <svg viewBox="0 0 20 20" fill="none" class="btn-icon" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#pricing" class="btn btn-ghost btn-lg" data-ar="استكشف الباقات (ر.س)" data-en="View Pricing (SAR)">استكشف الباقات (ر.س)</a>
           </div>
-        </div>
-        <div class="hero-visual">
-          <img src="assets/hero-visual.webp" alt="PulseAI neural network visualization" loading="lazy">
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="dash">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</span>
-          <h2 class="section-title" data-en="Live operations view." data-ar="عرض العمليات مباشرة.">Live operations view.</h2>
-        </div>
-        <div class="dash">
-          <div class="side">
-            <div class="item active" data-en="Overview" data-ar="نظرة عامة">Overview</div>
-            <div class="item" data-en="AI Agents" data-ar="الوكلاء">AI Agents</div>
-            <div class="item" data-en="Workflows" data-ar="التدفقات">Workflows</div>
-            <div class="item" data-en="Analytics" data-ar="التحليلات">Analytics</div>
+          <div class="hero-trust-row">
+            <div class="trust-item">
+              <strong data-ar="عربي + إنجليزي" data-en="AR + EN Native">عربي + إنجليزي</strong>
+              <span data-ar="تبديل فوري للواجهة والمحادثات" data-en="Instant bilingual UI &amp; chat">تبديل فوري للواجهة والمحادثات</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <strong data-ar="٦ شاشات تفاعلية" data-en="6 Interactive Views">٦ شاشات تفاعلية</strong>
+              <span data-ar="وكلاء، مسارات، تحليلات وبريد" data-en="Agents, workflows, analytics &amp; inbox">وكلاء، مسارات، تحليلات وبريد</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <strong data-ar="بيانات تجريبية" data-en="Simulated Sandbox">بيانات تجريبية</strong>
+              <span data-ar="مفهوم تفاعلي بدون ربط حقيقي" data-en="Concept UI with sample data">مفهوم تفاعلي بدون ربط حقيقي</span>
+            </div>
           </div>
-          <div class="main">
-            <div class="kpis">
-              <div class="kpi"><strong>98.4%</strong><span data-en="Automated" data-ar="أتمتة">Automated</span></div>
-              <div class="kpi"><strong>1.2s</strong><span data-en="Latency" data-ar="الاستجابة">Latency</span></div>
-              <div class="kpi"><strong>420</strong><span data-en="Daily tasks" data-ar="مهام يومية">Daily tasks</span></div>
-            </div>
-            <div class="panel" style="margin-top:20px">
-              <p style="color:var(--tx-2);margin-bottom:10px" data-en="AI workflow throughput — live" data-ar="معدل تدفق العمل بالذكاء الاصطناعي — مباشر">AI workflow throughput — live</p>
-              <img src="assets/analytics.webp" alt="Analytics chart" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--border);">
-            </div>
-            <div class="cmd" style="margin-top:20px">
-              <div class="cmd-row">
-                <input id="cmd" type="text" placeholder="Summarize leads & schedule follow-ups..." placeholder="لخّص العملاء وجدّل المتابعة..." data-en-ph="Summarize leads & schedule follow-ups..." data-ar-ph="لخّص العملاء وجدّل المتابعة...">
-                <button class="btn btn-primary" id="cmdRun" data-en="Run" data-ar="تشغيل">Run</button>
+        </div>
+
+        <!-- Animated Product Preview Card -->
+        <div class="hero-preview" aria-label="Animated product preview">
+          <div class="preview-shell">
+            <div class="preview-chrome">
+              <div class="chrome-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
               </div>
-              <div class="cmd-output" id="cmdOut" data-en="Ready." data-ar="مستعد.">Ready.</div>
+              <span class="chrome-title">pulseai.app / ops-console</span>
+              <span class="sim-pill" data-ar="محاكاة" data-en="SIMULATED">محاكاة</span>
+            </div>
+
+            <div class="preview-body">
+              <!-- Mini KPI Strip -->
+              <div class="preview-kpis">
+                <div class="pkpi">
+                  <span class="pkpi-label" data-ar="معدل الأتمتة" data-en="Automation Rate">معدل الأتمتة</span>
+                  <strong class="pkpi-val mono">78.4%</strong>
+                  <span class="pkpi-delta up">+6.2%</span>
+                </div>
+                <div class="pkpi">
+                  <span class="pkpi-label" data-ar="متوسط الاستجابة" data-en="Avg. Latency">متوسط الاستجابة</span>
+                  <strong class="pkpi-val mono" data-ar="١.٤ ث" data-en="1.4s">١.٤ ث</strong>
+                  <span class="pkpi-delta up">-0.3s</span>
+                </div>
+                <div class="pkpi">
+                  <span class="pkpi-label" data-ar="وكلاء نشطون" data-en="Active Agents">وكلاء نشطون</span>
+                  <strong class="pkpi-val mono" id="heroActiveAgents">3 / 4</strong>
+                  <span class="pkpi-delta neutral" data-ar="عينة" data-en="Sample">عينة</span>
+                </div>
+              </div>
+
+              <!-- Animated Routing Diagram -->
+              <div class="preview-flow">
+                <div class="pflow-node">
+                  <span class="pflow-dot cyan"></span>
+                  <div>
+                    <small data-ar="المدخل" data-en="INBOUND">المدخل</small>
+                    <strong data-ar="رسالة عميل · دعم" data-en="Customer Inquiry">رسالة عميل · دعم</strong>
+                  </div>
+                </div>
+                <div class="pflow-connector" aria-hidden="true">
+                  <span class="pflow-spark"></span>
+                </div>
+                <div class="pflow-node active">
+                  <span class="pflow-dot violet"></span>
+                  <div>
+                    <small data-ar="الوكيل" data-en="AGENT">الوكيل</small>
+                    <strong data-ar="سارة · تصنيف ورد" data-en="Sara · Triage &amp; Reply">سارة · تصنيف ورد</strong>
+                  </div>
+                </div>
+                <div class="pflow-connector" aria-hidden="true">
+                  <span class="pflow-spark delay"></span>
+                </div>
+                <div class="pflow-node">
+                  <span class="pflow-dot emerald"></span>
+                  <div>
+                    <small data-ar="الإجراء" data-en="ACTION">الإجراء</small>
+                    <strong data-ar="تحديث التذكرة" data-en="Update Ticket">تحديث التذكرة</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Simulated Sparkline + Ticker -->
+              <div class="preview-chart-box">
+                <div class="preview-chart-head">
+                  <span data-ar="نبض العمليات (بيانات تجريبية)" data-en="Operations Pulse (Sample Data)">نبض العمليات (بيانات تجريبية)</span>
+                  <span class="mono cyan-text" id="heroTickerMetric">142 req/hr</span>
+                </div>
+                <svg class="hero-spark-svg" viewBox="0 0 360 76" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="heroSparkFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="heroSparkStroke" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#8B5CF6"/>
+                      <stop offset="100%" stop-color="#22D3EE"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 58 C 35 50, 55 34, 90 38 C 125 42, 145 20, 185 24 C 225 28, 250 12, 290 16 C 320 19, 340 8, 360 12 L 360 76 L 0 76 Z" fill="url(#heroSparkFill)"/>
+                  <path class="spark-line-anim" d="M0 58 C 35 50, 55 34, 90 38 C 125 42, 145 20, 185 24 C 225 28, 250 12, 290 16 C 320 19, 340 8, 360 12" fill="none" stroke="url(#heroSparkStroke)" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="preview-ticker" id="heroTicker" aria-live="polite">
+                <span class="ticker-badge" data-ar="مباشر" data-en="LIVE">مباشر</span>
+                <span class="ticker-text" id="heroTickerText" data-ar="الوكيل راشد أرسل متابعة عرض سعر لطلب #4821" data-en="Agent Rashid sent a quote follow-up for inquiry #4821">الوكيل راشد أرسل متابعة عرض سعر لطلب #4821</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="agents">
+    <!-- FEATURES SECTION -->
+    <section class="section" id="features">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag" data-en="AI Agents" data-ar="الوكلاء">AI Agents</span>
-          <h2 class="section-title" data-en="Intelligent agent orchestration." data-ar="تنسيق الوكلاء الذكي.">Intelligent agent orchestration.</h2>
+          <span class="section-kicker" data-ar="قدرات المنصة" data-en="PLATFORM CAPABILITIES">قدرات المنصة</span>
+          <h2 class="section-title" data-ar="كل ما تحتاجه لتشغيل عملياتك بذكاء ووضوح." data-en="Everything your ops team needs to run with clarity.">كل ما تحتاجه لتشغيل عملياتك بذكاء ووضوح.</h2>
+          <p class="section-sub" data-ar="مصمم لفرق خدمة العملاء والمبيعات والعمليات الداخلية بواجهات سريعة وتقارير فورية." data-en="Designed for support, sales, and internal ops teams with crisp controls and instant visibility.">مصمم لفرق خدمة العملاء والمبيعات والعمليات الداخلية بواجهات سريعة وتقارير فورية.</p>
         </div>
-        <div class="agents-grid">
-          <div class="agent-card">
-            <div class="avatar">A</div>
-            <h4>Research Agent</h4>
-            <p data-en="Web research and data synthesis." data-ar="البحث على الويب وتركيب البيانات.">Web research and data synthesis.</p>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon violet">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3 data-ar="وكلاء خدمة العملاء" data-en="Customer Support Agents">وكلاء خدمة العملاء</h3>
+            <p data-ar="ردود فورية باللهجة السعودية والفصحى والإنجليزية مع تصنيف التذاكر وتصعيد الحالات الحساسة للفريق البشري." data-en="Instant replies in Arabic and English with smart ticket triage and seamless escalation to human specialists.">ردود فورية باللهجة السعودية والفصحى والإنجليزية مع تصنيف التذاكر وتصعيد الحالات الحساسة للفريق البشري.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon cyan">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 8h5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 data-ar="متابعة فرص المبيعات" data-en="Sales Follow-up Agents">متابعة فرص المبيعات</h3>
+            <p data-ar="تأهيل العملاء المحتملين تلقائياً، إرسال عروض الأسعار المبدئية، وتذكير فريق المبيعات بالفرص الجاهزة للإغلاق." data-en="Qualify inbound leads automatically, send structured quote summaries, and notify reps when deals are ready to close.">تأهيل العملاء المحتملين تلقائياً، إرسال عروض الأسعار المبدئية، وتذكير فريق المبيعات بالفرص الجاهزة للإغلاق.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon indigo">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M7 15v-3M12 15V9M17 15v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3 data-ar="تقارير تنفيذية آلية" data-en="Automated Executive Reports">تقارير تنفيذية آلية</h3>
+            <p data-ar="ملخصات يومية وأسبوعية لمؤشرات الأداء ووقت الاستجابة ومعدل الإغلاق تصل للإدارة دون عمل يدوي." data-en="Daily and weekly KPI digests covering response time, resolution volume, and SLA trends delivered automatically.">ملخصات يومية وأسبوعية لمؤشرات الأداء ووقت الاستجابة ومعدل الإغلاق تصل للإدارة دون عمل يدوي.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon violet">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M9 6h3a3 3 0 0 1 3 3v0M9 18h3a3 3 0 0 0 3-3v0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3 data-ar="محرر مسارات مرئي" data-en="Visual Workflow Builder">محرر مسارات مرئي</h3>
+            <p data-ar="اربط المشغّلات بالشروط والإجراءات في خطوات واضحة، واختبر المسار قبل تفعيله مع سجل تشغيل تفصيلي." data-en="Chain triggers, conditions, and actions in a clear visual flow, then run simulated tests with live step logs.">اربط المشغّلات بالشروط والإجراءات في خطوات واضحة، واختبر المسار قبل تفعيله مع سجل تشغيل تفصيلي.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon cyan">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8 3.5-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 data-ar="ضوابط وصلاحيات دقيقة" data-en="Guardrails &amp; Audit Logs">ضوابط وصلاحيات دقيقة</h3>
+            <p data-ar="حدد عتبة الثقة للتصعيد البشري، وراجع كل إجراء يقوم به الوكيل ضمن سجل تدقيق كامل وقابل للتتبع." data-en="Set confidence thresholds for human handoff and review every simulated action in a transparent audit trail.">حدد عتبة الثقة للتصعيد البشري، وراجع كل إجراء يقوم به الوكيل ضمن سجل تدقيق كامل وقابل للتتبع.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon indigo">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <h3 data-ar="ثنائية اللغة بالكامل" data-en="Built Bilingual First">ثنائية اللغة بالكامل</h3>
+            <p data-ar="دعم أصيل لاتجاه RTL واللغة العربية والإنجليزية في الواجهة والرسوم البيانية ومحادثات الوكلاء." data-en="Native RTL Arabic and LTR English support across dashboards, charts, workflows, and agent conversations.">دعم أصيل لاتجاه RTL واللغة العربية والإنجليزية في الواجهة والرسوم البيانية ومحادثات الوكلاء.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS + GENERIC INTEGRATIONS -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-ar="كيف يعمل النظام" data-en="HOW IT WORKS">كيف يعمل النظام</span>
+          <h2 class="section-title" data-ar="من الإعداد إلى الأتمتة في ثلاث خطوات." data-en="From setup to automated ops in three steps.">من الإعداد إلى الأتمتة في ثلاث خطوات.</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num mono">01</span>
+            <h3 data-ar="اربط قنوات التواصل والبيانات" data-en="Connect channels &amp; data">اربط قنوات التواصل والبيانات</h3>
+            <p data-ar="حدد قنوات الرسائل، نظام التذاكر، وقاعدة المعرفة الداخلية عبر موصلات قياسية وواجهات API." data-en="Link messaging channels, ticketing queues, and internal knowledge bases through standard connectors and webhooks.">حدد قنوات الرسائل، نظام التذاكر، وقاعدة المعرفة الداخلية عبر موصلات قياسية وواجهات API.</p>
           </div>
-          <div class="agent-card">
-            <div class="avatar">B</div>
-            <h4>Writer Agent</h4>
-            <p data-en="Content creation and copywriting." data-ar="إنشاء المحتوى والكتابة الإبداعية.">Content creation and copywriting.</p>
+          <div class="step-card">
+            <span class="step-num mono">02</span>
+            <h3 data-ar="خصّص الوكلاء وقواعد التصعيد" data-en="Configure agents &amp; rules">خصّص الوكلاء وقواعد التصعيد</h3>
+            <p data-ar="فعّل وكلاء الدعم والمبيعات والتقارير، واضبط الشروط التي تستدعي تدخل فريقك فوراً." data-en="Enable support, sales, and reporting agents while defining exact conditions that route edge cases to your team.">فعّل وكلاء الدعم والمبيعات والتقارير، واضبط الشروط التي تستدعي تدخل فريقك فوراً.</p>
           </div>
-          <div class="agent-card">
-            <div class="avatar">C</div>
-            <h4>Analyzer Agent</h4>
-            <p data-en="Data analysis and reporting." data-ar="تحليل البيانات والتقارير.">Data analysis and reporting.</p>
+          <div class="step-card">
+            <span class="step-num mono">03</span>
+            <h3 data-ar="راقب المؤشرات وحسّن الأداء" data-en="Monitor KPIs &amp; iterate">راقب المؤشرات وحسّن الأداء</h3>
+            <p data-ar="تابع الأداء لحظياً عبر لوحة التحليلات واختبر مسارات العمل الجديدة قبل نشرها." data-en="Track live performance in the analytics hub and test new workflow steps before enabling them.">تابع الأداء لحظياً عبر لوحة التحليلات واختبر مسارات العمل الجديدة قبل نشرها.</p>
           </div>
         </div>
-        <div class="feature-grid">
-          <div class="feature-card">
-            <div class="feature-img"><img src="assets/overview.webp" alt="Overview" loading="lazy"></div>
-            <h4>Unified Overview</h4>
-            <p data-en="Single dashboard for all AI operations." data-ar="لوحة تحكم موحدة لجميع عمليات الذكاء الاصطناعي.">Single dashboard for all AI operations.</p>
+
+        <!-- Generic Integrations Strip (No third-party logos) -->
+        <div class="integrations-panel">
+          <div class="integrations-head">
+            <span class="section-kicker" data-ar="فئات التكامل المدعومة (مفهوم)" data-en="INTEGRATION CATEGORIES (CONCEPT)">فئات التكامل المدعومة (مفهوم)</span>
+            <p data-ar="مصمم ليتصل بفئات أدوات الأعمال الشائعة دون تقييد بمزود واحد." data-en="Architected to connect with common business tool categories without vendor lock-in.">مصمم ليتصل بفئات أدوات الأعمال الشائعة دون تقييد بمزود واحد.</p>
           </div>
-          <div class="feature-card">
-            <div class="feature-img"><img src="assets/agents.webp" alt="Agents" loading="lazy"></div>
-            <h4>Multi-Agent System</h4>
-            <p data-en="Specialized agents working together." data-ar="وكلاء متخصصون يعملون معاً.">Specialized agents working together.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-img"><img src="assets/workflows.webp" alt="Workflows" loading="lazy"></div>
-            <h4>Automated Workflows</h4>
-            <p data-en="End-to-end process automation." data-ar="أتمتة العمليات من البداية للنهاية.">End-to-end process automation.</p>
+          <div class="integrations-grid">
+            <div class="int-chip">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1.1-4.8A8 8 0 1 1 21 12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <span data-ar="قنوات المراسلة" data-en="Messaging Channels">قنوات المراسلة</span>
+            </div>
+            <div class="int-chip">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span data-ar="أنظمة CRM" data-en="CRM Systems">أنظمة CRM</span>
+            </div>
+            <div class="int-chip">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <span data-ar="البريد والتذاكر" data-en="Email &amp; Helpdesk">البريد والتذاكر</span>
+            </div>
+            <div class="int-chip">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3" stroke="currentColor" stroke-width="1.7"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" stroke="currentColor" stroke-width="1.7"/></svg>
+              <span data-ar="أنظمة ERP والفوترة" data-en="ERP &amp; Billing">أنظمة ERP والفوترة</span>
+            </div>
+            <div class="int-chip">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.88-7.9A5.5 5.5 0 0 1 17 8.5 4.5 4.5 0 0 1 17.5 18H7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <span data-ar="التخزين السحابي" data-en="Cloud Knowledge">التخزين السحابي</span>
+            </div>
+            <div class="int-chip">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-ar="واجهات API و Webhooks" data-en="Webhooks &amp; APIs">واجهات API و Webhooks</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <!-- INTERACTIVE DASHBOARD DEMO (THE STAR) -->
+    <section class="section demo-section" id="demo">
+      <div class="container">
+        <div class="section-head demo-head">
+          <div class="demo-head-badge">
+            <span class="pulse-beacon" aria-hidden="true"></span>
+            <span data-ar="بيئة تجريبية تفاعلية · بيانات محاكاة" data-en="LIVE INTERACTIVE SANDBOX · SIMULATED DATA">بيئة تجريبية تفاعلية · بيانات محاكاة</span>
+          </div>
+          <h2 class="section-title" data-ar="جرّب لوحة عمليات PulseAI مباشرة." data-en="Experience the PulseAI Operations Console.">جرّب لوحة عمليات PulseAI مباشرة.</h2>
+          <p class="section-sub" data-ar="تنقّل بين الشاشات، أوقف أو فعّل الوكلاء، أرسل رسالة في المحادثة المحاكاة، شغّل اختبار مسار العمل، وبدّل النطاق الزمني للتحليلات." data-en="Switch views, toggle agents online or paused, chat with a scripted agent, run a workflow test, and explore 7d/30d/90d analytics.">تنقّل بين الشاشات، أوقف أو فعّل الوكلاء، أرسل رسالة في المحادثة المحاكاة، شغّل اختبار مسار العمل، وبدّل النطاق الزمني للتحليلات.</p>
+        </div>
+
+        <!-- App Shell Container -->
+        <div class="app-shell" id="appShell">
+          <!-- Sidebar Navigation -->
+          <aside class="app-sidebar" aria-label="Dashboard navigation">
+            <div class="sidebar-top">
+              <div class="ws-badge">
+                <span class="ws-avatar" aria-hidden="true">P</span>
+                <div class="ws-info">
+                  <strong id="sidebarWsName" data-ar="مجموعة النخبة التجارية" data-en="Al-Nukhbah Trading">مجموعة النخبة التجارية</strong>
+                  <small data-ar="مساحة تجريبية · الرياض" data-en="Demo Workspace · Riyadh">مساحة تجريبية · الرياض</small>
+                </div>
+              </div>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebarNav" role="tablist" aria-label="Console views">
+              <button type="button" class="nav-item active" data-view="overview" role="tab" aria-selected="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="5" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="10" width="8" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>
+                <span data-ar="نظرة عامة" data-en="Overview">نظرة عامة</span>
+              </button>
+              <button type="button" class="nav-item" data-view="agents" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v4M9 12h.01M15 12h.01M9 15.5c1 .8 2 .8 3 .8s2 0 3-.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span data-ar="الوكلاء" data-en="Agents">الوكلاء</span>
+                <span class="nav-pill mono" id="navAgentsCount">3/4</span>
+              </button>
+              <button type="button" class="nav-item" data-view="workflows" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="6" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="18" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M7.2 10.6L9.8 7.4M14.2 7.4l2.6 3.2M7.2 13.4l2.6 3.2M14.2 16.6l2.6-3.2" stroke="currentColor" stroke-width="1.6"/></svg>
+                <span data-ar="مسارات العمل" data-en="Workflows">مسارات العمل</span>
+              </button>
+              <button type="button" class="nav-item" data-view="analytics" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span data-ar="التحليلات" data-en="Analytics">التحليلات</span>
+              </button>
+              <button type="button" class="nav-item" data-view="inbox" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="1.8"/><path d="M4 13h4l2 3h4l2-3h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <span data-ar="صندوق الوارد" data-en="Inbox">صندوق الوارد</span>
+                <span class="nav-pill accent mono" id="navInboxCount">2</span>
+              </button>
+              <button type="button" class="nav-item" data-view="settings" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.6"/></svg>
+                <span data-ar="الإعدادات" data-en="Settings">الإعدادات</span>
+              </button>
+            </nav>
+
+            <div class="sidebar-footer">
+              <div class="sim-notice-box">
+                <span class="sim-dot" aria-hidden="true"></span>
+                <p data-ar="بيانات تجريبية محاكاة · لا يوجد ربط بنموذج AI خارجي." data-en="Simulated sample data · No external AI connected.">بيانات تجريبية محاكاة · لا يوجد ربط بنموذج AI خارجي.</p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main App Workspace -->
+          <div class="app-main">
+            <!-- Top App Bar -->
+            <div class="app-topbar">
+              <div class="app-topbar-title">
+                <h3 id="viewTitle" data-ar="نظرة عامة على العمليات" data-en="Operations Overview">نظرة عامة على العمليات</h3>
+                <span class="sim-tag" data-ar="بيانات عينة" data-en="SAMPLE DATA">بيانات عينة</span>
+              </div>
+              <div class="app-topbar-actions">
+                <button type="button" class="mini-btn" id="feedToggleBtn" aria-pressed="true">
+                  <span class="live-dot" id="feedLiveDot" aria-hidden="true"></span>
+                  <span id="feedToggleLabel" data-ar="البث المباشر: يعمل" data-en="Live feed: ON">البث المباشر: يعمل</span>
+                </button>
+                <button type="button" class="mini-btn" id="dashThemeBtn" aria-label="Switch dashboard theme">
+                  <span data-ar="المظهر" data-en="Theme">المظهر</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- VIEW 1: OVERVIEW -->
+            <div class="app-view active" id="view-overview" role="tabpanel">
+              <div class="kpi-grid" id="overviewKpis">
+                <div class="kpi-card">
+                  <div class="kpi-head">
+                    <span class="kpi-label" data-ar="المهام المؤتمتة (اليوم)" data-en="Automated Tasks (Today)">المهام المؤتمتة (اليوم)</span>
+                    <span class="kpi-trend up">+14.2%</span>
+                  </div>
+                  <div class="kpi-value mono" data-counter="1482">1,482</div>
+                  <div class="kpi-sub" data-ar="٧٨٪ تم حلها دون تدخل بشري" data-en="78% resolved without handoff">٧٨٪ تم حلها دون تدخل بشري</div>
+                </div>
+
+                <div class="kpi-card">
+                  <div class="kpi-head">
+                    <span class="kpi-label" data-ar="متوسط سرعة الرد" data-en="Avg. First Response">متوسط سرعة الرد</span>
+                    <span class="kpi-trend up">-28%</span>
+                  </div>
+                  <div class="kpi-value mono" data-counter-float="1.4" data-suffix-ar=" ث" data-suffix-en="s">1.4 ث</div>
+                  <div class="kpi-sub" data-ar="الهدف التشغيلي: أقل من ٣ ثوانٍ" data-en="Target SLA: under 3.0s">الهدف التشغيلي: أقل من ٣ ثوانٍ</div>
+                </div>
+
+                <div class="kpi-card">
+                  <div class="kpi-head">
+                    <span class="kpi-label" data-ar="الوكلاء النشطون" data-en="Active AI Agents">الوكلاء النشطون</span>
+                    <span class="kpi-trend neutral" data-ar="تفاعلي" data-en="LIVE">تفاعلي</span>
+                  </div>
+                  <div class="kpi-value mono" id="kpiActiveAgents">3 / 4</div>
+                  <div class="kpi-sub" data-ar="يمكنك التبديل من تبويب الوكلاء" data-en="Toggle status in Agents tab">يمكنك التبديل من تبويب الوكلاء</div>
+                </div>
+
+                <div class="kpi-card">
+                  <div class="kpi-head">
+                    <span class="kpi-label" data-ar="دقة التصنيف المحاكاة" data-en="Simulated Accuracy">دقة التصنيف المحاكاة</span>
+                    <span class="kpi-trend up">+1.8%</span>
+                  </div>
+                  <div class="kpi-value mono" data-counter-float="96.4" data-suffix-ar="%" data-suffix-en="%">96.4%</div>
+                  <div class="kpi-sub" data-ar="بناءً على عينة ٥٠٠ تذكرة" data-en="Based on 500 sample tickets">بناءً على عينة ٥٠٠ تذكرة</div>
+                </div>
+              </div>
+
+              <div class="overview-charts-grid">
+                <div class="panel-card chart-panel">
+                  <div class="panel-head">
+                    <div>
+                      <h4 data-ar="حجم المهام المؤتمتة خلال الأسبوع" data-en="Automated Task Volume (7-Day Sample)">حجم المهام المؤتمتة خلال الأسبوع</h4>
+                      <small data-ar="مقارنة المهام المكتملة آلياً بالتصعيد البشري" data-en="Auto-resolved volume vs. human escalations">مقارنة المهام المكتملة آلياً بالتصعيد البشري</small>
+                    </div>
+                    <div class="chart-legend">
+                      <span><i class="dot-violet"></i><em data-ar="مؤتمت" data-en="Automated">مؤتمت</em></span>
+                      <span><i class="dot-cyan"></i><em data-ar="تصعيد" data-en="Escalated">تصعيد</em></span>
+                    </div>
+                  </div>
+                  <div class="svg-chart-wrap" id="overviewAreaChart"></div>
+                </div>
+
+                <div class="panel-card donut-panel">
+                  <div class="panel-head">
+                    <div>
+                      <h4 data-ar="توزيع العمليات حسب القسم" data-en="Operations by Department">توزيع العمليات حسب القسم</h4>
+                      <small data-ar="نسبة المهام في العينة التجريبية" data-en="Share of simulated workload">نسبة المهام في العينة التجريبية</small>
+                    </div>
+                  </div>
+                  <div class="donut-layout" id="overviewDonutChart"></div>
+                </div>
+              </div>
+
+              <!-- Live Simulated Activity Feed -->
+              <div class="panel-card feed-panel">
+                <div class="panel-head">
+                  <div>
+                    <h4 data-ar="سجل النشاط المباشر (محاكاة)" data-en="Live Activity Feed (Simulated)">سجل النشاط المباشر (محاكاة)</h4>
+                    <small data-ar="يتحدث تلقائياً كل بضع ثوانٍ بأحداث عمليات تجريبية" data-en="Updates automatically every few seconds with sample ops events">يتحدث تلقائياً كل بضع ثوانٍ بأحداث عمليات تجريبية</small>
+                  </div>
+                  <span class="mono muted-text" id="feedCounter">14:22:08</span>
+                </div>
+                <ul class="activity-list" id="activityFeed" aria-live="polite"></ul>
+              </div>
+            </div>
+
+            <!-- VIEW 2: AGENTS + SCRIPTED CHAT -->
+            <div class="app-view" id="view-agents" role="tabpanel" hidden>
+              <div class="agents-workspace">
+                <div class="agents-column">
+                  <div class="panel-subhead">
+                    <h4 data-ar="الوكلاء التشغيليون" data-en="Operational Agents">الوكلاء التشغيليون</h4>
+                    <span class="muted-text" data-ar="فعّل أو أوقف أي وكيل واختره للمحادثة" data-en="Toggle online/paused or select to chat">فعّل أو أوقف أي وكيل واختره للمحادثة</span>
+                  </div>
+                  <div class="agents-grid" id="agentsGrid"></div>
+                </div>
+
+                <!-- Scripted Chat Panel -->
+                <div class="panel-card chat-panel">
+                  <div class="chat-header">
+                    <div class="chat-agent-meta">
+                      <span class="agent-avatar-sm" id="chatAgentAvatar">س</span>
+                      <div>
+                        <strong id="chatAgentName">سارة · وكيلة الدعم</strong>
+                        <small id="chatAgentStatus" data-ar="محاكاة نصية · ردود مبرمجة" data-en="Simulated Chat · Scripted Replies">محاكاة نصية · ردود مبرمجة</small>
+                      </div>
+                    </div>
+                    <span class="sim-pill" data-ar="محاكاة" data-en="SIMULATED">محاكاة</span>
+                  </div>
+
+                  <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+                  <div class="chat-quick-prompts" id="chatQuickPrompts"></div>
+
+                  <form class="chat-input-bar" id="chatForm">
+                    <input
+                      type="text"
+                      id="chatInput"
+                      autocomplete="off"
+                      placeholder="اسأل عن حالة طلب، عرض سعر، تقرير، أو باقات..."
+                      data-ar-ph="اسأل عن حالة طلب، عرض سعر، تقرير، أو باقات..."
+                      data-en-ph="Ask about an order, sales quote, report, or pricing..."
+                    >
+                    <button type="submit" class="btn btn-primary btn-sm" id="chatSendBtn" data-ar="إرسال" data-en="Send">إرسال</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 3: WORKFLOWS -->
+            <div class="app-view" id="view-workflows" role="tabpanel" hidden>
+              <div class="panel-card workflow-panel">
+                <div class="workflow-toolbar">
+                  <div>
+                    <h4 data-ar="مسار فرز تذاكر الدعم ومتابعة VIP" data-en="Support Triage &amp; VIP Follow-up Flow">مسار فرز تذاكر الدعم ومتابعة VIP</h4>
+                    <small data-ar="فعّل أو عطّل أي خطوة ثم اضغط «تشغيل تجريبي» لمشاهدة التنفيذ خطوة بخطوة" data-en="Toggle steps on/off, then click Run Test to watch the simulated execution">فعّل أو عطّل أي خطوة ثم اضغط «تشغيل تجريبي» لمشاهدة التنفيذ خطوة بخطوة</small>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" id="runWorkflowBtn">
+                    <svg viewBox="0 0 20 20" fill="none" class="btn-icon-sm" aria-hidden="true"><path d="M6 4.5l10 5.5-10 5.5v-11Z" fill="currentColor"/></svg>
+                    <span data-ar="تشغيل تجريبي" data-en="Run Test">تشغيل تجريبي</span>
+                  </button>
+                </div>
+
+                <!-- Visual Node Flow -->
+                <div class="workflow-canvas" id="workflowCanvas"></div>
+
+                <!-- Animated Run Log Terminal -->
+                <div class="run-log-box">
+                  <div class="run-log-head">
+                    <span class="mono" data-ar="سجل التشغيل التجريبي (Run Log)" data-en="Simulated Run Log">سجل التشغيل التجريبي (Run Log)</span>
+                    <span class="run-status-badge" id="workflowStatusBadge" data-ar="جاهز للتشغيل" data-en="Ready">جاهز للتشغيل</span>
+                  </div>
+                  <div class="run-log-body" id="workflowLog" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 4: ANALYTICS -->
+            <div class="app-view" id="view-analytics" role="tabpanel" hidden>
+              <div class="analytics-toolbar">
+                <div>
+                  <h4 data-ar="تحليلات الأداء والتوفير التشغيلي" data-en="Performance &amp; Efficiency Analytics">تحليلات الأداء والتوفير التشغيلي</h4>
+                  <small data-ar="اختر النطاق الزمني لتحديث الرسوم البيانية ببيانات تجريبية مختلفة" data-en="Switch date range to re-render charts with different simulated datasets">اختر النطاق الزمني لتحديث الرسوم البيانية ببيانات تجريبية مختلفة</small>
+                </div>
+                <div class="range-chips" id="analyticsRangeChips" role="tablist" aria-label="Date range">
+                  <button type="button" class="range-chip active" data-range="7d" data-ar="٧ أيام" data-en="7d">٧ أيام</button>
+                  <button type="button" class="range-chip" data-range="30d" data-ar="٣٠ يوماً" data-en="30d">٣٠ يوماً</button>
+                  <button type="button" class="range-chip" data-range="90d" data-ar="٩٠ يوماً" data-en="90d">٩٠ يوماً</button>
+                </div>
+              </div>
+
+              <div class="analytics-summary-strip" id="analyticsSummary"></div>
+
+              <div class="analytics-charts-grid">
+                <div class="panel-card">
+                  <div class="panel-head">
+                    <div>
+                      <h4 data-ar="معدل الأتمتة مقابل وقت الاستجابة" data-en="Automation Volume Trend">معدل الأتمتة مقابل وقت الاستجابة</h4>
+                      <small id="analyticsLineSub" data-ar="عينة آخر ٧ أيام" data-en="Last 7 days sample">عينة آخر ٧ أيام</small>
+                    </div>
+                  </div>
+                  <div class="svg-chart-wrap" id="analyticsLineChart"></div>
+                </div>
+
+                <div class="panel-card">
+                  <div class="panel-head">
+                    <div>
+                      <h4 data-ar="المهام المنجزة حسب الوكيل" data-en="Tasks Completed by Agent">المهام المنجزة حسب الوكيل</h4>
+                      <small id="analyticsBarSub" data-ar="توزيع العينة حسب الوكيل" data-en="Sample breakdown per agent">توزيع العينة حسب الوكيل</small>
+                    </div>
+                  </div>
+                  <div class="svg-chart-wrap" id="analyticsBarChart"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 5: INBOX -->
+            <div class="app-view" id="view-inbox" role="tabpanel" hidden>
+              <div class="inbox-layout">
+                <div class="panel-card inbox-list-panel">
+                  <div class="inbox-filters" id="inboxFilters">
+                    <button type="button" class="filter-pill active" data-filter="all" data-ar="الكل" data-en="All">الكل</button>
+                    <button type="button" class="filter-pill" data-filter="resolved" data-ar="مؤتمت" data-en="Auto-Resolved">مؤتمت</button>
+                    <button type="button" class="filter-pill" data-filter="human" data-ar="يحتاج موظف" data-en="Needs Human">يحتاج موظف</button>
+                  </div>
+                  <div class="inbox-threads" id="inboxThreads"></div>
+                </div>
+
+                <div class="panel-card inbox-detail-panel" id="inboxDetail"></div>
+              </div>
+            </div>
+
+            <!-- VIEW 6: SETTINGS -->
+            <div class="app-view" id="view-settings" role="tabpanel" hidden>
+              <div class="settings-grid">
+                <div class="panel-card">
+                  <h4 data-ar="إعدادات مساحة العمل (محاكاة)" data-en="Workspace Preferences (Simulated)">إعدادات مساحة العمل (محاكاة)</h4>
+                  <form class="settings-form" id="settingsForm">
+                    <div class="form-field">
+                      <label for="wsNameInput" data-ar="اسم المنشأة في النموذج" data-en="Sample Organization Name">اسم المنشأة في النموذج</label>
+                      <input type="text" id="wsNameInput" value="مجموعة النخبة التجارية">
+                    </div>
+
+                    <div class="form-field">
+                      <label for="thresholdRange">
+                        <span data-ar="عتبة الثقة قبل التصعيد البشري" data-en="Confidence Threshold for Human Handoff">عتبة الثقة قبل التصعيد البشري</span>
+                        <strong class="mono cyan-text" id="thresholdVal">85%</strong>
+                      </label>
+                      <input type="range" id="thresholdRange" min="60" max="98" value="85">
+                    </div>
+
+                    <div class="settings-toggle-row">
+                      <div>
+                        <strong data-ar="البث المباشر للنشاط التجريبي" data-en="Live Simulated Activity Stream">البث المباشر للنشاط التجريبي</strong>
+                        <small data-ar="إضافة أحداث تجريبية تلقائياً في تبويب نظرة عامة" data-en="Automatically append sample ops events in Overview">إضافة أحداث تجريبية تلقائياً في تبويب نظرة عامة</small>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="settingsFeedSwitch" checked>
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="settings-toggle-row">
+                      <div>
+                        <strong data-ar="المظهر الفاتح" data-en="Light Theme Mode">المظهر الفاتح</strong>
+                        <small data-ar="التبديل بين الوضع الليلي العميق والمظهر الفاتح" data-en="Switch between deep midnight and crisp light UI">التبديل بين الوضع الليلي العميق والمظهر الفاتح</small>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="settingsThemeSwitch">
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+
+                    <div class="settings-actions">
+                      <button type="submit" class="btn btn-primary btn-sm" data-ar="حفظ الإعدادات" data-en="Save Preferences">حفظ الإعدادات</button>
+                      <button type="button" class="btn btn-ghost btn-sm" id="resetDemoBtn" data-ar="إعادة ضبط النموذج" data-en="Reset Demo State">إعادة ضبط النموذج</button>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="panel-card concept-info-card">
+                  <span class="sim-pill" data-ar="ملاحظة مهمة" data-en="IMPORTANT NOTE">ملاحظة مهمة</span>
+                  <h4 data-ar="حول هذا النموذج التفاعلي" data-en="About This Interactive Concept">حول هذا النموذج التفاعلي</h4>
+                  <p data-ar="تم بناء PulseAI كنموذج منتج SaaS تفاعلي ضمن معرض أعمال استوديو نيكسورا لإظهار تجربة تصميم وتطوير لوحات الذكاء الاصطناعي بالعربية والإنجليزية." data-en="PulseAI is built as an interactive SaaS product concept for NEXORA's portfolio to demonstrate bilingual Arabic/English AI dashboard UX and engineering.">
+                    تم بناء PulseAI كنموذج منتج SaaS تفاعلي ضمن معرض أعمال استوديو نيكسورا لإظهار تجربة تصميم وتطوير لوحات الذكاء الاصطناعي بالعربية والإنجليزية.
+                  </p>
+                  <ul class="concept-list">
+                    <li data-ar="جميع الأرقام والمحادثات وسجلات التشغيل محاكاة محلية في المتصفح." data-en="All metrics, chats, and workflow logs are simulated locally in the browser.">جميع الأرقام والمحادثات وسجلات التشغيل محاكاة محلية في المتصفح.</li>
+                    <li data-ar="لا يتم إرسال أي بيانات إلى خوادم خارجية أو نماذج ذكاء اصطناعي." data-en="No data is sent to external servers or live AI models.">لا يتم إرسال أي بيانات إلى خوادم خارجية أو نماذج ذكاء اصطناعي.</li>
+                    <li data-ar="يمكن تنفيذ نظام مماثل مخصص بالكامل لشركتك عبر نيكسورا." data-en="A custom production system like this can be built for your business by NEXORA.">يمكن تنفيذ نظام مماثل مخصص بالكامل لشركتك عبر نيكسورا.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION (SAR + Monthly/Annual Toggle) -->
+    <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag" data-en="Contact" data-ar="تواصل">Contact</span>
-          <h2 class="section-title" data-en="Build your AI layer." data-ar="ابنِ طبقة الذكاء الاصطناعي الخاصة بك.">Build your AI layer.</h2>
+          <span class="section-kicker" data-ar="الباقات التوضيحية" data-en="ILLUSTRATIVE PRICING">الباقات التوضيحية</span>
+          <h2 class="section-title" data-ar="باقات واضحة بالريال السعودي." data-en="Transparent plans in Saudi Riyals.">باقات واضحة بالريال السعودي.</h2>
+          <p class="section-sub" data-ar="أسعار توضيحية لنموذج المنصة — وفّر ٢٠٪ عند الاشتراك السنوي." data-en="Sample concept pricing — save 20% with annual billing.">أسعار توضيحية لنموذج المنصة — وفّر ٢٠٪ عند الاشتراك السنوي.</p>
+
+          <div class="billing-toggle" id="billingToggle" role="group" aria-label="Billing cycle">
+            <button type="button" class="billing-btn active" data-billing="monthly" data-ar="شهري" data-en="Monthly">شهري</button>
+            <button type="button" class="billing-btn" data-billing="annual" data-ar="سنوي (وفّر ٢٠٪)" data-en="Annual (Save 20%)">سنوي (وفّر ٢٠٪)</button>
+          </div>
         </div>
-        <form id="contactForm" class="card" style="max-width:720px">
-          <div class="form-grid">
-            <div class="field"><label for="name" data-en="Name" data-ar="الاسم">Name</label><input id="name" required placeholder="Your name" data-en-ph="Your name" data-ar-ph="اسمك"></div>
-            <div class="field"><label for="email" data-en="Email" data-ar="البريد">Email</label><input id="email" type="email" required placeholder="you@company.com" data-en-ph="you@company.com" data-ar-ph="بريدك"></div>
-            <div class="field" style="grid-column:1/-1"><label for="brief" data-en="Brief" data-ar="التفاصيل">Brief</label><textarea id="brief" required placeholder="What should we automate?" data-en-ph="What should we automate?" data-ar-ph="ماذا يجب أن نؤتمت؟"></textarea></div>
+
+        <div class="pricing-grid">
+          <!-- Starter -->
+          <article class="price-card">
+            <div class="price-head">
+              <h3 data-ar="البداية" data-en="Starter">البداية</h3>
+              <p data-ar="للفرق الصغيرة التي تبدأ أتمتة خدمة العملاء." data-en="For small teams starting support automation.">للفرق الصغيرة التي تبدأ أتمتة خدمة العملاء.</p>
+            </div>
+            <div class="price-amount">
+              <strong class="mono price-num" data-monthly="890" data-annual="712">890</strong>
+              <span class="price-cur" data-ar="ر.س / شهرياً" data-en="SAR / mo">ر.س / شهرياً</span>
+            </div>
+            <ul class="price-features">
+              <li data-ar="وكيلان ذكيان (دعم + تقارير)" data-en="2 AI operational agents">وكيلان ذكيان (دعم + تقارير)</li>
+              <li data-ar="حتى ٣,٠٠٠ محادثة شهرياً" data-en="Up to 3,000 conversations / mo">حتى ٣,٠٠٠ محادثة شهرياً</li>
+              <li data-ar="٥ مسارات عمل مرئية" data-en="5 visual workflows">٥ مسارات عمل مرئية</li>
+              <li data-ar="دعم عربي وإنجليزي كامل" data-en="Full Arabic &amp; English support">دعم عربي وإنجليزي كامل</li>
+            </ul>
+            <a href="#demo" class="btn btn-ghost btn-full" data-ar="جرّب النموذج" data-en="Try Concept Demo">جرّب النموذج</a>
+          </article>
+
+          <!-- Growth (Featured) -->
+          <article class="price-card featured">
+            <span class="popular-badge" data-ar="الأكثر ملاءمة للشركات" data-en="Most Popular">الأكثر ملاءمة للشركات</span>
+            <div class="price-head">
+              <h3 data-ar="النمو" data-en="Growth">النمو</h3>
+              <p data-ar="لفرق الدعم والمبيعات المتنامية في السعودية والخليج." data-en="For scaling support and sales teams in GCC.">لفرق الدعم والمبيعات المتنامية في السعودية والخليج.</p>
+            </div>
+            <div class="price-amount">
+              <strong class="mono price-num" data-monthly="2,190" data-annual="1,752">2,190</strong>
+              <span class="price-cur" data-ar="ر.س / شهرياً" data-en="SAR / mo">ر.س / شهرياً</span>
+            </div>
+            <ul class="price-features">
+              <li data-ar="٦ وكلاء (دعم، مبيعات، تقارير، فوترة)" data-en="6 specialized agents">٦ وكلاء (دعم، مبيعات، تقارير، فوترة)</li>
+              <li data-ar="حتى ٢٠,٠٠٠ محادثة شهرياً" data-en="Up to 20,000 conversations / mo">حتى ٢٠,٠٠٠ محادثة شهرياً</li>
+              <li data-ar="مسارات عمل غير محدودة + سجل تدقيق" data-en="Unlimited workflows &amp; audit logs">مسارات عمل غير محدودة + سجل تدقيق</li>
+              <li data-ar="تحليلات متقدمة ٩٠ يوماً + تصدير" data-en="90-day analytics &amp; exports">تحليلات متقدمة ٩٠ يوماً + تصدير</li>
+            </ul>
+            <a href="#demo" class="btn btn-primary btn-full" data-ar="ابدأ التجربة التفاعلية" data-en="Launch Interactive Demo">ابدأ التجربة التفاعلية</a>
+          </article>
+
+          <!-- Enterprise -->
+          <article class="price-card">
+            <div class="price-head">
+              <h3 data-ar="المؤسسات" data-en="Enterprise">المؤسسات</h3>
+              <p data-ar="تخصيص كامل، استضافة خاصة، وتكامل مع الأنظمة الداخلية." data-en="Custom guardrails, private hosting, and ERP/CRM APIs.">تخصيص كامل، استضافة خاصة، وتكامل مع الأنظمة الداخلية.</p>
+            </div>
+            <div class="price-amount">
+              <strong class="mono price-num" data-monthly="5,400" data-annual="4,320">5,400</strong>
+              <span class="price-cur" data-ar="ر.س / شهرياً" data-en="SAR / mo">ر.س / شهرياً</span>
+            </div>
+            <ul class="price-features">
+              <li data-ar="وكلاء غير محدودين وصلاحيات أدوار" data-en="Unlimited agents &amp; RBAC">وكلاء غير محدودين وصلاحيات أدوار</li>
+              <li data-ar="ربط مخصص مع أنظمة ERP و CRM" data-en="Custom ERP &amp; CRM integrations">ربط مخصص مع أنظمة ERP و CRM</li>
+              <li data-ar="خيارات استضافة داخل المملكة" data-en="In-Kingdom hosting options">خيارات استضافة داخل المملكة</li>
+              <li data-ar="اتفاقية مستوى خدمة مخصصة (SLA)" data-en="Dedicated SLA &amp; onboarding">اتفاقية مستوى خدمة مخصصة (SLA)</li>
+            </ul>
+            <a href="../../index.html#contact" class="btn btn-ghost btn-full" data-ar="اطلب نظاماً مشابهاً من نيكسورا" data-en="Request a Build via NEXORA">اطلب نظاماً مشابهاً من نيكسورا</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-container">
+        <div class="section-head">
+          <span class="section-kicker" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</span>
+          <h2 class="section-title" data-ar="أسئلة متكررة حول PulseAI." data-en="Common questions about PulseAI.">أسئلة متكررة حول PulseAI.</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-ar="هل هذا النظام متصل بنموذج ذكاء اصطناعي حقيقي؟" data-en="Is this demo connected to a live AI model?">هل هذا النظام متصل بنموذج ذكاء اصطناعي حقيقي؟</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p data-ar="لا. PulseAI هو نموذج منتج تفاعلي (Concept) ببيانات وردود محاكاة محلياً في المتصفح لعرض تجربة الاستخدام، وتصميم لوحة التحكم، والأتمتة باللغتين العربية والإنجليزية." data-en="No. PulseAI is an interactive product concept with locally simulated data and scripted responses to demonstrate bilingual AI operations UX and dashboard architecture.">لا. PulseAI هو نموذج منتج تفاعلي (Concept) ببيانات وردود محاكاة محلياً في المتصفح لعرض تجربة الاستخدام، وتصميم لوحة التحكم، والأتمتة باللغتين العربية والإنجليزية.</p>
+            </div>
           </div>
-          <div class="form-actions">
-            <button class="btn btn-primary" type="submit" data-en="Send Inquiry" data-ar="إرسال الطلب">Send Inquiry</button>
-            <a class="btn" id="waLink" href="#" target="_blank" rel="noopener noreferrer" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-ar="كيف يدعم النظام اللغتين العربية والإنجليزية؟" data-en="How does bilingual Arabic &amp; English support work?">كيف يدعم النظام اللغتين العربية والإنجليزية؟</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p data-ar="الواجهة مبنية لدعم RTL و LTR بشكل أصيل، بحيث تتبدل القوائم، الرسوم البيانية، سجل النشاط، ومسارات العمل، وحتى ردود المحادثة المحاكاة فور تغيير اللغة." data-en="The interface is engineered natively for RTL and LTR, instantly switching navigation, SVG charts, activity feeds, workflows, and simulated agent replies.">الواجهة مبنية لدعم RTL و LTR بشكل أصيل، بحيث تتبدل القوائم، الرسوم البيانية، سجل النشاط، ومسارات العمل، وحتى ردود المحادثة المحاكاة فور تغيير اللغة.</p>
+            </div>
           </div>
-          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        </form>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-ar="ما الذي يمكنني تجربته داخل لوحة التحكم؟" data-en="What can I interact with inside the live dashboard?">ما الذي يمكنني تجربته داخل لوحة التحكم؟</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p data-ar="يمكنك التنقل بين ٦ شاشات، تفعيل وإيقاف الوكلاء، التحدث مع وكيل محاكى، تعطيل خطوات في مسار العمل وتشغيل اختبار حي بسجل تنفيذ، وتغيير النطاق الزمني للتحليلات (٧ / ٣٠ / ٩٠ يوماً)." data-en="You can switch across 6 views, toggle agents online/paused, message a scripted agent, toggle workflow steps and run an animated test log, filter the inbox, and switch 7d/30d/90d analytics.">يمكنك التنقل بين ٦ شاشات، تفعيل وإيقاف الوكلاء، التحدث مع وكيل محاكى، تعطيل خطوات في مسار العمل وتشغيل اختبار حي بسجل تنفيذ، وتغيير النطاق الزمني للتحليلات (٧ / ٣٠ / ٩٠ يوماً).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-ar="هل يمكن بناء لوحة عمليات حقيقية مماثلة لشركتي؟" data-en="Can NEXORA build a real production dashboard like this?">هل يمكن بناء لوحة عمليات حقيقية مماثلة لشركتي؟</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p data-ar="نعم، يقوم استوديو نيكسورا بتصميم وتطوير تطبيقات ويب ولوحات عمليات مخصصة مرتبطة ببيانات شركتك وقنواتها الفعلية. يمكنك العودة لصفحة نيكسورا للتواصل." data-en="Yes — NEXORA designs and engineers custom production web apps and AI operations consoles integrated with your real data and channels. Use the link in the footer to reach NEXORA.">نعم، يقوم استوديو نيكسورا بتصميم وتطوير تطبيقات ويب ولوحات عمليات مخصصة مرتبطة ببيانات شركتك وقنواتها الفعلية. يمكنك العودة لصفحة نيكسورا للتواصل.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-copy">
+            <h2 data-ar="جاهز لاستكشاف لوحة العمليات التفاعلية؟" data-en="Ready to explore the interactive console?">جاهز لاستكشاف لوحة العمليات التفاعلية؟</h2>
+            <p data-ar="جرّب الوكلاء ومسارات العمل والتحليلات الآن مباشرة في المتصفح." data-en="Test agents, visual workflows, and analytics right in your browser.">جرّب الوكلاء ومسارات العمل والتحليلات الآن مباشرة في المتصفح.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="#demo" class="btn btn-primary btn-lg" data-ar="جرّب اللوحة التفاعلية" data-en="Try the Live Demo">جرّب اللوحة التفاعلية</a>
+            <a href="../../index.html#contact" class="btn btn-ghost btn-lg" data-ar="تواصل مع نيكسورا" data-en="Contact NEXORA">تواصل مع نيكسورا</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 NEXORA CODE</span>
-      <span><a href="../../index.html" data-en="NEXORA CODE" data-ar="نيكسورا كود">NEXORA CODE</a></span>
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="2" y="2" width="28" height="28" rx="8" stroke="url(#brandGradFoot)" stroke-width="2"/>
+              <path d="M8 17h4l2.5-6 3.5 11 2.5-5H24" stroke="url(#brandGradFoot)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="brandGradFoot" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8B5CF6"/>
+                  <stop offset="1" stop-color="#22D3EE"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">Pulse<span class="brand-accent">AI</span></span>
+        </a>
+        <p class="footer-disclaimer" data-ar="تنويه: PulseAI هو نموذج منتج تفاعلي (Concept) ببيانات تجريبية محاكاة بالكامل ولا يمثل خدمة متصلة بذكاء اصطناعي فعلي أو عملاء حقيقيين." data-en="Disclaimer: PulseAI is an interactive product concept using simulated sample data. No live AI service, real customer logos, or production metrics are claimed.">
+          تنويه: PulseAI هو نموذج منتج تفاعلي (Concept) ببيانات تجريبية محاكاة بالكامل ولا يمثل خدمة متصلة بذكاء اصطناعي فعلي أو عملاء حقيقيين.
+        </p>
+      </div>
+
+      <div class="footer-meta">
+        <div class="footer-links">
+          <a href="#features" data-ar="المزايا" data-en="Features">المزايا</a>
+          <a href="#demo" data-ar="التجربة التفاعلية" data-en="Live Demo">التجربة التفاعلية</a>
+          <a href="#pricing" data-ar="الباقات" data-en="Pricing">الباقات</a>
+          <a href="#faq" data-ar="الأسئلة" data-en="FAQ">الأسئلة</a>
+        </div>
+        <p class="footer-credit">
+          <span data-ar="نموذج SaaS تفاعلي من تصميم وتطوير" data-en="Interactive SaaS concept crafted by">نموذج SaaS تفاعلي من تصميم وتطوير</span>
+          <a href="../../index.html" data-ar="استوديو نيكسورا الرقمي" data-en="NEXORA Digital Studio">استوديو نيكسورا الرقمي</a>
+        </p>
+      </div>
     </div>
   </footer>
 
-  <script src="../_shared/demo.js"></script>
-  <script>
-    (function () {
-      const waNum = '966505639904';
-      const waLink = document.getElementById('waLink');
-      const status = document.getElementById('formStatus');
-      const isAr = () => document.documentElement.lang === 'ar';
-      if (waLink) waLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent('Hello NEXORA, I would like to start an AI project.')}`;
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
 
-      const cmd = document.getElementById('cmd');
-      const cmdRun = document.getElementById('cmdRun');
-      const cmdOut = document.getElementById('cmdOut');
-      const replies = {
-        en: ['Processing your request...', 'Agent assigned.', 'Workflow scheduled.', 'Report ready in the dashboard.'],
-        ar: ['يتم معالجة طلبك...', 'تم تخصيص وكيل.', 'تم جدولة العملية.', 'التقرير جاهز في لوحة التحكم.']
-      };
-      function runCmd() {
-        const text = cmd.value.trim();
-        if (!text) { cmdOut.textContent = isAr() ? 'اكتب أمرًا أولاً.' : 'Type a command first.'; return; }
-        cmdOut.textContent = isAr() ? 'يتم المعالجة...' : 'Processing...';
-        setTimeout(() => {
-          const r = replies[isAr() ? 'ar' : 'en'];
-          cmdOut.textContent = r[Math.floor(Math.random() * r.length)];
-        }, 900);
-      }
-      cmdRun.addEventListener('click', runCmd);
-      cmd.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runCmd(); } });
-
-      const form = document.getElementById('contactForm');
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const brief = document.getElementById('brief').value.trim();
-        if (!name || !email || !brief) { status.textContent = isAr() ? 'يرجى تعبئة الحقول.' : 'Please complete the fields.'; status.classList.add('error'); return; }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = isAr() ? 'بريد غير صحيح.' : 'Invalid email.'; status.classList.add('error'); return; }
-        const body = `Name: ${name}\nEmail: ${email}\n\n${brief}`;
-        window.location.href = `mailto:nxoracode@gmail.com?subject=${encodeURIComponent('NEXORA AI Inquiry')}&body=${encodeURIComponent(body)}`;
-        status.classList.remove('error');
-        status.textContent = isAr() ? 'تم تجهيز الطلب للبريد.' : 'Inquiry prepared for your email client.';
-        form.reset();
-      });
-    })();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>

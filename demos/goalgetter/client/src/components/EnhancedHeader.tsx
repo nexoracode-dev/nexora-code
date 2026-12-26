@@ -72,7 +72,7 @@ export function EnhancedHeader() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
-              className="hidden md:flex items-center space-x-2 bg-muted/50 px-4 py-2 rounded-full"
+              className="hidden md:flex items-center gap-2 bg-muted/50 px-4 py-2 rounded-full"
             >
               <span className="text-sm text-muted-foreground">
                 {t('header.welcome' as any) || 'Welcome'}

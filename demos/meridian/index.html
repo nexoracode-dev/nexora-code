@@ -1,197 +1,536 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-demo-title="Meridian Advisory — Business Website" data-demo-title-ar="ميريديان — موقع شركات">Meridian Advisory — Business Website</title>
-  <meta name="description" content="Business website concept by NEXORA CODE.">
+  <title>ميريديان للاستشارات — استشارات الإدارة والاستراتيجية | الرياض والخليج</title>
+  <meta name="description" content="ميريديان للاستشارات: شركة استشارات إدارية واستراتيجية مقرها الرياض، تخدم المؤسسات والشركات في المملكة والخليج. نموذج حي من تصميم نيكسورا.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1424'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23d8b97a' stroke-width='1.8'/%3E%3Cellipse cx='16' cy='16' rx='4.2' ry='10' fill='none' stroke='%23d8b97a' stroke-width='1.4'/%3E%3Cline x1='6' y1='16' x2='26' y2='16' stroke='%23d8b97a' stroke-width='1.4'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../_shared/base.css">
-  <style>
-    .card-media {
-      width: 100%;
-      height: 160px;
-      overflow: hidden;
-      border-radius: 12px;
-      background: var(--obs-elev);
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 22px;
-      display: block;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a href="#main" class="skip-link" data-ar="تخطي إلى المحتوى" data-en="Skip to content">Skip to content</a>
+  <div class="meridian-progress" id="meridianProgress" aria-hidden="true"></div>
+  <a href="#main" class="skip-link" data-ar="تخطي إلى المحتوى الرئيسي" data-en="Skip to main content">تخطي إلى المحتوى الرئيسي</a>
+
+  <!-- Demo Top Bar (Back to NEXORA) -->
   <div class="demo-bar">
     <div class="container demo-bar-inner">
-      <a class="back-link" href="../../index.html#work" data-ar="← العودة إلى نيكسورا" data-en="← Back to NEXORA">← Back to NEXORA</a>
-      <span class="demo-note" data-ar="نموذج شركات — نيكسورا كود" data-en="Business demo — NEXORA CODE">Business demo — NEXORA CODE</span>
+      <a href="../../index.html#work" class="back-link">
+        <span class="back-arrow" aria-hidden="true">←</span>
+        <span data-ar="العودة إلى نيكسورا" data-en="Back to NEXORA">العودة إلى نيكسورا</span>
+      </a>
+      <span class="demo-note" data-ar="نموذج حي لقطاع الاستشارات — تصميم نيكسورا" data-en="Live Advisory Concept — Crafted by NEXORA">نموذج حي لقطاع الاستشارات — تصميم نيكسورا</span>
     </div>
   </div>
 
-  <header class="site-nav">
-    <div class="container nav-row">
-      <a class="brand" href="#top">MERIDIAN<span class="brand-dot">.</span></a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
-        <a href="#work" data-en="Work" data-ar="الأعمال">Work</a>
-        <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+  <!-- Sticky Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-row">
+      <a href="#top" class="brand" aria-label="Meridian Advisory">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.4"/>
+            <ellipse cx="16" cy="16" rx="5.5" ry="13" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="3" y1="16" x2="29" y2="16" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-ar="ميريديان" data-en="MERIDIAN">ميريديان</span>
+          <span class="brand-sub" data-ar="للاستشارات الاستراتيجية" data-en="ADVISORY">للاستشارات الاستراتيجية</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="primaryNav" aria-label="Primary">
+        <a href="#capabilities" data-ar="القدرات" data-en="Capabilities">القدرات</a>
+        <a href="#industries" data-ar="القطاعات" data-en="Industries">القطاعات</a>
+        <a href="#approach" data-ar="منهجيتنا" data-en="How We Work">منهجيتنا</a>
+        <a href="#insights" data-ar="الرؤى" data-en="Insights">الرؤى</a>
+        <a href="#offices" data-ar="مكاتبنا" data-en="Offices">مكاتبنا</a>
       </nav>
-      <div class="nav-actions">
-        <button class="lang-btn" id="demoLang" type="button">عربي</button>
-        <a class="btn btn-primary" href="#contact" data-en="Start a Project" data-ar="ابدأ مشروعك">Start a Project</a>
+
+      <div class="header-actions">
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">EN</button>
+        <a href="#consultation" class="btn btn-gold btn-sm header-cta" data-ar="احجز استشارة" data-en="Book a Consultation">احجز استشارة</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="container mobile-drawer-inner">
+        <a href="#capabilities" data-ar="القدرات الاستشارية" data-en="Capabilities">القدرات الاستشارية</a>
+        <a href="#industries" data-ar="القطاعات التي نخدمها" data-en="Industries">القطاعات التي نخدمها</a>
+        <a href="#approach" data-ar="منهجية العمل" data-en="How We Work">منهجية العمل</a>
+        <a href="#insights" data-ar="الرؤى والدراسات" data-en="Insights">الرؤى والدراسات</a>
+        <a href="#leadership" data-ar="القيادة والحوكمة" data-en="Leadership">القيادة والحوكمة</a>
+        <a href="#offices" data-ar="مكاتبنا الإقليمية" data-en="Offices">مكاتبنا الإقليمية</a>
+        <a href="#consultation" class="btn btn-gold" data-ar="احجز استشارة تنفيذية" data-en="Book a Consultation">احجز استشارة تنفيذية</a>
       </div>
     </div>
   </header>
 
   <main id="main">
+    <!-- Hero Section -->
     <section class="hero" id="top">
-      <div class="container hero-grid">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-boardroom.webp" alt="" class="hero-img" fetchpriority="high">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-inner">
         <div class="hero-copy">
-          <span class="eyebrow"><span class="pulse-dot"></span> <span data-en="Business Website" data-ar="موقع شركات">Business Website</span></span>
-          <h1>Strategic growth, <em>engineered for scale.</em></h1>
-          <p data-en="A crisp corporate site with clear hierarchy and high-intent inquiry paths for advisory firms." data-ar="موقع شركات واضح وسلس يوجه الزوّار إلى طلب الاستشارة.">A crisp corporate site with clear hierarchy and high-intent inquiry paths for advisory firms.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact" data-en="Book a Consultation" data-ar="احجز استشارة">Book a Consultation</a>
-            <a class="btn" href="#work" data-en="See Work" data-ar="شاهد الأعمال">See Work</a>
+          <p class="hero-kicker reveal">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            <span data-ar="الرياض · جدة · دبي — استشارات الإدارة والاستراتيجية" data-en="Riyadh · Jeddah · Dubai — Management &amp; Strategy Advisory">الرياض · جدة · دبي — استشارات الإدارة والاستراتيجية</span>
+          </p>
+
+          <h1 class="hero-title reveal" style="--delay: 80ms" data-ar="وضوح استراتيجي لقرارات تقود التحول في المملكة والخليج." data-en="Strategic clarity for decisions shaping Saudi Arabia and the GCC.">
+            وضوح استراتيجي لقرارات تقود التحول في المملكة والخليج.
+          </h1>
+
+          <p class="hero-lead reveal" style="--delay: 150ms" data-ar="تعمل ميريديان للاستشارات جنباً إلى جنب مع مجالس الإدارات والقيادات التنفيذية لتصميم استراتيجيات النمو، وتسريع برامج رؤية ٢٠٣٠، وبناء قدرات تشغيلية ورقمية مستدامة." data-en="Meridian Advisory partners with boards and executive teams across the Kingdom and the GCC to architect growth strategies, accelerate Vision 2030 mandates, and deliver enduring operational and digital value.">
+            تعمل ميريديان للاستشارات جنباً إلى جنب مع مجالس الإدارات والقيادات التنفيذية لتصميم استراتيجيات النمو، وتسريع برامج رؤية ٢٠٣٠، وبناء قدرات تشغيلية ورقمية مستدامة.
+          </p>
+
+          <div class="hero-actions reveal" style="--delay: 220ms">
+            <a href="#consultation" class="btn btn-gold" data-ar="احجز استشارة تنفيذية" data-en="Book a Consultation">احجز استشارة تنفيذية</a>
+            <a href="#capabilities" class="btn btn-outline-light" data-ar="استكشف قدراتنا" data-en="Explore Capabilities">استكشف قدراتنا</a>
           </div>
         </div>
-        <div class="hero-visual">
-          <img src="assets/hero-visual.webp" alt="Meridian Advisory dashboard visualization" loading="lazy">
+
+        <div class="hero-strip reveal" style="--delay: 280ms">
+          <div class="strip-item">
+            <span class="strip-label" data-ar="المقر الرئيسي" data-en="Headquarters">المقر الرئيسي</span>
+            <strong data-ar="الرياض، المملكة العربية السعودية" data-en="Riyadh, Kingdom of Saudi Arabia">الرياض، المملكة العربية السعودية</strong>
+          </div>
+          <div class="strip-item">
+            <span class="strip-label" data-ar="مجالات التركيز" data-en="Core Focus">مجالات التركيز</span>
+            <strong data-ar="التحول الوطني · الاستراتيجية · الاندماج والاستحواذ" data-en="Vision 2030 · Strategy · M&amp;A Advisory">التحول الوطني · الاستراتيجية · الاندماج والاستحواذ</strong>
+          </div>
+          <div class="strip-item">
+            <span class="strip-label" data-ar="نموذج العمل" data-en="Engagement Model">نموذج العمل</span>
+            <strong data-ar="فرق استشارية بقيادة الشركاء" data-en="Partner-Led Advisory Teams">فرق استشارية بقيادة الشركاء</strong>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="services">
+    <!-- Capabilities / Services Section (6 Practice Areas) -->
+    <section class="section section-light" id="capabilities">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag" data-en="What we do" data-ar="ما نقدمه">What we do</span>
-          <h2 class="section-title" data-en="Built around clarity and trust." data-ar="مبني على الوضوح والثقة.">Built around clarity and trust.</h2>
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker" data-ar="القدرات الاستشارية" data-en="CAPABILITIES">القدرات الاستشارية</span>
+            <h2 class="section-title" data-ar="ست ممارسات متخصصة لمواجهة التحديات الأكثر تعقيداً." data-en="Six specialized practices built for complex mandates.">ست ممارسات متخصصة لمواجهة التحديات الأكثر تعقيداً.</h2>
+          </div>
+          <p class="section-desc" data-ar="نجمع بين الصرامة التحليلية والفهم العميق للبيئة التنظيمية والاقتصادية في المملكة ودول الخليج لتحقيق أثر قابل للقياس." data-en="We combine analytical rigor with deep fluency in Saudi and GCC regulatory and commercial dynamics to turn ambition into measurable outcomes.">
+            نجمع بين الصرامة التحليلية والفهم العميق للبيئة التنظيمية والاقتصادية في المملكة ودول الخليج لتحقيق أثر قابل للقياس.
+          </p>
         </div>
-        <div class="grid grid-3">
-          <article class="card">
-            <div class="card-media"><img src="assets/service-corporate.webp" alt="Corporate Sites" loading="lazy"></div>
-            <h3>Corporate Sites</h3>
-            <p data-en="Conversion-focused layouts that establish authority." data-ar="تصاميم تُبرز هيئة الشركة وتزيد الثقة.">Conversion-focused layouts that establish authority.</p>
+
+        <div class="capabilities-grid" id="capabilitiesGrid">
+          <!-- Rendered by app.js for clean bilingual synchronization -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries Served (Interactive Tabs) -->
+    <section class="section section-navy" id="industries">
+      <div class="container">
+        <div class="section-head section-head-dark reveal">
+          <div>
+            <span class="section-kicker" data-ar="القطاعات التي نخدمها" data-en="INDUSTRIES">القطاعات التي نخدمها</span>
+            <h2 class="section-title" data-ar="خبرة قطاعية عميقة عبر محركات الاقتصاد الإقليمي." data-en="Sector depth across the region's growth engines.">خبرة قطاعية عميقة عبر محركات الاقتصاد الإقليمي.</h2>
+          </div>
+          <p class="section-desc" data-ar="اختر قطاعاً لاستعراض أبرز التحديات والحلول الاستشارية التي تقدمها فرقنا المتخصصة." data-en="Select a sector to explore how our specialist teams advise institutions navigating structural change.">
+            اختر قطاعاً لاستعراض أبرز التحديات والحلول الاستشارية التي تقدمها فرقنا المتخصصة.
+          </p>
+        </div>
+
+        <div class="industries-shell reveal">
+          <div class="industry-tabs" id="industryTabs" role="tablist" aria-label="Industries"></div>
+          <div class="industry-panel" id="industryPanel" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How We Work (4-Step Process Timeline) -->
+    <section class="section section-stone" id="approach">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker" data-ar="منهجية العمل" data-en="HOW WE WORK">منهجية العمل</span>
+            <h2 class="section-title" data-ar="أربع مراحل منضبطة من التشخيص إلى الأثر المستدام." data-en="Four disciplined stages from diagnosis to lasting impact.">أربع مراحل منضبطة من التشخيص إلى الأثر المستدام.</h2>
+          </div>
+          <p class="section-desc" data-ar="لا نكتفي بتسليم العروض التقديمية؛ نعمل مع فرقكم الداخلية لضمان انتقال الاستراتيجية إلى نتائج ملموسة." data-en="We do not stop at slide decks. Our teams work shoulder-to-shoulder with your leadership to translate strategy into operating reality.">
+            لا نكتفي بتسليم العروض التقديمية؛ نعمل مع فرقكم الداخلية لضمان انتقال الاستراتيجية إلى نتائج ملموسة.
+          </p>
+        </div>
+
+        <ol class="process-timeline" id="processTimeline">
+          <li class="process-step reveal">
+            <span class="step-num">01</span>
+            <h3 data-ar="التشخيص والمواءمة" data-en="Diagnose &amp; Align">التشخيص والمواءمة</h3>
+            <p data-ar="تحليل معمّق للأداء المالي والتشغيلي والبيئة التنافسية، ومواءمة أهداف مجلس الإدارة والإدارة التنفيذية حول أولويات واضحة." data-en="Rapid baseline diagnostics across financial, operational, and market dimensions to align board and executive priorities.">تحليل معمّق للأداء المالي والتشغيلي والبيئة التنافسية، ومواءمة أهداف مجلس الإدارة والإدارة التنفيذية حول أولويات واضحة.</p>
+          </li>
+          <li class="process-step reveal" style="--delay: 80ms">
+            <span class="step-num">02</span>
+            <h3 data-ar="هندسة الاستراتيجية" data-en="Architect Strategy">هندسة الاستراتيجية</h3>
+            <p data-ar="تصميم خيارات استراتيجية مدعومة بالبيانات، ونماذج أعمال قابلة للتنفيذ، وخارطة طريق محددة المعالم ومؤشرات الأداء." data-en="Data-backed strategic options, resilient operating models, and a sequenced roadmap with clear value milestones and KPIs.">تصميم خيارات استراتيجية مدعومة بالبيانات، ونماذج أعمال قابلة للتنفيذ، وخارطة طريق محددة المعالم ومؤشرات الأداء.</p>
+          </li>
+          <li class="process-step reveal" style="--delay: 160ms">
+            <span class="step-num">03</span>
+            <h3 data-ar="التفعيل والتنفيذ" data-en="Mobilize &amp; Execute">التفعيل والتنفيذ</h3>
+            <p data-ar="تأسيس مكاتب إدارة التحول، وتسريع المبادرات ذات الأولوية، وإدارة المخاطر لضمان الالتزام بالجداول الزمنية." data-en="Standing up transformation management offices, accelerating priority initiatives, and maintaining executive delivery cadence.">تأسيس مكاتب إدارة التحول، وتسريع المبادرات ذات الأولوية، وإدارة المخاطر لضمان الالتزام بالجداول الزمنية.</p>
+          </li>
+          <li class="process-step reveal" style="--delay: 240ms">
+            <span class="step-num">04</span>
+            <h3 data-ar="نقل المعرفة والاستدامة" data-en="Transfer &amp; Sustain">نقل المعرفة والاستدامة</h3>
+            <p data-ar="بناء قدرات الفرق الداخلية وتوطين أدوات الحوكمة والمتابعة لضمان استمرارية النتائج بعد انتهاء المشروع." data-en="Upskilling internal teams and embedding governance routines so performance gains endure well beyond the engagement.">بناء قدرات الفرق الداخلية وتوطين أدوات الحوكمة والمتابعة لضمان استمرارية النتائج بعد انتهاء المشروع.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Impact Section (Explicitly Labeled Illustrative Sample Figures) -->
+    <section class="section section-ink" id="impact">
+      <div class="container">
+        <div class="impact-header reveal">
+          <div>
+            <span class="section-kicker" data-ar="مؤشرات الأثر" data-en="IMPACT BENCHMARKS">مؤشرات الأثر</span>
+            <h2 class="section-title" data-ar="نتائج مصممة لتحقيق قيمة طويلة الأمد." data-en="Engineered for measurable, long-term value.">نتائج مصممة لتحقيق قيمة طويلة الأمد.</h2>
+          </div>
+          <div class="sample-disclaimer" role="note">
+            <span class="disclaimer-dot" aria-hidden="true"></span>
+            <span data-ar="أرقام توضيحية تجريبية للعرض فقط — لا تمثل بيانات عملاء حقيقيين." data-en="Illustrative sample figures for demo purposes only — not actual client metrics.">أرقام توضيحية تجريبية للعرض فقط — لا تمثل بيانات عملاء حقيقيين.</span>
+          </div>
+        </div>
+
+        <div class="impact-grid">
+          <div class="impact-card reveal">
+            <div class="impact-value"><span class="count-num" data-target="48" data-suffix="+">48+</span></div>
+            <h3 data-ar="برنامج تحول استراتيجي (توضيحي)" data-en="Transformation Mandates (Sample)">برنامج تحول استراتيجي (توضيحي)</h3>
+            <p data-ar="نموذج لحجم البرامج عبر القطاعين العام والخاص في أسواق الخليج." data-en="Illustrative portfolio scale across public and private GCC institutions.">نموذج لحجم البرامج عبر القطاعين العام والخاص في أسواق الخليج.</p>
+          </div>
+          <div class="impact-card reveal" style="--delay: 80ms">
+            <div class="impact-value"><span class="count-num" data-target="18" data-suffix="%">18%</span></div>
+            <h3 data-ar="تحسن تشغيلي مستهدف (توضيحي)" data-en="Target Margin Uplift (Sample)">تحسن تشغيلي مستهدف (توضيحي)</h3>
+            <p data-ar="مؤشر افتراضي لمتوسط كفاءة التكلفة والعمليات خلال ١٨ شهراً." data-en="Illustrative operating efficiency benchmark over an 18-month horizon.">مؤشر افتراضي لمتوسط كفاءة التكلفة والعمليات خلال ١٨ شهراً.</p>
+          </div>
+          <div class="impact-card reveal" style="--delay: 160ms">
+            <div class="impact-value"><span class="count-num" data-target="6" data-suffix="">6</span></div>
+            <h3 data-ar="قطاعات استراتيجية رئيسية" data-en="Core Industry Practices">قطاعات استراتيجية رئيسية</h3>
+            <p data-ar="الطاقة، العقار، الرعاية الصحية، التجزئة، القطاع العام، والخدمات المالية." data-en="Energy, real estate, healthcare, retail, public sector, and financial services.">الطاقة، العقار، الرعاية الصحية، التجزئة، القطاع العام، والخدمات المالية.</p>
+          </div>
+          <div class="impact-card reveal" style="--delay: 240ms">
+            <div class="impact-value"><span class="count-num" data-target="3" data-suffix="">3</span></div>
+            <h3 data-ar="مكاتب إقليمية متكاملة" data-en="Regional GCC Hubs">مكاتب إقليمية متكاملة</h3>
+            <p data-ar="تغطية متصلة انطلاقاً من الرياض وجدة ودبي لخدمة المشاريع العابرة للحدود." data-en="Connected coverage from Riyadh, Jeddah, and Dubai for cross-border mandates.">تغطية متصلة انطلاقاً من الرياض وجدة ودبي لخدمة المشاريع العابرة للحدود.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights & Articles Section -->
+    <section class="section section-light" id="insights">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker" data-ar="الرؤى والأبحاث" data-en="INSIGHTS &amp; PERSPECTIVES">الرؤى والأبحاث</span>
+            <h2 class="section-title" data-ar="قراءات تنفيذية في اقتصاد المنطقة وتحولاته." data-en="Executive perspectives on regional transformation.">قراءات تنفيذية في اقتصاد المنطقة وتحولاته.</h2>
+          </div>
+          <p class="section-desc" data-ar="مقالات وموجزات تحليلية حول تخصيص رأس المال، والتحول الرقمي، واستراتيجيات التوسع في الخليج." data-en="Curated briefings on capital allocation, enterprise AI adoption, and cross-border expansion across the GCC.">
+            مقالات وموجزات تحليلية حول تخصيص رأس المال، والتحول الرقمي، واستراتيجيات التوسع في الخليج.
+          </p>
+        </div>
+
+        <div class="insights-grid" id="insightsGrid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Practice Governance Section (Non-Identifying Imagery & Generic Roles) -->
+    <section class="section section-stone" id="leadership">
+      <div class="container">
+        <div class="leadership-layout">
+          <div class="leadership-media reveal">
+            <img src="assets/team-office.webp" alt="" loading="lazy">
+            <div class="leadership-caption">
+              <span class="caption-tag" data-ar="نموذج الشراكة" data-en="PARTNER-LED MODEL">نموذج الشراكة</span>
+              <p data-ar="مكاتب ميريديان — بيئة عمل مبنية على السرية، والاستقلالية، والمشاركة المباشرة للشركاء." data-en="Meridian Advisory offices — structured around confidentiality, independence, and direct partner involvement.">مكاتب ميريديان — بيئة عمل مبنية على السرية، والاستقلالية، والمشاركة المباشرة للشركاء.</p>
+            </div>
+          </div>
+
+          <div class="leadership-copy reveal" style="--delay: 100ms">
+            <span class="section-kicker" data-ar="القيادة والحوكمة" data-en="LEADERSHIP &amp; GOVERNANCE">القيادة والحوكمة</span>
+            <h2 class="section-title" data-ar="هيكل قيادي بقيادة الشركاء في كل مشروع." data-en="Senior partner stewardship on every engagement.">هيكل قيادي بقيادة الشركاء في كل مشروع.</h2>
+            <p class="leadership-intro" data-ar="بدلاً من تفويض المشاريع الحساسة إلى فرق مبتدئة، يشارك قادة الممارسات لدينا بشكل مباشر في صياغة الفرضيات وجلسات مجلس الإدارة من اليوم الأول." data-en="Rather than delegating mission-critical mandates to junior layers, our practice leaders stay directly involved in hypothesis framing and boardroom counsel from day one.">
+              بدلاً من تفويض المشاريع الحساسة إلى فرق مبتدئة، يشارك قادة الممارسات لدينا بشكل مباشر في صياغة الفرضيات وجلسات مجلس الإدارة من اليوم الأول.
+            </p>
+
+            <div class="roles-grid">
+              <div class="role-card">
+                <span class="role-code">01</span>
+                <h3 data-ar="الشريك الإداري — الاستراتيجية والتحول" data-en="Managing Partner — Strategy &amp; Transformation">الشريك الإداري — الاستراتيجية والتحول</h3>
+                <p data-ar="يشرف على استراتيجيات المجموعات الكبرى، وإعادة هيكلة المحافظ، وحوكمة مجالس الإدارات." data-en="Oversees group strategy, portfolio restructuring, and board-level governance across the Kingdom.">يشرف على استراتيجيات المجموعات الكبرى، وإعادة هيكلة المحافظ، وحوكمة مجالس الإدارات.</p>
+              </div>
+              <div class="role-card">
+                <span class="role-code">02</span>
+                <h3 data-ar="شريك أول — القطاع العام ورؤية ٢٠٣٠" data-en="Senior Partner — Public Sector &amp; Vision 2030">شريك أول — القطاع العام ورؤية ٢٠٣٠</h3>
+                <p data-ar="يقود تصميم السياسات القطاعية، ومكاتب تحقيق الرؤية، وبرامج الشراكة بين القطاعين العام والخاص." data-en="Leads sector policy design, realization offices, and public-private delivery frameworks.">يقود تصميم السياسات القطاعية، ومكاتب تحقيق الرؤية، وبرامج الشراكة بين القطاعين العام والخاص.</p>
+              </div>
+              <div class="role-card">
+                <span class="role-code">03</span>
+                <h3 data-ar="شريك — التحول الرقمي والبيانات" data-en="Partner — Digital, Data &amp; AI Practice">شريك — التحول الرقمي والبيانات</h3>
+                <p data-ar="يدير برامج الحداثة الرقمية، وحوكمة البيانات المؤسسية، وتبني حلول الذكاء الاصطناعي." data-en="Directs enterprise modernization, data governance, and applied AI deployment programs.">يدير برامج الحداثة الرقمية، وحوكمة البيانات المؤسسية، وتبني حلول الذكاء الاصطناعي.</p>
+              </div>
+              <div class="role-card">
+                <span class="role-code">04</span>
+                <h3 data-ar="شريك — الاندماج والاستحواذ والتمويل" data-en="Partner — M&amp;A &amp; Corporate Finance">شريك — الاندماج والاستحواذ والتمويل</h3>
+                <p data-ar="يتولى العناية الواجبة التجارية، وتقييم الصفقات، وخطط الاندماج ما بعد الاستحواذ." data-en="Directs commercial due diligence, transaction valuation, and post-merger integration.">يتولى العناية الواجبة التجارية، وتقييم الصفقات، وخطط الاندماج ما بعد الاستحواذ.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regional Offices Section -->
+    <section class="section section-navy" id="offices">
+      <div class="container">
+        <div class="section-head section-head-dark reveal">
+          <div>
+            <span class="section-kicker" data-ar="مكاتبنا الإقليمية" data-en="REGIONAL PRESENCE">مكاتبنا الإقليمية</span>
+            <h2 class="section-title" data-ar="حضور ميداني في المراكز الاقتصادية الرئيسية." data-en="Grounded in the region's key economic hubs.">حضور ميداني في المراكز الاقتصادية الرئيسية.</h2>
+          </div>
+          <p class="section-desc" data-ar="العناوين الموضحة أدناه عناوين تجريبية لأغراض العرض." data-en="Addresses shown below are illustrative demo locations for showcase purposes.">
+            العناوين الموضحة أدناه عناوين تجريبية لأغراض العرض.
+          </p>
+        </div>
+
+        <div class="offices-grid">
+          <article class="office-card office-hq reveal">
+            <span class="office-badge" data-ar="المقر الرئيسي" data-en="Headquarters">المقر الرئيسي</span>
+            <h3 data-ar="الرياض" data-en="Riyadh">الرياض</h3>
+            <p class="office-addr" data-ar="مركز الملك عبدالله المالي (كافد)، برج ٣.٠٤، الطابق ١٨ — الرياض، المملكة العربية السعودية (عنوان تجريبي)" data-en="King Abdullah Financial District (KAFD), Tower 3.04, Floor 18 — Riyadh, Saudi Arabia (Demo Address)">مركز الملك عبدالله المالي (كافد)، برج ٣.٠٤، الطابق ١٨ — الرياض، المملكة العربية السعودية (عنوان تجريبي)</p>
+            <div class="office-meta">
+              <span data-ar="الأحد – الخميس · ٨:٣٠ ص – ٥:٣٠ م" data-en="Sun – Thu · 8:30 AM – 5:30 PM AST">الأحد – الخميس · ٨:٣٠ ص – ٥:٣٠ م</span>
+              <span dir="ltr">riyadh@meridian-demo.sa</span>
+            </div>
           </article>
-          <article class="card">
-            <div class="card-media"><img src="assets/service-landing.webp" alt="Landing Pages" loading="lazy"></div>
-            <h3>Landing Pages</h3>
-            <p data-en="Campaign pages with a clear path to inquiry." data-ar="صفحات حملة توجّه الزائر للطلب.">Campaign pages with a clear path to inquiry.</p>
+
+          <article class="office-card reveal" style="--delay: 80ms">
+            <span class="office-badge" data-ar="مكتب المنطقة الغربية" data-en="Western Region">مكتب المنطقة الغربية</span>
+            <h3 data-ar="جدة" data-en="Jeddah">جدة</h3>
+            <p class="office-addr" data-ar="طريق الملك عبدالعزيز، حي الشاطئ، برج الأعمال الجنوبي، الطابق ١١ — جدة، المملكة العربية السعودية (عنوان تجريبي)" data-en="King Abdulaziz Road, Al Shati District, South Business Tower, Floor 11 — Jeddah, Saudi Arabia (Demo Address)">طريق الملك عبدالعزيز، حي الشاطئ، برج الأعمال الجنوبي، الطابق ١١ — جدة، المملكة العربية السعودية (عنوان تجريبي)</p>
+            <div class="office-meta">
+              <span data-ar="الأحد – الخميس · ٨:٣٠ ص – ٥:٣٠ م" data-en="Sun – Thu · 8:30 AM – 5:30 PM AST">الأحد – الخميس · ٨:٣٠ ص – ٥:٣٠ م</span>
+              <span dir="ltr">jeddah@meridian-demo.sa</span>
+            </div>
           </article>
-          <article class="card">
-            <div class="card-media"><img src="assets/service-integration.webp" alt="Integrations" loading="lazy"></div>
-            <h3>Integrations</h3>
-            <p data-en="CRM, analytics, and automation tied to your workflow." data-ar="ربط بالأنظمة والأتمتة المناسبة.">CRM, analytics, and automation tied to your workflow.</p>
+
+          <article class="office-card reveal" style="--delay: 160ms">
+            <span class="office-badge" data-ar="المكتب الإقليمي" data-en="GCC Hub">المكتب الإقليمي</span>
+            <h3 data-ar="دبي" data-en="Dubai">دبي</h3>
+            <p class="office-addr" data-ar="مركز دبي المالي العالمي (DIFC)، قرية البوابة، المبنى ٠٧، الطابق ٠٥ — دبي، الإمارات العربية المتحدة (عنوان تجريبي)" data-en="Dubai International Financial Centre (DIFC), Gate Village, Building 07, Level 5 — Dubai, UAE (Demo Address)">مركز دبي المالي العالمي (DIFC)، قرية البوابة، المبنى ٠٧، الطابق ٠٥ — دبي، الإمارات العربية المتحدة (عنوان تجريبي)</p>
+            <div class="office-meta">
+              <span data-ar="الاثنين – الجمعة · ٩:٠٠ ص – ٦:٠٠ م" data-en="Mon – Fri · 9:00 AM – 6:00 PM GST">الاثنين – الجمعة · ٩:٠٠ ص – ٦:٠٠ م</span>
+              <span dir="ltr">dubai@meridian-demo.ae</span>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="work">
+    <!-- Consultation Booking Section -->
+    <section class="section section-light" id="consultation">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag" data-en="Selected work" data-ar="أعمال مختارة">Selected work</span>
-          <h2 class="section-title" data-en="Proof by design." data-ar="الإثبات بالتصميم.">Proof by design.</h2>
-        </div>
-        <div class="grid grid-3">
-          <article class="card">
-            <div class="card-media"><img src="assets/work-advisory.webp" alt="Advisory Portal" loading="lazy"></div>
-            <h3>Advisory Portal</h3>
-            <p data-en="Case study layout with a consultation CTA." data-ar="دراسة حالة مع زر حجز.">Case study layout with a consultation CTA.</p>
-          </article>
-          <article class="card">
-            <div class="card-media"><img src="assets/work-market.webp" alt="Market Entry" loading="lazy"></div>
-            <h3>Market Entry</h3>
-            <p data-en="Multi-market messaging and bilingual structure." data-ar="هيكل ثنائي اللغة للأسواق.">Multi-market messaging and bilingual structure.</p>
-          </article>
-          <article class="card">
-            <div class="card-media"><img src="assets/work-analytics.webp" alt="Analytics" loading="lazy"></div>
-            <h3>Analytics</h3>
-            <p data-en="KPIs and reporting made readable." data-ar="مؤشرات وقوائم واضحة.">KPIs and reporting made readable.</p>
-          </article>
+        <div class="booking-shell reveal">
+          <div class="booking-aside">
+            <span class="section-kicker" data-ar="احجز استشارة" data-en="EXECUTIVE CONSULTATION">احجز استشارة</span>
+            <h2 class="section-title" data-ar="ابدأ محادثة سرية مع أحد شركائنا." data-en="Start a confidential conversation with our partners.">ابدأ محادثة سرية مع أحد شركائنا.</h2>
+            <p class="booking-lead" data-ar="اختر مجال الاستشارة والموعد المناسب لجلسة استكشافية مدتها ٣٠ دقيقة، حضورياً في مكاتبنا أو عبر الاتصال المرئي." data-en="Select a practice area and preferred slot for a 30-minute introductory briefing—in person at our offices or via secure video conference.">
+              اختر مجال الاستشارة والموعد المناسب لجلسة استكشافية مدتها ٣٠ دقيقة، حضورياً في مكاتبنا أو عبر الاتصال المرئي.
+            </p>
+
+            <ul class="booking-notes">
+              <li>
+                <strong data-ar="سرية تامة" data-en="Strict Confidentiality">سرية تامة</strong>
+                <span data-ar="تُعامل جميع الاستفسارات والبيانات وفق معايير السرية المهنية." data-en="All inquiries are handled under strict professional non-disclosure.">تُعامل جميع الاستفسارات والبيانات وفق معايير السرية المهنية.</span>
+              </li>
+              <li>
+                <strong data-ar="استجابة خلال ٢٤ ساعة عمل" data-en="24-Hour Response">استجابة خلال ٢٤ ساعة عمل</strong>
+                <span data-ar="يتواصل معك مدير الممارسة المعني لتأكيد جدول الأعمال." data-en="The relevant practice lead follows up to confirm your agenda.">يتواصل معك مدير الممارسة المعني لتأكيد جدول الأعمال.</span>
+              </li>
+              <li>
+                <strong data-ar="تنبيه تجريبي" data-en="Demo Notice">تنبيه تجريبي</strong>
+                <span data-ar="هذا النموذج للعرض التفاعلي فقط ولا يُرسل بيانات خارجية." data-en="This form is an interactive demo only and does not transmit external data.">هذا النموذج للعرض التفاعلي فقط ولا يُرسل بيانات خارجية.</span>
+              </li>
+            </ul>
+          </div>
+
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="bkName" data-ar="الاسم الكامل *" data-en="Full Name *">الاسم الكامل *</label>
+                <input id="bkName" name="name" type="text" required autocomplete="name" placeholder="مثال: خالد العتيبي" data-ar-ph="مثال: خالد العتيبي" data-en-ph="e.g., Khalid Al-Otaibi">
+              </div>
+              <div class="field">
+                <label for="bkEmail" data-ar="البريد الإلكتروني للعمل *" data-en="Work Email *">البريد الإلكتروني للعمل *</label>
+                <input id="bkEmail" name="email" type="email" required autocomplete="email" placeholder="name@organization.sa" data-ar-ph="name@organization.sa" data-en-ph="name@organization.sa">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="bkOrg" data-ar="الجهة / الشركة *" data-en="Organization *">الجهة / الشركة *</label>
+                <input id="bkOrg" name="org" type="text" required autocomplete="organization" placeholder="اسم الشركة أو الجهة" data-ar-ph="اسم الشركة أو الجهة" data-en-ph="Company or institution">
+              </div>
+              <div class="field">
+                <label for="bkService" data-ar="مجال الاستشارة *" data-en="Practice Area *">مجال الاستشارة *</label>
+                <select id="bkService" name="service" required>
+                  <option value="" data-ar="اختر الممارسة..." data-en="Select a practice...">اختر الممارسة...</option>
+                  <option value="vision2030" data-ar="التحول الوطني ورؤية ٢٠٣٠" data-en="Vision 2030 &amp; National Transformation">التحول الوطني ورؤية ٢٠٣٠</option>
+                  <option value="strategy" data-ar="استراتيجية الشركات والنمو" data-en="Corporate &amp; Growth Strategy">استراتيجية الشركات والنمو</option>
+                  <option value="market-entry" data-ar="دخول أسواق الخليج والتوسع" data-en="GCC Market Entry &amp; Expansion">دخول أسواق الخليج والتوسع</option>
+                  <option value="operations" data-ar="التميز التشغيلي وسلاسل الإمداد" data-en="Operational Excellence &amp; Supply Chain">التميز التشغيلي وسلاسل الإمداد</option>
+                  <option value="digital" data-ar="التحول الرقمي والذكاء الاصطناعي" data-en="Digital &amp; AI Transformation">التحول الرقمي والذكاء الاصطناعي</option>
+                  <option value="ma" data-ar="الاندماج والاستحواذ والاستشارات المالية" data-en="M&amp;A &amp; Transaction Advisory">الاندماج والاستحواذ والاستشارات المالية</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="bkDate" data-ar="التاريخ المفضل *" data-en="Preferred Date *">التاريخ المفضل *</label>
+                <input id="bkDate" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <span class="field-label" data-ar="الفترة الزمنية (توقيت الرياض) *" data-en="Preferred Time Slot (AST) *">الفترة الزمنية (توقيت الرياض) *</span>
+                <div class="slot-chips" id="slotChips" role="radiogroup" aria-label="Time slots">
+                  <button type="button" class="slot-chip" data-slot="09:30" role="radio" aria-checked="false" data-ar="٠٩:٣٠ ص" data-en="09:30 AM">٠٩:٣٠ ص</button>
+                  <button type="button" class="slot-chip active" data-slot="11:00" role="radio" aria-checked="true" data-ar="١١:٠٠ ص" data-en="11:00 AM">١١:٠٠ ص</button>
+                  <button type="button" class="slot-chip" data-slot="14:00" role="radio" aria-checked="false" data-ar="٠٢:٠٠ م" data-en="02:00 PM">٠٢:٠٠ م</button>
+                  <button type="button" class="slot-chip" data-slot="16:00" role="radio" aria-checked="false" data-ar="٠٤:٠٠ م" data-en="04:00 PM">٠٤:٠٠ م</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bkBrief" data-ar="ملخص التحدي أو المشروع (اختياري)" data-en="Brief Context (Optional)">ملخص التحدي أو المشروع (اختياري)</label>
+              <textarea id="bkBrief" name="brief" rows="3" placeholder="نبذة مختصرة عن نطاق الاستشارة المطلوب..." data-ar-ph="نبذة مختصرة عن نطاق الاستشارة المطلوب..." data-en-ph="Briefly describe your mandate or key objectives..."></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-navy" data-ar="تأكيد طلب الاستشارة" data-en="Request Consultation">تأكيد طلب الاستشارة</button>
+              <p class="form-status" id="bookingStatus" role="status" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
 
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag" data-en="Contact" data-ar="تواصل">Contact</span>
-          <h2 class="section-title" data-en="Let's plan your next site." data-ar="لنخطّط لموقعك القادم.">Let's plan your next site.</h2>
+    <!-- Careers Teaser -->
+    <section class="careers-band" id="careers">
+      <div class="container careers-inner reveal">
+        <div class="careers-copy">
+          <span class="section-kicker" data-ar="الوظائف والمواهب" data-en="CAREERS AT MERIDIAN">الوظائف والمواهب</span>
+          <h2 data-ar="انضم إلى جيل جديد من قادة الاستشارات في المنطقة." data-en="Build your consulting career at the center of GCC transformation.">انضم إلى جيل جديد من قادة الاستشارات في المنطقة.</h2>
+          <p data-ar="نبحث عن محللين استراتيجيين، ومستشارين قطاعيين، وخبراء بيانات في الرياض وجدة ودبي يشاركوننا الشغف بحل التحديات الكبرى." data-en="We welcome strategy analysts, sector specialists, and data consultants in Riyadh, Jeddah, and Dubai who thrive on complex problem-solving.">
+            نبحث عن محللين استراتيجيين، ومستشارين قطاعيين، وخبراء بيانات في الرياض وجدة ودبي يشاركوننا الشغف بحل التحديات الكبرى.
+          </p>
         </div>
-        <form id="contactForm" class="card" style="max-width:720px">
-          <div class="form-grid">
-            <div class="field"><label for="name" data-en="Name" data-ar="الاسم">Name</label><input id="name" required placeholder="Your name" data-en-ph="Your name" data-ar-ph="اسمك"></div>
-            <div class="field"><label for="email" data-en="Email" data-ar="البريد">Email</label><input id="email" type="email" required placeholder="you@company.com" data-en-ph="you@company.com" data-ar-ph="بريدك"></div>
-            <div class="field" style="grid-column:1/-1"><label for="brief" data-en="Brief" data-ar="التفاصيل">Brief</label><textarea id="brief" required placeholder="What do you need?" data-en-ph="What do you need?" data-ar-ph="ما الذي تحتاجه؟"></textarea></div>
+        <div class="careers-actions">
+          <div class="career-tracks">
+            <span data-ar="محلل أعمال · الرياض" data-en="Business Analyst · Riyadh">محلل أعمال · الرياض</span>
+            <span data-ar="مستشار استراتيجي · جدة" data-en="Strategy Associate · Jeddah">مستشار استراتيجي · جدة</span>
+            <span data-ar="مدير تحول رقمي · دبي" data-en="Digital Engagement Manager · Dubai">مدير تحول رقمي · دبي</span>
           </div>
-          <div class="form-actions">
-            <button class="btn btn-primary" type="submit" data-en="Send Inquiry" data-ar="إرسال الطلب">Send Inquiry</button>
-            <a class="btn" id="waLink" href="#" target="_blank" rel="noopener noreferrer" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>
-          </div>
-          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        </form>
+          <a href="#consultation" class="btn btn-gold" id="careersCta" data-ar="تواصل مع فريق التوظيف" data-en="Connect with Recruiting">تواصل مع فريق التوظيف</a>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 NEXORA CODE</span>
-      <span><a href="../../index.html" data-en="NEXORA CODE" data-ar="نيكسورا كود">NEXORA CODE</a></span>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.4"/>
+                <ellipse cx="16" cy="16" rx="5.5" ry="13" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="3" y1="16" x2="29" y2="16" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name" data-ar="ميريديان" data-en="MERIDIAN">ميريديان</span>
+              <span class="brand-sub" data-ar="للاستشارات الاستراتيجية" data-en="ADVISORY">للاستشارات الاستراتيجية</span>
+            </span>
+          </a>
+          <p class="footer-summary" data-ar="استشارات إدارية واستراتيجية مستقلة لمجالس الإدارات والقيادات في المملكة العربية السعودية ودول الخليج." data-en="Independent management and strategy advisory for boards and executives across Saudi Arabia and the GCC.">
+            استشارات إدارية واستراتيجية مستقلة لمجالس الإدارات والقيادات في المملكة العربية السعودية ودول الخليج.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4 data-ar="التنقل" data-en="Navigation">التنقل</h4>
+          <a href="#capabilities" data-ar="القدرات" data-en="Capabilities">القدرات</a>
+          <a href="#industries" data-ar="القطاعات" data-en="Industries">القطاعات</a>
+          <a href="#approach" data-ar="منهجيتنا" data-en="How We Work">منهجيتنا</a>
+          <a href="#insights" data-ar="الرؤى" data-en="Insights">الرؤى</a>
+        </div>
+
+        <div class="footer-links">
+          <h4 data-ar="الشركة" data-en="Firm">الشركة</h4>
+          <a href="#leadership" data-ar="القيادة والحوكمة" data-en="Leadership">القيادة والحوكمة</a>
+          <a href="#offices" data-ar="مكاتبنا" data-en="Offices">مكاتبنا</a>
+          <a href="#consultation" data-ar="احجز استشارة" data-en="Book a Consultation">احجز استشارة</a>
+          <a href="#careers" data-ar="الوظائف" data-en="Careers">الوظائف</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy" data-ar="© ٢٠٢٦ ميريديان للاستشارات (هوية تجريبية للعرض)." data-en="© 2026 Meridian Advisory (Fictional concept firm).">© ٢٠٢٦ ميريديان للاستشارات (هوية تجريبية للعرض).</p>
+        <p class="footer-credit">
+          <a href="../../index.html" data-ar="موقع تجريبي من تصميم نيكسورا — للعرض فقط" data-en="Concept website designed by NEXORA — demo only">موقع تجريبي من تصميم نيكسورا — للعرض فقط</a>
+        </p>
+      </div>
     </div>
   </footer>
 
-  <script src="../_shared/demo.js"></script>
-  <script>
-    (function () {
-      const form = document.getElementById('contactForm');
-      const wa = document.getElementById('waLink');
-      const waNum = '966505639904';
-      const isAr = document.documentElement.lang === 'ar';
-      const status = document.getElementById('formStatus');
-      if (wa) wa.href = `https://wa.me/${waNum}?text=${encodeURIComponent('Hello NEXORA, I would like to start a business website project.')}`;
+  <!-- Insights Article Modal -->
+  <div class="article-modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog" role="document">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-media">
+        <img id="modalImg" src="assets/insight-1.webp" alt="">
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="modal-cat" id="modalCat"></span>
+          <span class="modal-read" id="modalRead"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <div class="modal-content" id="modalContent"></div>
+        <div class="modal-takeaways" id="modalTakeaways"></div>
+      </div>
+    </div>
+  </div>
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const brief = document.getElementById('brief').value.trim();
-        if (!name || !email || !brief) {
-          status.textContent = isAr ? 'يرجى تعبئة الحقول المطلوبة.' : 'Please complete the required fields.';
-          status.classList.add('error');
-          return;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          status.textContent = isAr ? 'أدخل بريدًا صحيحًا.' : 'Enter a valid email.';
-          status.classList.add('error');
-          return;
-        }
-        const body = `Name: ${name}\nEmail: ${email}\n\n${brief}`;
-        window.location.href = `mailto:nxoracode@gmail.com?subject=${encodeURIComponent('NEXORA Business Inquiry')}&body=${encodeURIComponent(body)}`;
-        status.classList.remove('error');
-        status.textContent = isAr ? 'تم تجهيز الطلب لبرنامج البريد.' : 'Inquiry prepared for your email client.';
-        form.reset();
-      });
-    })();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -21,6 +21,9 @@ export const translations = {
     "nav.applications": "Applications",
     "nav.hours": "Hour Logs",
     "nav.certificates": "Certificates",
+    "nav.analytics": "Analytics",
+    "header.tagline": "National Volunteer Platform",
+    "header.welcome": "Welcome",
 
     // Actions
     "actions.save": "Save",
@@ -341,6 +344,9 @@ export const translations = {
     "nav.applications": "الطلبات",
     "nav.hours": "ساعات التطوع",
     "nav.certificates": "الشهادات",
+    "nav.analytics": "التحليلات",
+    "header.tagline": "المنصة الوطنية للعمل التطوعي",
+    "header.welcome": "مرحباً",
 
     // Actions
     "actions.save": "حفظ",

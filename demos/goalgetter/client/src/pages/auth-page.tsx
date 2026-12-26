@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { useTranslation } from '@/hooks/useLanguage';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
@@ -31,169 +31,169 @@ const registerSchema = z.object({
 // Saudi Universities and Institutions
 const saudiUniversities = [
   // Government Universities
-  { value: 'ksu', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ظ…ظ„ظƒ ط³ط¹ظˆط¯ - King Saud University' },
-  { value: 'kau', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ظ…ظ„ظƒ ط¹ط¨ط¯ ط§ظ„ط¹ط²ظٹط² - King Abdulaziz University' },
-  { value: 'kfupm', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ظ…ظ„ظƒ ظپظ‡ط¯ ظ„ظ„ط¨طھط±ظˆظ„ ظˆط§ظ„ظ…ط¹ط§ط¯ظ† - KFUPM' },
-  { value: 'kfu', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ظ…ظ„ظƒ ظپظٹطµظ„ - King Faisal University' },
-  { value: 'kkau', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ظ…ظ„ظƒ ط®ط§ظ„ط¯ - King Khalid University' },
-  { value: 'kku', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ظ…ظ„ظƒ ط®ط§ظ„ط¯ - King Khalid University' },
-  { value: 'iu', label: 'ط§ظ„ط¬ط§ظ…ط¹ط© ط§ظ„ط¥ط³ظ„ط§ظ…ظٹط© ط¨ط§ظ„ظ…ط¯ظٹظ†ط© ط§ظ„ظ…ظ†ظˆط±ط© - Islamic University' },
-  { value: 'imsiu', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ط¥ظ…ط§ظ… ظ…ط­ظ…ط¯ ط¨ظ† ط³ط¹ظˆط¯ ط§ظ„ط¥ط³ظ„ط§ظ…ظٹط© - Imam Muhammad bin Saud Islamic University' },
-  { value: 'umm_alqura', label: 'ط¬ط§ظ…ط¹ط© ط£ظ… ط§ظ„ظ‚ط±ظ‰ - Umm Al-Qura University' },
-  { value: 'taibah', label: 'ط¬ط§ظ…ط¹ط© ط·ظٹط¨ط© - Taibah University' },
-  { value: 'qassim', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ظ‚طµظٹظ… - Qassim University' },
-  { value: 'taif', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ط·ط§ط¦ظپ - Taif University' },
-  { value: 'jazan', label: 'ط¬ط§ظ…ط¹ط© ط¬ط§ط²ط§ظ† - Jazan University' },
-  { value: 'hail', label: 'ط¬ط§ظ…ط¹ط© ط­ط§ط¦ظ„ - University of Hail' },
-  { value: 'tabuk', label: 'ط¬ط§ظ…ط¹ط© طھط¨ظˆظƒ - University of Tabuk' },
-  { value: 'najran', label: 'ط¬ط§ظ…ط¹ط© ظ†ط¬ط±ط§ظ† - Najran University' },
-  { value: 'baha', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ط¨ط§ط­ط© - Al-Baha University' },
-  { value: 'jouf', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ط¬ظˆظپ - Al-Jouf University' },
-  { value: 'northern_border', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ط­ط¯ظˆط¯ ط§ظ„ط´ظ…ط§ظ„ظٹط© - Northern Border University' },
-  { value: 'princess_nora', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ط£ظ…ظٹط±ط© ظ†ظˆط±ط§ ط¨ظ†طھ ط¹ط¨ط¯ ط§ظ„ط±ط­ظ…ظ† - Princess Nourah University' },
-  { value: 'saudi_electronic', label: 'ط§ظ„ط¬ط§ظ…ط¹ط© ط§ظ„ط³ط¹ظˆط¯ظٹط© ط§ظ„ط¥ظ„ظƒطھط±ظˆظ†ظٹط© - Saudi Electronic University' },
-  { value: 'shaqra', label: 'ط¬ط§ظ…ط¹ط© ط´ظ‚ط±ط§ط، - Shaqra University' },
-  { value: 'majmaah', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ظ…ط¬ظ…ط¹ط© - Majmaah University' },
-  { value: 'kaust', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ظ…ظ„ظƒ ط¹ط¨ط¯ ط§ظ„ظ„ظ‡ ظ„ظ„ط¹ظ„ظˆظ… ظˆط§ظ„طھظ‚ظ†ظٹط© - KAUST' },
-  { value: 'aou', label: 'ط§ظ„ط¬ط§ظ…ط¹ط© ط§ظ„ط¹ط±ط¨ظٹط© ط§ظ„ظ…ظپطھظˆط­ط© - Arab Open University' },
+  { value: 'ksu', label: 'جامعة الملك سعود - King Saud University' },
+  { value: 'kau', label: 'جامعة الملك عبد العزيز - King Abdulaziz University' },
+  { value: 'kfupm', label: 'جامعة الملك فهد للبترول والمعادن - KFUPM' },
+  { value: 'kfu', label: 'جامعة الملك فيصل - King Faisal University' },
+  { value: 'kkau', label: 'جامعة الملك خالد - King Khalid University' },
+  { value: 'kku', label: 'جامعة الملك خالد - King Khalid University' },
+  { value: 'iu', label: 'الجامعة الإسلامية بالمدينة المنورة - Islamic University' },
+  { value: 'imsiu', label: 'جامعة الإمام محمد بن سعود الإسلامية - Imam Muhammad bin Saud Islamic University' },
+  { value: 'umm_alqura', label: 'جامعة أم القرى - Umm Al-Qura University' },
+  { value: 'taibah', label: 'جامعة طيبة - Taibah University' },
+  { value: 'qassim', label: 'جامعة القصيم - Qassim University' },
+  { value: 'taif', label: 'جامعة الطائف - Taif University' },
+  { value: 'jazan', label: 'جامعة جازان - Jazan University' },
+  { value: 'hail', label: 'جامعة حائل - University of Hail' },
+  { value: 'tabuk', label: 'جامعة تبوك - University of Tabuk' },
+  { value: 'najran', label: 'جامعة نجران - Najran University' },
+  { value: 'baha', label: 'جامعة الباحة - Al-Baha University' },
+  { value: 'jouf', label: 'جامعة الجوف - Al-Jouf University' },
+  { value: 'northern_border', label: 'جامعة الحدود الشمالية - Northern Border University' },
+  { value: 'princess_nora', label: 'جامعة الأميرة نورا بنت عبد الرحمن - Princess Nourah University' },
+  { value: 'saudi_electronic', label: 'الجامعة السعودية الإلكترونية - Saudi Electronic University' },
+  { value: 'shaqra', label: 'جامعة شقراء - Shaqra University' },
+  { value: 'majmaah', label: 'جامعة المجمعة - Majmaah University' },
+  { value: 'kaust', label: 'جامعة الملك عبد الله للعلوم والتقنية - KAUST' },
+  { value: 'aou', label: 'الجامعة العربية المفتوحة - Arab Open University' },
   
   // Private Universities
-  { value: 'alfaisal', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ظپظٹطµظ„ - Alfaisal University' },
-  { value: 'effat', label: 'ط¬ط§ظ…ط¹ط© ط¹ظپطھ - Effat University' },
-  { value: 'dar_al_hekma', label: 'ط¬ط§ظ…ط¹ط© ط¯ط§ط± ط§ظ„ط­ظƒظ…ط© - Dar Al-Hekma University' },
-  { value: 'prince_sultan', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ط£ظ…ظٹط± ط³ظ„ط·ط§ظ† - Prince Sultan University' },
-  { value: 'prince_mohammad', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ط£ظ…ظٹط± ظ…ط­ظ…ط¯ ط¨ظ† ظپظ‡ط¯ - Prince Mohammad Bin Fahd University' },
-  { value: 'riyadh_colleges', label: 'ظƒظ„ظٹط§طھ ط§ظ„ط±ظٹط§ط¶ - Riyadh Colleges' },
-  { value: 'arab_east_colleges', label: 'ظƒظ„ظٹط§طھ ط§ظ„ط´ط±ظ‚ ط§ظ„ط¹ط±ط¨ظٹ - Arab East Colleges' },
-  { value: 'almaarefa', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ظ…ط¹ط±ظپط© - Almaarefa University' },
-  { value: 'yamamah', label: 'ط¬ط§ظ…ط¹ط© ط§ظ„ظٹظ…ط§ظ…ط© - Yamamah University' },
-  { value: 'riyadh_elm', label: 'ط¬ط§ظ…ط¹ط© ط±ظٹط§ط¶ ط§ظ„ط¹ظ„ظ… - Riyadh Elm University' },
+  { value: 'alfaisal', label: 'جامعة الفيصل - Alfaisal University' },
+  { value: 'effat', label: 'جامعة عفت - Effat University' },
+  { value: 'dar_al_hekma', label: 'جامعة دار الحكمة - Dar Al-Hekma University' },
+  { value: 'prince_sultan', label: 'جامعة الأمير سلطان - Prince Sultan University' },
+  { value: 'prince_mohammad', label: 'جامعة الأمير محمد بن فهد - Prince Mohammad Bin Fahd University' },
+  { value: 'riyadh_colleges', label: 'كليات الرياض - Riyadh Colleges' },
+  { value: 'arab_east_colleges', label: 'كليات الشرق العربي - Arab East Colleges' },
+  { value: 'almaarefa', label: 'جامعة المعرفة - Almaarefa University' },
+  { value: 'yamamah', label: 'جامعة اليمامة - Yamamah University' },
+  { value: 'riyadh_elm', label: 'جامعة رياض العلم - Riyadh Elm University' },
   
   // Technical Colleges
-  { value: 'tvtc', label: 'ط§ظ„ظ…ط¤ط³ط³ط© ط§ظ„ط¹ط§ظ…ط© ظ„ظ„طھط¯ط±ظٹط¨ ط§ظ„طھظ‚ظ†ظٹ ظˆط§ظ„ظ…ظ‡ظ†ظٹ - TVTC' },
-  { value: 'technical_college', label: 'ط§ظ„ظƒظ„ظٹط© ط§ظ„طھظ‚ظ†ظٹط© - Technical College' },
-  { value: 'community_college', label: 'ظƒظ„ظٹط§طھ ط§ظ„ظ…ط¬طھظ…ط¹ - Community Colleges' },
+  { value: 'tvtc', label: 'المؤسسة العامة للتدريب التقني والمهني - TVTC' },
+  { value: 'technical_college', label: 'الكلية التقنية - Technical College' },
+  { value: 'community_college', label: 'كليات المجتمع - Community Colleges' },
   
   // Other Institutions
-  { value: 'military_college', label: 'ط§ظ„ظƒظ„ظٹط© ط§ظ„ط­ط±ط¨ظٹط© - Military College' },
-  { value: 'security_college', label: 'ظƒظ„ظٹط© ط§ظ„ط£ظ…ظ† - Security College' },
-  { value: 'aviation_college', label: 'ظƒظ„ظٹط© ط§ظ„ط·ظٹط±ط§ظ† - Aviation College' },
-  { value: 'health_sciences', label: 'ظƒظ„ظٹط§طھ ط§ظ„ط¹ظ„ظˆظ… ط§ظ„طµط­ظٹط© - Health Sciences Colleges' },
+  { value: 'military_college', label: 'الكلية الحربية - Military College' },
+  { value: 'security_college', label: 'كلية الأمن - Security College' },
+  { value: 'aviation_college', label: 'كلية الطيران - Aviation College' },
+  { value: 'health_sciences', label: 'كليات العلوم الصحية - Health Sciences Colleges' },
 ];
 
 // Major Saudi Companies, Organizations & Government Entities
 const saudiCompanies = [
   // Government Ministries & Entities
-  { value: 'moh', label: 'ظˆط²ط§ط±ط© ط§ظ„طµط­ط© - Ministry of Health' },
-  { value: 'moe', label: 'ظˆط²ط§ط±ط© ط§ظ„طھط¹ظ„ظٹظ… - Ministry of Education' },
-  { value: 'mhrsd', label: 'ظˆط²ط§ط±ط© ط§ظ„ظ…ظˆط§ط±ط¯ ط§ظ„ط¨ط´ط±ظٹط© ظˆط§ظ„طھظ†ظ…ظٹط© ط§ظ„ط§ط¬طھظ…ط§ط¹ظٹط© - MHRSD' },
-  { value: 'mci', label: 'ظˆط²ط§ط±ط© ط§ظ„طھط¬ط§ط±ط© ظˆط§ظ„ط§ط³طھط«ظ…ط§ط± - Ministry of Commerce and Investment' },
-  { value: 'mewa', label: 'ظˆط²ط§ط±ط© ط§ظ„ط¨ظٹط¦ط© ظˆط§ظ„ظ…ظٹط§ظ‡ ظˆط§ظ„ط²ط±ط§ط¹ط© - MEWA' },
-  { value: 'mof', label: 'ظˆط²ط§ط±ط© ط§ظ„ظ…ط§ظ„ظٹط© - Ministry of Finance' },
-  { value: 'moi', label: 'ظˆط²ط§ط±ط© ط§ظ„ط¯ط§ط®ظ„ظٹط© - Ministry of Interior' },
-  { value: 'mod', label: 'ظˆط²ط§ط±ط© ط§ظ„ط¯ظپط§ط¹ - Ministry of Defense' },
-  { value: 'sama', label: 'ط§ظ„ط¨ظ†ظƒ ط§ظ„ظ…ط±ظƒط²ظٹ ط§ظ„ط³ط¹ظˆط¯ظٹ - SAMA' },
-  { value: 'cma', label: 'ظ‡ظٹط¦ط© ط§ظ„ط³ظˆظ‚ ط§ظ„ظ…ط§ظ„ظٹط© - CMA' },
-  { value: 'citc', label: 'ظ‡ظٹط¦ط© ط§ظ„ط§طھطµط§ظ„ط§طھ ظˆطھظ‚ظ†ظٹط© ط§ظ„ظ…ط¹ظ„ظˆظ…ط§طھ - CITC' },
-  { value: 'sfda', label: 'ظ‡ظٹط¦ط© ط§ظ„ط؛ط°ط§ط، ظˆط§ظ„ط¯ظˆط§ط، - SFDA' },
+  { value: 'moh', label: 'وزارة الصحة - Ministry of Health' },
+  { value: 'moe', label: 'وزارة التعليم - Ministry of Education' },
+  { value: 'mhrsd', label: 'وزارة الموارد البشرية والتنمية الاجتماعية - MHRSD' },
+  { value: 'mci', label: 'وزارة التجارة والاستثمار - Ministry of Commerce and Investment' },
+  { value: 'mewa', label: 'وزارة البيئة والمياه والزراعة - MEWA' },
+  { value: 'mof', label: 'وزارة المالية - Ministry of Finance' },
+  { value: 'moi', label: 'وزارة الداخلية - Ministry of Interior' },
+  { value: 'mod', label: 'وزارة الدفاع - Ministry of Defense' },
+  { value: 'sama', label: 'البنك المركزي السعودي - SAMA' },
+  { value: 'cma', label: 'هيئة السوق المالية - CMA' },
+  { value: 'citc', label: 'هيئة الاتصالات وتقنية المعلومات - CITC' },
+  { value: 'sfda', label: 'هيئة الغذاء والدواء - SFDA' },
   
   // Energy & Oil
-  { value: 'aramco', label: 'ط£ط±ط§ظ…ظƒظˆ ط§ظ„ط³ط¹ظˆط¯ظٹط© - Saudi Aramco' },
-  { value: 'sabic', label: 'ط³ط§ط¨ظƒ - SABIC' },
-  { value: 'maaden', label: 'ظ…ط¹ط§ط¯ظ† - Maaden' },
-  { value: 'sadara', label: 'طµط¯ط§ط±ط© ظ„ظ„ظƒظٹظ…ظٹط§ط¦ظٹط§طھ - Sadara Chemical Company' },
-  { value: 'swcc', label: 'ط´ط±ظƒط© ط§ظ„ظ…ظٹط§ظ‡ ط§ظ„ظˆط·ظ†ظٹط© - SWCC' },
-  { value: 'sec', label: 'ط§ظ„ط´ط±ظƒط© ط§ظ„ط³ط¹ظˆط¯ظٹط© ظ„ظ„ظƒظ‡ط±ط¨ط§ط، - SEC' },
-  { value: 'acwa_power', label: 'ط£ظƒظˆط§ ط¨ط§ظˆط± - ACWA Power' },
-  { value: 'luberef', label: 'ظ„ظˆط¨ط±ظٹظپ - Luberef' },
+  { value: 'aramco', label: 'أرامكو السعودية - Saudi Aramco' },
+  { value: 'sabic', label: 'سابك - SABIC' },
+  { value: 'maaden', label: 'معادن - Maaden' },
+  { value: 'sadara', label: 'صدارة للكيميائيات - Sadara Chemical Company' },
+  { value: 'swcc', label: 'شركة المياه الوطنية - SWCC' },
+  { value: 'sec', label: 'الشركة السعودية للكهرباء - SEC' },
+  { value: 'acwa_power', label: 'أكوا باور - ACWA Power' },
+  { value: 'luberef', label: 'لوبريف - Luberef' },
   
   // Banking & Finance - Government
-  { value: 'sidf', label: 'طµظ†ط¯ظˆظ‚ ط§ظ„طھظ†ظ…ظٹط© ط§ظ„طµظ†ط§ط¹ظٹط© - SIDF' },
-  { value: 'pif', label: 'طµظ†ط¯ظˆظ‚ ط§ظ„ط§ط³طھط«ظ…ط§ط±ط§طھ ط§ظ„ط¹ط§ظ…ط© - PIF' },
-  { value: 'kafalah', label: 'ط¨ط±ظ†ط§ظ…ط¬ ظƒظپط§ظ„ط© - Kafalah Program' },
-  { value: 'redf', label: 'طµظ†ط¯ظˆظ‚ ط§ظ„طھظ†ظ…ظٹط© ط§ظ„ط±ظٹظپظٹط© - REDF' },
+  { value: 'sidf', label: 'صندوق التنمية الصناعية - SIDF' },
+  { value: 'pif', label: 'صندوق الاستثمارات العامة - PIF' },
+  { value: 'kafalah', label: 'برنامج كفالة - Kafalah Program' },
+  { value: 'redf', label: 'صندوق التنمية الريفية - REDF' },
   
   // Banking & Finance - Private
-  { value: 'rajhi_bank', label: 'ظ…طµط±ظپ ط§ظ„ط±ط§ط¬ط­ظٹ - Al Rajhi Bank' },
-  { value: 'ncb', label: 'ط§ظ„ط¨ظ†ظƒ ط§ظ„ط£ظ‡ظ„ظٹ ط§ظ„طھط¬ط§ط±ظٹ - NCB' },
-  { value: 'riyad_bank', label: 'ط¨ظ†ظƒ ط§ظ„ط±ظٹط§ط¶ - Riyad Bank' },
-  { value: 'samba', label: 'ط³ط§ظ…ط¨ط§ - Samba Financial Group' },
-  { value: 'alinma_bank', label: 'ط¨ظ†ظƒ ط§ظ„ط¥ظ†ظ…ط§ط، - Alinma Bank' },
-  { value: 'fransi_bank', label: 'ط§ظ„ط¨ظ†ظƒ ط§ظ„ط³ط¹ظˆط¯ظٹ ط§ظ„ظپط±ظ†ط³ظٹ - Banque Saudi Fransi' },
-  { value: 'abb_bank', label: 'ط§ظ„ط¨ظ†ظƒ ط§ظ„ط¹ط±ط¨ظٹ ط§ظ„ظˆط·ظ†ظٹ - Arab National Bank' },
-  { value: 'saab_bank', label: 'ط§ظ„ط¨ظ†ظƒ ط§ظ„ط³ط¹ظˆط¯ظٹ ط§ظ„ط¨ط±ظٹط·ط§ظ†ظٹ - SAAB' },
-  { value: 'jazira_bank', label: 'ط¨ظ†ظƒ ط§ظ„ط¬ط²ظٹط±ط© - Bank AlJazira' },
-  { value: 'albilad_bank', label: 'ط¨ظ†ظƒ ط§ظ„ط¨ظ„ط§ط¯ - Albilad Bank' },
+  { value: 'rajhi_bank', label: 'مصرف الراجحي - Al Rajhi Bank' },
+  { value: 'ncb', label: 'البنك الأهلي التجاري - NCB' },
+  { value: 'riyad_bank', label: 'بنك الرياض - Riyad Bank' },
+  { value: 'samba', label: 'سامبا - Samba Financial Group' },
+  { value: 'alinma_bank', label: 'بنك الإنماء - Alinma Bank' },
+  { value: 'fransi_bank', label: 'البنك السعودي الفرنسي - Banque Saudi Fransi' },
+  { value: 'abb_bank', label: 'البنك العربي الوطني - Arab National Bank' },
+  { value: 'saab_bank', label: 'البنك السعودي البريطاني - SAAB' },
+  { value: 'jazira_bank', label: 'بنك الجزيرة - Bank AlJazira' },
+  { value: 'albilad_bank', label: 'بنك البلاد - Albilad Bank' },
   
   // Telecommunications & Technology
-  { value: 'stc', label: 'ط§ظ„ط§طھطµط§ظ„ط§طھ ط§ظ„ط³ط¹ظˆط¯ظٹط© - STC' },
-  { value: 'mobily', label: 'ظ…ظˆط¨ط§ظٹظ„ظٹ - Mobily' },
-  { value: 'zain_sa', label: 'ط²ظٹظ† ط§ظ„ط³ط¹ظˆط¯ظٹط© - Zain Saudi Arabia' },
-  { value: 'elm', label: 'ط´ط±ظƒط© ط¹ظ„ظ… - Elm Company' },
-  { value: 'solutions_by_stc', label: 'ط§ظ„ط­ظ„ظˆظ„ ظ…ظ† stc - Solutions by stc' },
-  { value: 'saudi_post', label: 'ط§ظ„ط¨ط±ظٹط¯ ط§ظ„ط³ط¹ظˆط¯ظٹ - Saudi Post' },
-  { value: 'misk', label: 'ظ…ط¤ط³ط³ط© ظ…ط³ظƒ ط§ظ„ط®ظٹط±ظٹط© - Misk Foundation' },
+  { value: 'stc', label: 'الاتصالات السعودية - STC' },
+  { value: 'mobily', label: 'موبايلي - Mobily' },
+  { value: 'zain_sa', label: 'زين السعودية - Zain Saudi Arabia' },
+  { value: 'elm', label: 'شركة علم - Elm Company' },
+  { value: 'solutions_by_stc', label: 'الحلول من stc - Solutions by stc' },
+  { value: 'saudi_post', label: 'البريد السعودي - Saudi Post' },
+  { value: 'misk', label: 'مؤسسة مسك الخيرية - Misk Foundation' },
   
   // Construction & Real Estate
-  { value: 'binladin', label: 'ظ…ط¬ظ…ظˆط¹ط© ط¨ظ† ظ„ط§ط¯ظ† - Binladin Group' },
-  { value: 'aecom', label: 'ط¥ظٹظƒظˆظ… ط§ظ„ط´ط±ظ‚ ط§ظ„ط£ظˆط³ط· - AECOM Middle East' },
-  { value: 'dar_al_riyadh', label: 'ط¯ط§ط± ط§ظ„ط±ظٹط§ط¶ - Dar Al Riyadh' },
-  { value: 'emaar_ec', label: 'ط¥ط¹ظ…ط§ط± ط§ظ„ظ…ط¯ظٹظ†ط© ط§ظ„ط§ظ‚طھطµط§ط¯ظٹط© - Emaar EC' },
-  { value: 'rcjy', label: 'ط´ط±ظƒط© ط±ط¤ظˆظ… ط§ظ„ظ‚ط§ط¨ط¶ط© - RCJY' },
-  { value: 'nesma', label: 'ط´ط±ظƒط© ظ†ط³ظ…ط§ - Nesma Company' },
-  { value: 'al_muhaidib', label: 'ظ…ط¬ظ…ظˆط¹ط© ط§ظ„ظ…ط­ظٹط¯ط¨ - Al Muhaidib Group' },
+  { value: 'binladin', label: 'مجموعة بن لادن - Binladin Group' },
+  { value: 'aecom', label: 'إيكوم الشرق الأوسط - AECOM Middle East' },
+  { value: 'dar_al_riyadh', label: 'دار الرياض - Dar Al Riyadh' },
+  { value: 'emaar_ec', label: 'إعمار المدينة الاقتصادية - Emaar EC' },
+  { value: 'rcjy', label: 'شركة رؤوم القابضة - RCJY' },
+  { value: 'nesma', label: 'شركة نسما - Nesma Company' },
+  { value: 'al_muhaidib', label: 'مجموعة المحيدب - Al Muhaidib Group' },
   
   // Healthcare
-  { value: 'sgh', label: 'ط§ظ„ظ…ط¬ظ…ظˆط¹ط© ط§ظ„ط³ط¹ظˆط¯ظٹط© ظ„ظ„ط®ط¯ظ…ط§طھ ط§ظ„طµط­ظٹط© - Saudi German Hospital' },
-  { value: 'nmc_healthcare', label: 'ط¥ظ† ط¥ظ… ط³ظٹ ظ„ظ„ط±ط¹ط§ظٹط© ط§ظ„طµط­ظٹط© - NMC Healthcare' },
-  { value: 'mouwasat', label: 'ط§ظ„ظ…ظˆط§ط³ط§ط© - Mouwasat Medical Services' },
-  { value: 'dallah', label: 'ظ…ط¬ظ…ظˆط¹ط© ط¯ظ„ظ‡ ط§ظ„طµط­ظٹط© - Dallah Healthcare' },
-  { value: 'sulaiman_alhabib', label: 'ظ…ط¬ظ…ظˆط¹ط© ط¯. ط³ظ„ظٹظ…ط§ظ† ط§ظ„ط­ط¨ظٹط¨ - Dr. Sulaiman Al Habib Group' },
+  { value: 'sgh', label: 'المجموعة السعودية للخدمات الصحية - Saudi German Hospital' },
+  { value: 'nmc_healthcare', label: 'إن إم سي للرعاية الصحية - NMC Healthcare' },
+  { value: 'mouwasat', label: 'المواساة - Mouwasat Medical Services' },
+  { value: 'dallah', label: 'مجموعة دله الصحية - Dallah Healthcare' },
+  { value: 'sulaiman_alhabib', label: 'مجموعة د. سليمان الحبيب - Dr. Sulaiman Al Habib Group' },
   
   // Airlines & Transportation
-  { value: 'saudia', label: 'ط§ظ„ط®ط·ظˆط· ط§ظ„ط³ط¹ظˆط¯ظٹط© - Saudia' },
-  { value: 'flynas', label: 'ط·ظٹط±ط§ظ† ظ†ط§ط³ - Flynas' },
-  { value: 'flyadeal', label: 'ظپظ„ط§ظٹ ط£ط¯ظٹظ„ - Flyadeal' },
-  { value: 'gaca', label: 'ط§ظ„ظ‡ظٹط¦ط© ط§ظ„ط¹ط§ظ…ط© ظ„ظ„ط·ظٹط±ط§ظ† ط§ظ„ظ…ط¯ظ†ظٹ - GACA' },
-  { value: 'saptco', label: 'ط´ط±ظƒط© ط§ظ„ظ†ظ‚ظ„ ط§ظ„ط¬ظ…ط§ط¹ظٹ - SAPTCO' },
+  { value: 'saudia', label: 'الخطوط السعودية - Saudia' },
+  { value: 'flynas', label: 'طيران ناس - Flynas' },
+  { value: 'flyadeal', label: 'فلاي أديل - Flyadeal' },
+  { value: 'gaca', label: 'الهيئة العامة للطيران المدني - GACA' },
+  { value: 'saptco', label: 'شركة النقل الجماعي - SAPTCO' },
   
   // Retail & Consumer
-  { value: 'almarai', label: 'ط§ظ„ظ…ط±ط§ط¹ظٹ - Almarai' },
-  { value: 'savola', label: 'ظ…ط¬ظ…ظˆط¹ط© طµط§ظپظˆظ„ط§ - Savola Group' },
-  { value: 'jarir', label: 'ظ…ظƒطھط¨ط© ط¬ط±ظٹط± - Jarir Bookstore' },
-  { value: 'extra', label: 'ط§ظƒط³طھط±ط§ - eXtra' },
-  { value: 'panda', label: 'ط¨ظ†ط¯ظ‡ - Panda' },
-  { value: 'carrefour_sa', label: 'ظƒط§ط±ظپظˆط± ط§ظ„ط³ط¹ظˆط¯ظٹط© - Carrefour Saudi Arabia' },
-  { value: 'danube', label: 'ط§ظ„ط¯ط§ظ†ظˆط¨ - Danube' },
+  { value: 'almarai', label: 'المراعي - Almarai' },
+  { value: 'savola', label: 'مجموعة صافولا - Savola Group' },
+  { value: 'jarir', label: 'مكتبة جرير - Jarir Bookstore' },
+  { value: 'extra', label: 'اكسترا - eXtra' },
+  { value: 'panda', label: 'بنده - Panda' },
+  { value: 'carrefour_sa', label: 'كارفور السعودية - Carrefour Saudi Arabia' },
+  { value: 'danube', label: 'الدانوب - Danube' },
   
   // Charitable Organizations
-  { value: 'king_salman_relief', label: 'ظ…ط±ظƒط² ط§ظ„ظ…ظ„ظƒ ط³ظ„ظ…ط§ظ† ظ„ظ„ط¥ط؛ط§ط«ط© - King Salman Humanitarian Aid' },
-  { value: 'red_crescent', label: 'ط§ظ„ظ‡ظ„ط§ظ„ ط§ظ„ط£ط­ظ…ط± ط§ظ„ط³ط¹ظˆط¯ظٹ - Saudi Red Crescent' },
-  { value: 'ehsan_platform', label: 'ظ…ظ†طµط© ط¥ط­ط³ط§ظ† - Ehsan Platform' },
-  { value: 'alwaleed_foundation', label: 'ظ…ط¤ط³ط³ط© ط§ظ„ظˆظ„ظٹط¯ ط§ظ„ط®ظٹط±ظٹط© - Alwaleed Philanthropies' },
-  { value: 'al_bir_society', label: 'ط¬ظ…ط¹ظٹط© ط§ظ„ط¨ط± ط§ظ„ط®ظٹط±ظٹط© - Al Bir Charitable Society' },
-  { value: 'charitable_foundation', label: 'ظ…ط¤ط³ط³ط© ط®ظٹط±ظٹط© ط£ط®ط±ظ‰ - Other Charitable Foundation' },
+  { value: 'king_salman_relief', label: 'مركز الملك سلمان للإغاثة - King Salman Humanitarian Aid' },
+  { value: 'red_crescent', label: 'الهلال الأحمر السعودي - Saudi Red Crescent' },
+  { value: 'ehsan_platform', label: 'منصة إحسان - Ehsan Platform' },
+  { value: 'alwaleed_foundation', label: 'مؤسسة الوليد الخيرية - Alwaleed Philanthropies' },
+  { value: 'al_bir_society', label: 'جمعية البر الخيرية - Al Bir Charitable Society' },
+  { value: 'charitable_foundation', label: 'مؤسسة خيرية أخرى - Other Charitable Foundation' },
   
   // Mega Projects
-  { value: 'neom', label: 'ظ†ظٹظˆظ… - NEOM' },
-  { value: 'red_sea_global', label: 'ط§ظ„ط¨ط­ط± ط§ظ„ط£ط­ظ…ط± ط§ظ„ط¹ط§ظ„ظ…ظٹط© - Red Sea Global' },
-  { value: 'qiddiya', label: 'ط§ظ„ظ‚ط¯ظٹط© - Qiddiya' },
-  { value: 'alula', label: 'ط§ظ„ط¹ظ„ط§ - AlUla' },
-  { value: 'diriyah_gate', label: 'ط¨ظˆط§ط¨ط© ط§ظ„ط¯ط±ط¹ظٹط© - Diriyah Gate' },
-  { value: 'amaala', label: 'ط£ظ…ط§ظ„ط§ - AMAALA' },
+  { value: 'neom', label: 'نيوم - NEOM' },
+  { value: 'red_sea_global', label: 'البحر الأحمر العالمية - Red Sea Global' },
+  { value: 'qiddiya', label: 'القدية - Qiddiya' },
+  { value: 'alula', label: 'العلا - AlUla' },
+  { value: 'diriyah_gate', label: 'بوابة الدرعية - Diriyah Gate' },
+  { value: 'amaala', label: 'أمالا - AMAALA' },
   
   // Government Entities & Programs
-  { value: 'monsha_at', label: 'ظ…ظ†ط´ط¢طھ - Monsha\'at' },
-  { value: 'hrdf', label: 'طµظ†ط¯ظˆظ‚ طھظ†ظ…ظٹط© ط§ظ„ظ…ظˆط§ط±ط¯ ط§ظ„ط¨ط´ط±ظٹط© - HRDF' },
-  { value: 'vision_2030', label: 'ط±ط¤ظٹط© ط§ظ„ط³ط¹ظˆط¯ظٹط© 2030 - Saudi Vision 2030' },
-  { value: 'ntp', label: 'ط¨ط±ظ†ط§ظ…ط¬ ط§ظ„طھط­ظˆظ„ ط§ظ„ظˆط·ظ†ظٹ - NTP' },
-  { value: 'digital_gov', label: 'ظ‡ظٹط¦ط© ط§ظ„ط­ظƒظˆظ…ط© ط§ظ„ط±ظ‚ظ…ظٹط© - DGA' },
-  { value: 'ncdc', label: 'ط§ظ„ظ…ط±ظƒط² ط§ظ„ظˆط·ظ†ظٹ ظ„ظ„طھط·ظˆظٹط± ط§ظ„ط±ظ‚ظ…ظٹ - NCDC' },
+  { value: 'monsha_at', label: 'منشآت - Monsha\'at' },
+  { value: 'hrdf', label: 'صندوق تنمية الموارد البشرية - HRDF' },
+  { value: 'vision_2030', label: 'رؤية السعودية 2030 - Saudi Vision 2030' },
+  { value: 'ntp', label: 'برنامج التحول الوطني - NTP' },
+  { value: 'digital_gov', label: 'هيئة الحكومة الرقمية - DGA' },
+  { value: 'ncdc', label: 'المركز الوطني للتطوير الرقمي - NCDC' },
   
   // Other Organizations
-  { value: 'other_government', label: 'ط¬ظ‡ط© ط­ظƒظˆظ…ظٹط© ط£ط®ط±ظ‰ - Other Government Entity' },
-  { value: 'other_private', label: 'ط´ط±ظƒط© ط®ط§طµط© ط£ط®ط±ظ‰ - Other Private Company' },
-  { value: 'other_charity', label: 'ط¬ظ…ط¹ظٹط© ط®ظٹط±ظٹط© ط£ط®ط±ظ‰ - Other Charitable Organization' },
+  { value: 'other_government', label: 'جهة حكومية أخرى - Other Government Entity' },
+  { value: 'other_private', label: 'شركة خاصة أخرى - Other Private Company' },
+  { value: 'other_charity', label: 'جمعية خيرية أخرى - Other Charitable Organization' },
 ];
 
 export default function AuthPage() {
@@ -202,7 +202,7 @@ export default function AuthPage() {
   const { user, loginMutation, registerMutation } = useAuth();
   const { t, currentLanguage } = useTranslation();
   
-  // ط§ط³طھط®ط±ط§ط¬ ظ†ظˆط¹ ط§ظ„ط¯ظˆط± ظ…ظ† URL parameters
+  // استخراج نوع الدور من URL parameters
   const urlParams = new URLSearchParams(window.location.search);
   const selectedRole = urlParams.get('role') || 'student';
 
@@ -242,7 +242,7 @@ export default function AuthPage() {
         if (process.env.NODE_ENV === 'development') {
           console.log('Login successful, user data:', userData);
         }
-        // ط§ظ†طھط¸ط§ط± ظ‚طµظٹط± ظ„ظ„طھط£ظƒط¯ ظ…ظ† طھط­ط¯ظٹط« ط­ط§ظ„ط© ط§ظ„ظ…ط³طھط®ط¯ظ…
+        // انتظار قصير للتأكد من تحديث حالة المستخدم
         setTimeout(() => {
           setLocation('/dashboard');
         }, 100);
@@ -265,7 +265,7 @@ export default function AuthPage() {
         if (process.env.NODE_ENV === 'development') {
           console.log('Registration successful, user data:', userData);
         }
-        // ط§ظ†طھط¸ط§ط± ظ‚طµظٹط± ظ„ظ„طھط£ظƒط¯ ظ…ظ† طھط­ط¯ظٹط« ط­ط§ظ„ط© ط§ظ„ظ…ط³طھط®ط¯ظ…
+        // انتظار قصير للتأكد من تحديث حالة المستخدم
         setTimeout(() => {
           setLocation('/dashboard');
         }, 100);
@@ -310,7 +310,7 @@ export default function AuthPage() {
                   className="text-gray-600 hover:text-gray-800"
                   data-testid="button-back-to-role"
                 >
-                  â†گ {currentLanguage.code === 'ar' ? 'ط§ظ„ط¹ظˆط¯ط© ظ„ط§ط®طھظٹط§ط± ظ†ظˆط¹ ط§ظ„ط­ط³ط§ط¨' : 'Back to Account Type'}
+                  {currentLanguage.code === 'ar' ? '→ العودة لاختيار نوع الحساب' : '← Back to Account Type'}
                 </Button>
               </div>
               
@@ -321,8 +321,8 @@ export default function AuthPage() {
                     <HandHeart className="w-6 h-6 text-white" />
                   </div>
                   <div className="text-right">
-                    <h1 className="text-xl font-bold text-teal-600">ط§ظ„ظ…ظ†طµط© ط§ظ„ظˆط·ظ†ظٹط©</h1>
-                    <p className="text-sm text-teal-500">ظ„ظ„ط¹ظ…ظ„ ط§ظ„طھط·ظˆط¹ظٹ</p>
+                    <h1 className="text-xl font-bold text-teal-600">المنصة الوطنية</h1>
+                    <p className="text-sm text-teal-500">المنصة الوطنية</p>
                   </div>
                 </div>
                 <div className="w-px h-12 bg-gray-300 mx-2" />
@@ -336,8 +336,8 @@ export default function AuthPage() {
               <div className="mb-4 p-3 bg-teal-50 rounded-lg border border-teal-100">
                 <p className="text-sm text-teal-700">
                   {selectedRole === 'student' 
-                    ? (currentLanguage.code === 'ar' ? 'طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„ ظƒط·ط§ظ„ط¨' : 'Login as Student')
-                    : (currentLanguage.code === 'ar' ? 'طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„ ظ„ظ„ط¥ط¯ط§ط±ط©' : 'Login as Admin')
+                    ? (currentLanguage.code === 'ar' ? 'تسجيل الدخول كطالب' : 'Login as Student')
+                    : (currentLanguage.code === 'ar' ? 'تسجيل الدخول للإدارة' : 'Login as Admin')
                   }
                 </p>
               </div>
@@ -429,7 +429,7 @@ export default function AuthPage() {
                       {loginMutation.isPending && (
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                       )}
-                      {currentLanguage.code === 'ar' ? 'ط§ظ„ط¯ط®ظˆظ„' : 'Login'}
+                      {currentLanguage.code === 'ar' ? 'الدخول' : 'Login'}
                     </Button>
                   </form>
                 </Form>
@@ -509,16 +509,16 @@ export default function AuthPage() {
                         <FormItem>
                           <FormLabel>
                             {selectedRole === 'admin' 
-                              ? (currentLanguage.code === 'ar' ? 'ط§ظ„ط´ط±ظƒط© / ط§ظ„ظ…ط¤ط³ط³ط©' : 'Company / Organization')
-                              : (currentLanguage.code === 'ar' ? 'ط§ظ„ط¬ط§ظ…ط¹ط© / ط§ظ„ظ…ط¤ط³ط³ط© ط§ظ„طھط¹ظ„ظٹظ…ظٹط©' : 'University / Educational Institution')
+                              ? (currentLanguage.code === 'ar' ? 'الشركة / المؤسسة' : 'Company / Organization')
+                              : (currentLanguage.code === 'ar' ? 'الجامعة / المؤسسة التعليمية' : 'University / Educational Institution')
                             }
                           </FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <SelectTrigger data-testid="select-university">
                               <SelectValue placeholder={
                                 selectedRole === 'admin' 
-                                  ? (currentLanguage.code === 'ar' ? 'ط§ط®طھط± ط´ط±ظƒطھظƒ' : 'Select your company')
-                                  : (currentLanguage.code === 'ar' ? 'ط§ط®طھط± ط¬ط§ظ…ط¹طھظƒ' : 'Select your university')
+                                  ? (currentLanguage.code === 'ar' ? 'اختر شركتك' : 'Select your company')
+                                  : (currentLanguage.code === 'ar' ? 'اختر جامعتك' : 'Select your university')
                               } />
                             </SelectTrigger>
                             <SelectContent className="max-h-60">
@@ -544,7 +544,7 @@ export default function AuthPage() {
                       {registerMutation.isPending && (
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                       )}
-                      {currentLanguage.code === 'ar' ? 'طھط³ط¬ظٹظ„ ط­ط³ط§ط¨ ط¬ط¯ظٹط¯' : 'Create Account'}
+                      {currentLanguage.code === 'ar' ? 'تسجيل حساب جديد' : 'Create Account'}
                     </Button>
                   </form>
                 </Form>

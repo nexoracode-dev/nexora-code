@@ -62,6 +62,7 @@ body {
   position: relative;
 }
 
+[hidden] { display: none !important; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -1018,6 +1019,143 @@ html[lang="ar"] .project-info-top {
 
 .project-info p { font-size: 0.93rem; color: var(--tx-2); }
 
+/* ---------------- Upgraded Agency Portfolio Cards ---------------- */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.portfolio-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card-solid);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.portfolio-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-em);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+.portfolio-card.is-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+}
+
+.portfolio-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--obs-elev);
+}
+
+.portfolio-card.is-featured .portfolio-media {
+  height: 100%;
+  min-height: 320px;
+}
+
+.portfolio-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.65s var(--ease);
+}
+
+.portfolio-card:hover .portfolio-media img {
+  transform: scale(1.04);
+}
+
+.portfolio-body {
+  padding: 24px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.portfolio-card.is-featured .portfolio-body {
+  padding: 32px;
+  justify-content: center;
+}
+
+.portfolio-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.portfolio-status {
+  font-size: 0.74rem;
+  color: var(--tx-3);
+  font-weight: 500;
+}
+
+.portfolio-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 700;
+  color: var(--tx-1);
+}
+
+.portfolio-desc {
+  color: var(--tx-2);
+  font-size: 0.93rem;
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.portfolio-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.tech-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--tx-2);
+}
+
+.portfolio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.demo-badge.is-actual {
+  background: var(--em);
+  color: var(--on-em);
+  border-color: var(--em);
+}
+
+@media (max-width: 980px) {
+  .portfolio-card.is-featured {
+    grid-template-columns: 1fr;
+  }
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------------- Editorial Split (Why NEXORA) ---------------- */
 .editorial-split {
   display: grid;
@@ -1762,4 +1900,43 @@ html[lang="ar"] .mk-chart-lbl { font-family: var(--font-body); }
 @media (max-width: 480px) {
   .hero-actions .btn,
   .form-actions .btn { width: 100%; }
+}
+
+/* Floating Back-to-Top Button */
+.back-top {
+  position: fixed;
+  bottom: 92px;
+  inset-inline-end: 26px;
+  z-index: 44;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-em);
+  background: rgba(13, 17, 23, 0.88);
+  color: var(--em-l);
+  backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s var(--ease), border-color 0.25s ease, color 0.25s ease;
+}
+
+.back-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-top:hover {
+  border-color: var(--em-l);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.back-top svg {
+  width: 20px;
+  height: 20px;
 }

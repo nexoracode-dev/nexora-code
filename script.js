@@ -273,6 +273,42 @@
     });
   }
 
+  /* ---------------- Render Portfolio Grid from Shared Data ---------------- */
+  const projectsGrid = document.getElementById('projectsGrid');
+
+  function renderPortfolioCards() {
+    if (!projectsGrid || !window.NEXORA_PROJECTS) return;
+    const lang = currentLang;
+    const t = (obj) => (obj ? obj[lang] || obj.en : '');
+
+    projectsGrid.innerHTML = window.NEXORA_PROJECTS.map((p) => {
+      const caseLabel = lang === 'ar' ? 'دراسة الحالة' : 'View Case Study';
+      const liveLabel = lang === 'ar' ? 'معاينة حية ↗' : 'Live Demo ↗';
+      return `
+        <article class="portfolio-card${p.featured ? ' is-featured' : ''}">
+          <a href="case-study.html?project=${p.id}" class="portfolio-media" aria-label="${t(p.name)}">
+            <img src="${p.images.desktop}" alt="${t(p.name)} preview" loading="lazy">
+            <span class="demo-badge${p.isActualProject ? ' is-actual' : ''}">${t(p.badge)}</span>
+          </a>
+          <div class="portfolio-body">
+            <div class="portfolio-meta">
+              <span class="project-cat">${t(p.category)}</span>
+              <span class="portfolio-status">${t(p.status)}</span>
+            </div>
+            <h3>${t(p.name)}</h3>
+            <p class="portfolio-desc">${t(p.shortDesc)}</p>
+            <div class="portfolio-tech">
+              ${p.tech.map((item) => `<span class="tech-pill">${item}</span>`).join('')}
+            </div>
+            <div class="portfolio-actions">
+              <a href="case-study.html?project=${p.id}" class="btn btn-sm btn-primary magnetic">${caseLabel}</a>
+              ${p.liveUrl ? `<a href="${p.liveUrl}" class="btn btn-sm btn-ghost magnetic" target="_blank" rel="noopener noreferrer">${liveLabel}</a>` : ''}
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+  }
+
   /* ---------------- Pure Bilingual Switching (EN <-> AR) ---------------- */
   function applyLanguage(lang) {
     currentLang = lang;
@@ -295,6 +331,7 @@
 
     updateStageCaption(activeSlide);
     renderAllMockups();
+    renderPortfolioCards();
 
     document.title =
       lang === 'ar'
@@ -369,6 +406,9 @@
       scrollProgress.style.width = `${scrollRatio * 100}%`;
     }
 
+    const backToTop = document.getElementById('backToTop');
+    if (backToTop) backToTop.classList.toggle('visible', y > 480);
+
     const offset = y + 180;
     sections.forEach((sec) => {
       const id = sec.getAttribute('id');
@@ -381,6 +421,13 @@
 
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
+
+  const backToTopBtn = document.getElementById('backToTop');
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 
   /* ---------------- Cursor Glow, Card Spotlight & Magnetic Buttons ---------------- */
   document.addEventListener(

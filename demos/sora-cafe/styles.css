@@ -5,7 +5,7 @@
 :root {
   --esp-dark: #110b08;
   --esp-mid: #1a110d;
-  --esp-card: rgba(29, 20, 15, 0.88);
+  --esp-card: #1d140f;
   --esp-border: rgba(212, 148, 86, 0.18);
   --esp-border-hi: rgba(226, 168, 107, 0.48);
 
@@ -68,10 +68,15 @@ button, input, select { font: inherit; color: inherit; }
 
 .coffee-bean {
   position: absolute;
-  color: rgba(212, 148, 86, 0.22);
+  color: rgba(212, 148, 86, 0.14);
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
   will-change: transform;
   animation: beanDrift var(--dur, 18s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+main {
+  position: relative;
+  z-index: 2;
 }
 
 @keyframes beanDrift {
@@ -373,18 +378,161 @@ html[lang="en"] .cafe-h1 {
   aspect-ratio: 4 / 4.4;
 }
 
-.espresso-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: slowZoom 18s ease-in-out infinite alternate;
-}
-
-.hero-video {
+.espresso-frame .hero-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.espresso-frame .hero-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  filter: blur(1px) saturate(1.1);
+  animation: slowZoom 18s ease-in-out infinite alternate;
+}
+
+.espresso-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 6, 3, 0.35) 0%, rgba(12, 6, 3, 0.1) 45%, rgba(12, 6, 3, 0.85) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.extraction-pill {
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 18px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(18, 10, 6, 0.78);
+  border: 1px solid rgba(212, 148, 86, 0.35);
+  backdrop-filter: blur(10px);
+  color: var(--caramel-l);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.pulse-amber {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f0b56d;
+  box-shadow: 0 0 10px #f0b56d;
+  animation: warmPulse 1.8s ease-in-out infinite;
+}
+
+.pour-stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 42px;
+}
+
+.espresso-svg {
+  width: min(82%, 310px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.55));
+}
+
+.pour-stream {
+  transform-origin: top center;
+  animation: streamFlow 7.5s ease-in-out infinite;
+}
+
+@keyframes streamFlow {
+  0% { transform: scaleY(0); opacity: 0; }
+  8% { transform: scaleY(1); opacity: 0.95; }
+  74% { transform: scaleY(1); opacity: 0.95; }
+  84%, 100% { transform: scaleY(0); opacity: 0; }
+}
+
+.drip {
+  opacity: 0;
+  animation: espressoDrip 1.35s cubic-bezier(0.55, 0.05, 0.85, 0.35) infinite;
+}
+.drip.d2 { animation-delay: 0.45s; }
+.drip.d3 { animation-delay: 0.9s; }
+
+@keyframes espressoDrip {
+  0% { transform: translateY(0) scale(0.75); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(155px) scale(0.55); opacity: 0; }
+}
+
+.cup-liquid-rise {
+  animation: fillCup 7.5s cubic-bezier(0.22, 0.7, 0.25, 1) infinite;
+}
+
+@keyframes fillCup {
+  0% { transform: translateY(112px); }
+  12% { transform: translateY(96px); }
+  76% { transform: translateY(10px); }
+  92% { transform: translateY(10px); }
+  100% { transform: translateY(112px); }
+}
+
+.crema-ripple {
+  transform-origin: 160px 174px;
+  animation: rippleWave 1.35s ease-out infinite;
+}
+
+@keyframes rippleWave {
+  0% { transform: scale(0.35); opacity: 0.85; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.hero-beans {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hbean {
+  position: absolute;
+  width: 18px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #6a3e23, #231108);
+  border: 1px solid rgba(212, 148, 86, 0.28);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  animation: beanFloat 5.5s ease-in-out infinite;
+}
+
+.hbean::after {
+  content: "";
+  position: absolute;
+  inset: 3px 2px;
+  border-top: 1px solid rgba(12, 5, 2, 0.85);
+  border-radius: 50%;
+}
+
+.hbean.hb1 { top: 22%; right: 14%; transform: rotate(24deg); }
+.hbean.hb2 { top: 46%; left: 11%; transform: rotate(-32deg); animation-delay: 1.4s; }
+.hbean.hb3 { bottom: 26%; right: 12%; transform: rotate(48deg); animation-delay: 2.7s; }
+
+@keyframes beanFloat {
+  0%, 100% { transform: translateY(0) rotate(18deg); }
+  50% { transform: translateY(-10px) rotate(34deg); }
 }
 
 @keyframes slowZoom {
@@ -394,11 +542,11 @@ html[lang="en"] .cafe-h1 {
 
 .steam-wrap {
   position: absolute;
-  top: 14%;
-  inset-inline-start: 44%;
+  top: 26%;
+  inset-inline-start: 42%;
   width: 90px;
-  height: 140px;
-  z-index: 2;
+  height: 120px;
+  z-index: 3;
   pointer-events: none;
 }
 
@@ -421,6 +569,188 @@ html[lang="en"] .cafe-h1 {
   0%   { transform: translateY(16px) scale(0.8); opacity: 0; }
   35%  { opacity: 0.6; }
   100% { transform: translateY(-95px) scale(1.5); opacity: 0; }
+}
+
+/* Single-Origin Beans Showcase */
+.beans-section {
+  position: relative;
+  z-index: 2;
+  padding: 64px 0 18px;
+}
+
+.beans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 1020px) {
+  .beans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .beans-grid { grid-template-columns: 1fr; }
+}
+
+.bean-card {
+  position: relative;
+  z-index: 2;
+  text-align: start;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #23150e, #140c08);
+  border: 1px solid var(--esp-border);
+  transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.bean-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--caramel);
+  box-shadow: 0 14px 32px rgba(212, 148, 86, 0.14);
+}
+
+.bean-media {
+  position: relative;
+  height: 155px;
+  overflow: hidden;
+  background: #140b06;
+}
+
+.bean-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bean-media .bean-process {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  backdrop-filter: blur(8px);
+  background: rgba(17, 10, 6, 0.8);
+}
+
+.bean-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.bean-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.bean-price {
+  color: var(--caramel-l);
+  font-weight: 700;
+  font-size: 0.98rem;
+  white-space: nowrap;
+}
+
+.bean-card h3 {
+  font-size: 1.06rem;
+  color: var(--cream);
+  margin: 0;
+}
+
+.bean-notes {
+  font-size: 0.84rem;
+  color: var(--oat);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.bean-notes strong {
+  color: var(--caramel-l);
+  font-weight: 600;
+}
+
+.bean-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.grind-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.grind-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--esp-border);
+  color: var(--oat);
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.grind-pill.active {
+  background: rgba(212, 148, 86, 0.18);
+  border-color: var(--caramel);
+  color: var(--cream);
+  font-weight: 600;
+}
+
+.bean-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Bean Selector Inside Drink Cards */
+.bean-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 148, 86, 0.18);
+}
+
+.bean-picker label {
+  font-size: 0.76rem;
+  color: var(--caramel-l);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bean-select {
+  flex: 1;
+  min-width: 0;
+  background: #1a100a;
+  color: var(--cream);
+  border: 1px solid rgba(212, 148, 86, 0.28);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.bean-select:focus {
+  outline: none;
+  border-color: var(--caramel);
 }
 
 .roast-badge {
@@ -576,10 +906,19 @@ html[lang="en"] .section-h2 { font-family: var(--font-serif); font-size: clamp(2
   background: var(--esp-mid);
 }
 
+.drink-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 8, 5, 0.08) 0%, rgba(14, 8, 5, 0.35) 100%);
+  pointer-events: none;
+}
+
 .drink-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.55s var(--ease);
 }
 

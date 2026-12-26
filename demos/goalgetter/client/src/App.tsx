@@ -1,5 +1,6 @@
-// client/src/App.tsx
-import { Switch, Route } from "wouter";
+﻿// client/src/App.tsx
+import { Switch, Route, Router } from "wouter";
+import { useHashLocation } from "wouter/use-hash-location";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -26,48 +27,50 @@ import ApplicationsList from "@/pages/applications/list";
 import HoursList from "@/pages/hours/list";
 import CertificatesList from "@/pages/certificates/list";
 
-function Router() {
+function AppRouter() {
   return (
-    <Switch>
-      {/* Public routes */}
-      <Route path="/" component={RoleSelection} />
-      <Route path="/auth" component={AuthPage} />
+    <Router hook={useHashLocation}>
+      <Switch>
+        {/* Public routes */}
+        <Route path="/" component={RoleSelection} />
+        <Route path="/auth" component={AuthPage} />
 
-      {/* Protected routes */}
-      <ProtectedRoute path="/home" component={Homepage} />
-      <ProtectedRoute path="/dashboard" component={Dashboard} />
-      <RoleRoute
-        path="/analytics"
-        component={Analytics}
-        allowedRoles={["admin"]}
-      />
+        {/* Protected routes */}
+        <ProtectedRoute path="/home" component={Homepage} />
+        <ProtectedRoute path="/dashboard" component={Dashboard} />
+        <RoleRoute
+          path="/analytics"
+          component={Analytics}
+          allowedRoles={["admin"]}
+        />
 
-      <ProtectedRoute path="/opportunities" component={OpportunitiesList} />
-      <RoleRoute
-        path="/opportunities/create"
-        component={CreateOpportunity}
-        allowedRoles={["admin"]}
-      />
-      <ProtectedRoute path="/opportunities/:id" component={ViewOpportunity} />
+        <ProtectedRoute path="/opportunities" component={OpportunitiesList} />
+        <RoleRoute
+          path="/opportunities/create"
+          component={CreateOpportunity}
+          allowedRoles={["admin"]}
+        />
+        <ProtectedRoute path="/opportunities/:id" component={ViewOpportunity} />
 
-      <RoleRoute
-        path="/volunteers"
-        component={VolunteersList}
-        allowedRoles={["admin"]}
-      />
-      <RoleRoute
-        path="/volunteers/create"
-        component={CreateVolunteer}
-        allowedRoles={["admin"]}
-      />
+        <RoleRoute
+          path="/volunteers"
+          component={VolunteersList}
+          allowedRoles={["admin"]}
+        />
+        <RoleRoute
+          path="/volunteers/create"
+          component={CreateVolunteer}
+          allowedRoles={["admin"]}
+        />
 
-      <ProtectedRoute path="/applications" component={ApplicationsList} />
-      <ProtectedRoute path="/hours" component={HoursList} />
-      <ProtectedRoute path="/certificates" component={CertificatesList} />
+        <ProtectedRoute path="/applications" component={ApplicationsList} />
+        <ProtectedRoute path="/hours" component={HoursList} />
+        <ProtectedRoute path="/certificates" component={CertificatesList} />
 
-      {/* 404 */}
-      <Route component={NotFound} />
-    </Switch>
+        {/* 404 */}
+        <Route component={NotFound} />
+      </Switch>
+    </Router>
   );
 }
 
@@ -79,7 +82,7 @@ function App() {
           <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
             <TooltipProvider>
               <Toaster />
-              <Router />
+              <AppRouter />
             </TooltipProvider>
           </ThemeProvider>
         </LanguageProvider>

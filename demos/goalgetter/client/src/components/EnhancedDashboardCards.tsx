@@ -82,10 +82,10 @@ const DashboardCard = ({
       'relative overflow-hidden group transition-all duration-300',
       getThemeClasses(userRole),
       isStudentTheme 
-        ? 'hover:shadow-xl hover:shadow-primary/10 border-transparent bg-gradient-to-br from-card to-card/80'
+        ? 'hover:shadow-xl hover:shadow-emerald-500/10 border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card shadow-sm'
         : isAdminTheme
-          ? 'hover:shadow-xl hover:shadow-primary/8 border-primary/10 bg-gradient-to-br from-card to-card/98'
-          : 'hover:shadow-lg',
+          ? 'hover:shadow-xl hover:shadow-indigo-500/10 border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card shadow-sm'
+          : 'border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg',
       onClick ? 'cursor-pointer hover:scale-[1.02] active:scale-[0.98]' : ''
     )} onClick={onClick}>
       <div className={cn(
@@ -106,9 +106,9 @@ const DashboardCard = ({
           className={cn(
             'h-10 w-10 rounded-full flex items-center justify-center',
             isStudentTheme 
-              ? 'bg-gradient-to-r from-primary to-accent shadow-lg'
+              ? 'bg-gradient-to-br from-emerald-600 to-teal-500 shadow-md shadow-emerald-500/20'
               : isAdminTheme
-                ? 'bg-gradient-to-r from-primary to-secondary shadow-md'
+                ? 'bg-gradient-to-br from-indigo-600 to-blue-500 shadow-md shadow-indigo-500/20'
                 : `${color.replace('from-', 'bg-').replace('to-', '').split(' ')[0]} bg-opacity-10`
           )}
         >
@@ -132,10 +132,7 @@ const DashboardCard = ({
               initial={{ scale: 0.8 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.2 }}
-              className={cn(
-                'text-2xl font-bold',
-                (isStudentTheme || isAdminTheme) && 'bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent'
-              )}
+              className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white"
             >
               {value}
             </motion.div>

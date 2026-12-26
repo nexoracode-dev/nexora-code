@@ -1,248 +1,544 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-demo-title="VEYRA Essentials — E-Commerce Store" data-demo-title-ar="فيرا — متجر إلكتروني">VEYRA Essentials — E-Commerce Store</title>
-  <meta name="description" content="E-commerce store concept by NEXORA CODE.">
+  <title>فيرا — أساسيات معاصرة وأزياء شارع | جدة</title>
+  <meta name="description" content="فيرا — علامة أزياء معاصرة وأساسيات يومية فاخرة من جدة. خامات طبيعية ثقيلة وإصدارات محدودة.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141413'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f7f5f0' font-family='Georgia,serif' font-size='18'%3EV%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../_shared/base.css">
-  <style>
-    .thumb {
-      width: 100%;
-      height: 200px;
-      overflow: hidden;
-      border-radius: 14px;
-      background: var(--obs-elev);
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 22px;
-      display: block;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a href="#main" class="skip-link" data-ar="تخطي إلى المحتوى" data-en="Skip to content">Skip to content</a>
+  <div class="veyra-progress" id="veyraProgress" aria-hidden="true"></div>
+  <a href="#main" class="skip-link" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
+
+  <!-- Subtle Demo Top Bar (Back to NEXORA) -->
   <div class="demo-bar">
     <div class="container demo-bar-inner">
-      <a class="back-link" href="../../index.html#work" data-ar="← العودة إلى نيكسورا" data-en="← Back to NEXORA">← Back to NEXORA</a>
-      <span class="demo-note" data-ar="نموذج متجر — نيكسورا كود" data-en="E-commerce demo — NEXORA CODE">E-commerce demo — NEXORA CODE</span>
+      <a href="../../index.html#work" class="back-link">
+        <span class="back-arrow" aria-hidden="true">←</span>
+        <span data-ar="العودة إلى نيكسورا" data-en="Back to NEXORA">العودة إلى نيكسورا</span>
+      </a>
+      <span class="demo-note" data-ar="نموذج متجر أزياء حي — تصميم نيكسورا" data-en="Live Fashion Storefront Demo — Crafted by NEXORA">نموذج متجر أزياء حي — تصميم نيكسورا</span>
     </div>
   </div>
 
-  <header class="site-nav">
-    <div class="container nav-row">
-      <a class="brand" href="#top">VEYRA<span class="brand-dot">.</span></a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#shop" data-en="Shop" data-ar="المتجر">Shop</a>
-        <a href="#about" data-en="About" data-ar="عنا">About</a>
-        <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="lang-btn" id="demoLang" type="button">عربي</button>
-        <button class="tray-btn" id="openCart" aria-label="Open cart" data-ar="السلة" data-en="Cart">
-          <svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7a3 3 0 1 1 6 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          <span id="cartCount">0</span>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <div class="container announcement-inner">
+      <span data-ar="شحن مجاني داخل المملكة للطلبات فوق ٣٠٠ ريال · توصيل في نفس اليوم داخل جدة" data-en="Free shipping across Saudi Arabia on orders over 300 SAR · Same-day delivery in Jeddah">شحن مجاني داخل المملكة للطلبات فوق ٣٠٠ ريال · توصيل في نفس اليوم داخل جدة</span>
+    </div>
+  </div>
+
+  <!-- Editorial Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-row">
+      <div class="header-start">
+        <button type="button" class="icon-btn mobile-menu-btn" id="openMobileNav" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
-        <a class="btn btn-primary" href="#contact" data-en="Start a Project" data-ar="ابدأ مشروعك">Start a Project</a>
+        <a href="#top" class="brand-logo" aria-label="VEYRA">
+          <span class="brand-wordmark" data-ar="فيرا" data-en="VEYRA">فيرا</span>
+          <span class="brand-sub" data-ar="جدة" data-en="JEDDAH">جدة</span>
+        </a>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#shop" data-nav-cat="new" data-ar="وصل حديثاً" data-en="New In">وصل حديثاً</a>
+        <a href="#categories" data-ar="الأقسام" data-en="Categories">الأقسام</a>
+        <a href="#shop" data-nav-cat="all" data-ar="المتجر" data-en="Shop">المتجر</a>
+        <a href="#lookbook" data-ar="الإطلالات" data-en="Lookbook">الإطلالات</a>
+        <a href="#faq" data-ar="الشحن والأسئلة" data-en="Shipping &amp; FAQ">الشحن والأسئلة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="toggleSearchBtn" aria-label="Search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
+
+        <button type="button" class="icon-btn badge-btn" id="openWishlistBtn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.2s-7.5-4.7-9.2-9.2C1.6 7.8 3.9 4.5 7.4 4.5c2 0 3.6 1 4.6 2.5 1-1.5 2.6-2.5 4.6-2.5 3.5 0 5.8 3.3 4.6 6.5-1.7 4.5-9.2 9.2-9.2 9.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="count-badge" id="wishlistCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn badge-btn cart-trigger" id="openCartBtn" aria-label="Shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 8h13l1 12.5h-15L5.5 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.8a3 3 0 0 1 6 0V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="count-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Strip -->
+    <div class="search-strip" id="searchStrip" hidden>
+      <div class="container search-strip-inner">
+        <svg viewBox="0 0 24 24" fill="none" class="search-icon" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="search" id="headerSearchInput" placeholder="ابحث عن هودي، جاكيت، بليزر، حقيبة..." data-ar-ph="ابحث عن هودي، جاكيت، بليزر، حقيبة..." data-en-ph="Search hoodies, jackets, blazers, bags...">
+        <button type="button" class="search-close-btn" id="closeSearchBtn" aria-label="Close search">×</button>
       </div>
     </div>
   </header>
 
   <main id="main">
+    <!-- Editorial Hero -->
     <section class="hero" id="top">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow"><span class="pulse-dot"></span> <span data-en="E-Commerce Storefront" data-ar="متجر إلكتروني">E-Commerce Storefront</span></span>
-          <h1>Minimal products, <em>fast checkout.</em></h1>
-          <p data-en="Uncluttered product presentation tuned for mobile-first purchasing and conversion." data-ar="عرض منتجات خفيف وسريع مصمم للشراء من الجوال وزيادة المبيعات.">Uncluttered product presentation tuned for mobile-first purchasing and conversion.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#shop" data-en="Browse Shop" data-ar="تصفّح المتجر">Browse Shop</a>
-            <a class="btn" href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+        <div class="hero-copy reveal">
+          <p class="hero-eyebrow">
+            <span data-ar="إصدار خريف وشتاء ٢٦ · استوديو جدة" data-en="AW / 26 CAPSULE · JEDDAH STUDIO">إصدار خريف وشتاء ٢٦ · استوديو جدة</span>
+          </p>
+          <h1 class="hero-title">
+            <span data-ar="هدوء التصميم،" data-en="Architectural">هدوء التصميم،</span>
+            <em data-ar="وثقل الخامة." data-en="Everyday Essentials.">وثقل الخامة.</em>
+          </h1>
+          <p class="hero-lead" data-ar="قطع أساسية وأزياء شارع معاصرة مصمّمة بخطوط نظيفة وخامات طبيعية ثقيلة تلائم إيقاع جدة والمدن السعودية." data-en="Modern streetwear and sculptural wardrobe essentials crafted in heavyweight natural fabrics for Jeddah and contemporary Saudi city life.">
+            قطع أساسية وأزياء شارع معاصرة مصمّمة بخطوط نظيفة وخامات طبيعية ثقيلة تلائم إيقاع جدة والمدن السعودية.
+          </p>
+          <div class="hero-ctas">
+            <a href="#shop" class="btn btn-dark" data-ar="تسوّق المجموعة" data-en="Shop Collection">تسوّق المجموعة</a>
+            <a href="#lookbook" class="btn btn-outline" data-ar="استكشف الإطلالات" data-en="Explore Lookbook">استكشف الإطلالات</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <strong data-ar="٤٢٠ جم" data-en="420 GSM">٤٢٠ جم</strong>
+              <span data-ar="قطن طبيعي ممشّط" data-en="Combed Heavy Cotton">قطن طبيعي ممشّط</span>
+            </div>
+            <div class="hero-meta-item">
+              <strong data-ar="إصدار محدود" data-en="Small-Batch">إصدار محدود</strong>
+              <span data-ar="تصميم استوديو جدة" data-en="Designed in Jeddah">تصميم استوديو جدة</span>
+            </div>
+            <div class="hero-meta-item">
+              <strong data-ar="١٤ يوماً" data-en="14 Days">١٤ يوماً</strong>
+              <span data-ar="استبدال واسترجاع سهل" data-en="Effortless Returns">استبدال واسترجاع سهل</span>
+            </div>
           </div>
         </div>
-        <div class="hero-visual">
-          <img src="assets/hero-visual.webp" alt="VEYRA Essentials storefront" loading="lazy">
+
+        <div class="hero-media reveal" style="--delay: 120ms">
+          <div class="hero-frame">
+            <img src="assets/hero-main.webp" alt="VEYRA AW26 Desert Capsule Lookbook" class="hero-img">
+            <div class="hero-caption">
+              <span class="caption-tag" data-ar="إطلالة ٠١" data-en="LOOK 01">إطلالة ٠١</span>
+              <strong data-ar="بليزر واسع · لون الرمل" data-en="Relaxed Tailored Blazer · Sand">بليزر واسع · لون الرمل</strong>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="shop">
+    <!-- Editorial Marquee Ticker -->
+    <div class="editorial-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span data-ar="إصدار خريف وشتاء ٢٦" data-en="AW / 26 CAPSULE">إصدار خريف وشتاء ٢٦</span><i>·</i>
+        <span data-ar="استوديو جدة" data-en="JEDDAH STUDIO">استوديو جدة</span><i>·</i>
+        <span data-ar="قطن طبيعي ممشّط ٤٢٠ جم" data-en="420 GSM COMBED COTTON">قطن طبيعي ممشّط ٤٢٠ جم</span><i>·</i>
+        <span data-ar="إنتاج بدفعات محدودة" data-en="SMALL-BATCH PRODUCTION">إنتاج بدفعات محدودة</span><i>·</i>
+        <span data-ar="شحن مجاني فوق ٣٠٠ ريال" data-en="FREE SHIPPING OVER 300 SAR">شحن مجاني فوق ٣٠٠ ريال</span><i>·</i>
+        <span data-ar="إصدار خريف وشتاء ٢٦" data-en="AW / 26 CAPSULE">إصدار خريف وشتاء ٢٦</span><i>·</i>
+        <span data-ar="استوديو جدة" data-en="JEDDAH STUDIO">استوديو جدة</span><i>·</i>
+        <span data-ar="قطن طبيعي ممشّط ٤٢٠ جم" data-en="420 GSM COMBED COTTON">قطن طبيعي ممشّط ٤٢٠ جم</span><i>·</i>
+        <span data-ar="إنتاج بدفعات محدودة" data-en="SMALL-BATCH PRODUCTION">إنتاج بدفعات محدودة</span><i>·</i>
+        <span data-ar="شحن مجاني فوق ٣٠٠ ريال" data-en="FREE SHIPPING OVER 300 SAR">شحن مجاني فوق ٣٠٠ ريال</span><i>·</i>
+      </div>
+    </div>
+
+    <!-- Shop by Category -->
+    <section class="section categories-section" id="categories">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag" data-en="Catalog" data-ar="الكتالوج">Catalog</span>
-          <h2 class="section-title" data-en="Products" data-ar="المنتجات">Products</h2>
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker" data-ar="تسوّق حسب القسم" data-en="SHOP BY CATEGORY">تسوّق حسب القسم</span>
+            <h2 class="section-title" data-ar="خطوط مختارة لخزانة متكاملة." data-en="Curated silhouettes for every day.">خطوط مختارة لخزانة متكاملة.</h2>
+          </div>
+          <a href="#shop" class="text-link" data-nav-cat="all" data-ar="عرض جميع القطع ←" data-en="View All Pieces →">عرض جميع القطع ←</a>
         </div>
-        <div class="toolbar">
-          <input type="text" id="search" placeholder="Search products..." placeholder="ابحث عن منتج..." data-en-ph="Search products..." data-ar-ph="ابحث عن منتج...">
-          <select id="sort"><option value="default" data-en="Default" data-ar="افتراضي">Default</option><option value="price_asc" data-en="Price low to high" data-ar="السعر من الأقل للأعلى">Price low to high</option><option value="price_desc" data-en="Price high to low" data-ar="السعر من الأعلى للأقل">Price high to low</option></select>
+
+        <div class="category-grid">
+          <button type="button" class="category-card reveal" data-cat-jump="men">
+            <div class="category-img-wrap">
+              <img src="assets/prod-overshirt.webp" alt="Men's Essentials" loading="lazy">
+            </div>
+            <div class="category-overlay">
+              <span class="cat-count" data-ar="٤ قطع" data-en="4 Pieces">٤ قطع</span>
+              <h3 data-ar="الرجال" data-en="Men">الرجال</h3>
+            </div>
+          </button>
+
+          <button type="button" class="category-card reveal" style="--delay: 70ms" data-cat-jump="women">
+            <div class="category-img-wrap">
+              <img src="assets/prod-trench.webp" alt="Women's Essentials" loading="lazy">
+            </div>
+            <div class="category-overlay">
+              <span class="cat-count" data-ar="٤ قطع" data-en="4 Pieces">٤ قطع</span>
+              <h3 data-ar="النساء" data-en="Women">النساء</h3>
+            </div>
+          </button>
+
+          <button type="button" class="category-card reveal" style="--delay: 140ms" data-cat-jump="accessories">
+            <div class="category-img-wrap">
+              <img src="assets/prod-crossbody.webp" alt="Accessories" loading="lazy">
+            </div>
+            <div class="category-overlay">
+              <span class="cat-count" data-ar="٤ قطع" data-en="4 Pieces">٤ قطع</span>
+              <h3 data-ar="الإكسسوارات" data-en="Accessories">الإكسسوارات</h3>
+            </div>
+          </button>
+
+          <button type="button" class="category-card reveal" style="--delay: 210ms" data-cat-jump="new">
+            <div class="category-img-wrap">
+              <img src="assets/prod-hoodie.webp" alt="New In" loading="lazy">
+            </div>
+            <div class="category-overlay">
+              <span class="cat-count" data-ar="وصل حديثاً" data-en="Latest Drop">وصل حديثاً</span>
+              <h3 data-ar="وصل حديثاً" data-en="New In">وصل حديثاً</h3>
+            </div>
+          </button>
         </div>
-        <div class="products" id="products"></div>
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <!-- Product Catalog -->
+    <section class="section shop-section" id="shop">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag" data-en="Contact" data-ar="تواصل">Contact</span>
-          <h2 class="section-title" data-en="Start selling online." data-ar="ابدأ البيع عبر الإنترنت.">Start selling online.</h2>
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker" data-ar="المجموعة الكاملة" data-en="THE COLLECTION">المجموعة الكاملة</span>
+            <h2 class="section-title" data-ar="قطع فيرا الأساسية." data-en="VEYRA Essentials.">قطع فيرا الأساسية.</h2>
+          </div>
+          <p class="catalog-summary" id="catalogSummary" aria-live="polite"></p>
         </div>
-        <form id="contactForm" class="card" style="max-width:720px">
-          <div class="form-grid">
-            <div class="field"><label for="name" data-en="Name" data-ar="الاسم">Name</label><input id="name" required placeholder="Your name" data-en-ph="Your name" data-ar-ph="اسمك"></div>
-            <div class="field"><label for="email" data-en="Email" data-ar="البريد">Email</label><input id="email" type="email" required placeholder="you@company.com" data-en-ph="you@company.com" data-ar-ph="بريدك"></div>
-            <div class="field" style="grid-column:1/-1"><label for="brief" data-en="Brief" data-ar="التفاصيل">Brief</label><textarea id="brief" required placeholder="Tell us about your store" data-en-ph="Tell us about your store" data-ar-ph="أخبرنا عن متجرك"></textarea></div>
+
+        <!-- Filters & Sort Toolbar -->
+        <div class="shop-toolbar">
+          <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Product categories">
+            <button type="button" class="filter-pill active" data-cat="all" role="tab" aria-selected="true" data-ar="الكل" data-en="All">الكل</button>
+            <button type="button" class="filter-pill" data-cat="new" role="tab" aria-selected="false" data-ar="وصل حديثاً" data-en="New In">وصل حديثاً</button>
+            <button type="button" class="filter-pill" data-cat="men" role="tab" aria-selected="false" data-ar="الرجال" data-en="Men">الرجال</button>
+            <button type="button" class="filter-pill" data-cat="women" role="tab" aria-selected="false" data-ar="النساء" data-en="Women">النساء</button>
+            <button type="button" class="filter-pill" data-cat="accessories" role="tab" aria-selected="false" data-ar="الإكسسوارات" data-en="Accessories">الإكسسوارات</button>
           </div>
-          <div class="form-actions">
-            <button class="btn btn-primary" type="submit" data-en="Send Inquiry" data-ar="إرسال الطلب">Send Inquiry</button>
-            <a class="btn" id="waLink" href="#" target="_blank" rel="noopener noreferrer" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>
+
+          <div class="toolbar-controls">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <input type="search" id="catalogSearch" placeholder="ابحث في المجموعة..." data-ar-ph="ابحث في المجموعة..." data-en-ph="Search collection...">
+            </div>
+            <label class="sr-only" for="sortSelect" data-ar="ترتيب حسب" data-en="Sort by">ترتيب حسب</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="newest" data-ar="الأحدث أولاً" data-en="Newest First">الأحدث أولاً</option>
+              <option value="price_asc" data-ar="السعر: من الأقل للأعلى" data-en="Price: Low to High">السعر: من الأقل للأعلى</option>
+              <option value="price_desc" data-ar="السعر: من الأعلى للأقل" data-en="Price: High to Low">السعر: من الأعلى للأقل</option>
+            </select>
           </div>
-          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- Products Grid (JS Rendered) -->
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Lookbook / Collection Story -->
+    <section class="section lookbook-section" id="lookbook">
+      <div class="container">
+        <div class="lookbook-layout">
+          <div class="lookbook-story reveal">
+            <span class="section-kicker" data-ar="قصة المجموعة · ٠٤" data-en="COLLECTION STORY · 04">قصة المجموعة · ٠٤</span>
+            <h2 class="section-title" data-ar="الخرسانة والكتان وضوء البحر الأحمر." data-en="Concrete, Linen &amp; Red Sea Light.">الخرسانة والكتان وضوء البحر الأحمر.</h2>
+            <p class="story-text" data-ar="استوحينا إصدار هذا الموسم من تباين العمارة الحديثة في جدة ودفء الرمال الساحلية. قصّات واسعة مدروسة تمنحك حرية الحركة، بدرجات العظمي والفحمي والتراكوتا الهادئة التي تنسجم معاً دون تكلّف." data-en="Inspired by the dialogue between Jeddah's quiet modern architecture and coastal sand tones. Relaxed proportions engineered for effortless layering in bone, charcoal, and warm desert terracotta.">
+              استوحينا إصدار هذا الموسم من تباين العمارة الحديثة في جدة ودفء الرمال الساحلية. قصّات واسعة مدروسة تمنحك حرية الحركة، بدرجات العظمي والفحمي والتراكوتا الهادئة التي تنسجم معاً دون تكلّف.
+            </p>
+            <div class="story-notes">
+              <div>
+                <span class="note-label" data-ar="لوحة الألوان" data-en="PALETTE">لوحة الألوان</span>
+                <div class="palette-dots" aria-hidden="true">
+                  <span style="background:#f2eee6"></span>
+                  <span style="background:#c9b8a3"></span>
+                  <span style="background:#9c5a3c"></span>
+                  <span style="background:#2e2d2b"></span>
+                </div>
+              </div>
+              <div>
+                <span class="note-label" data-ar="القصّة" data-en="SILHOUETTE">القصّة</span>
+                <p data-ar="واسعة ومعمارية مريحة" data-en="Boxy, Relaxed &amp; Tailored">واسعة ومعمارية مريحة</p>
+              </div>
+            </div>
+            <a href="#shop" class="btn btn-dark" data-nav-cat="new" data-ar="تسوّق إصدار الموسم" data-en="Shop the Capsule">تسوّق إصدار الموسم</a>
+          </div>
+
+          <div class="lookbook-gallery">
+            <figure class="look-item look-tall reveal">
+              <img src="assets/lookbook-1.webp" alt="VEYRA Editorial Lookbook 01" loading="lazy">
+              <figcaption data-ar="٠١ · ضوء الغروب — قصّات دافئة" data-en="01 · Golden Hour — Tailored Layers">٠١ · ضوء الغروب — قصّات دافئة</figcaption>
+            </figure>
+            <div class="look-stack">
+              <figure class="look-item reveal" style="--delay: 100ms">
+                <img src="assets/lookbook-2.webp" alt="VEYRA Editorial Lookbook 02" loading="lazy">
+                <figcaption data-ar="٠٢ · توازن الخطوط" data-en="02 · Clean Proportions">٠٢ · توازن الخطوط</figcaption>
+              </figure>
+              <figure class="look-item reveal" style="--delay: 180ms">
+                <img src="assets/lookbook-3.webp" alt="VEYRA Editorial Lookbook 03" loading="lazy">
+                <figcaption data-ar="٠٣ · أساسيات الفحمي" data-en="03 · Monochrome Structure">٠٣ · أساسيات الفحمي</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Values -->
+    <section class="section values-section" id="values">
+      <div class="container">
+        <div class="values-grid">
+          <article class="value-card reveal">
+            <span class="value-num">01</span>
+            <h3 data-ar="خامات طبيعية ثقيلة" data-en="Heavyweight Natural Fabrics">خامات طبيعية ثقيلة</h3>
+            <p data-ar="نعتمد قطناً ممشّطاً بوزن ٤٢٠ جم وكتاناً ناعماً عالي التهوية يحافظ على شكل القطعة وملمسها بعد كل غسلة." data-en="We work with 420 GSM combed cotton and breathable washed linen chosen to hold structure and soften over years of wear.">
+              نعتمد قطناً ممشّطاً بوزن ٤٢٠ جم وكتاناً ناعماً عالي التهوية يحافظ على شكل القطعة وملمسها بعد كل غسلة.
+            </p>
+          </article>
+
+          <article class="value-card reveal" style="--delay: 90ms">
+            <span class="value-num">02</span>
+            <h3 data-ar="إنتاج بكميات محدودة" data-en="Made in Small Batches">إنتاج بكميات محدودة</h3>
+            <p data-ar="نطلق مجموعاتنا في دفعات مدروسة من استوديو فيرا في جدة لتقليل الفائض والتركيز على دقة الخياطة والتفاصيل." data-en="Every drop is produced in measured small batches from our Jeddah studio, prioritizing tailoring precision over mass volume.">
+              نطلق مجموعاتنا في دفعات مدروسة من استوديو فيرا في جدة لتقليل الفائض والتركيز على دقة الخياطة والتفاصيل.
+            </p>
+          </article>
+
+          <article class="value-card reveal" style="--delay: 180ms">
+            <span class="value-num">03</span>
+            <h3 data-ar="استبدال واسترجاع مرن" data-en="Effortless 14-Day Returns">استبدال واسترجاع مرن</h3>
+            <p data-ar="استلام مباشر من باب منزلك في جدة وجميع مدن المملكة خلال ١٤ يوماً مع استبدال فوري للمقاسات المتوفرة." data-en="Doorstep courier pickup across Jeddah and all Saudi cities within 14 days, with straightforward size exchanges.">
+              استلام مباشر من باب منزلك في جدة وجميع مدن المملكة خلال ١٤ يوماً مع استبدال فوري للمقاسات المتوفرة.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shipping & Returns FAQ Accordion -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal">
+          <span class="section-kicker" data-ar="الخدمة والأسئلة الشائعة" data-en="CLIENT CARE &amp; FAQ">الخدمة والأسئلة الشائعة</span>
+          <h2 class="section-title" data-ar="الشحن، المقاسات، والاسترجاع." data-en="Shipping, Sizing &amp; Returns.">الشحن، المقاسات، والاسترجاع.</h2>
+          <p class="faq-lead" data-ar="كل ما تحتاج معرفته قبل إتمام طلبك داخل جدة أو أي مدينة في المملكة." data-en="Everything you need to know about delivery in Jeddah, nationwide shipping, sizing, and returns.">
+            كل ما تحتاج معرفته قبل إتمام طلبك داخل جدة أو أي مدينة في المملكة.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span data-ar="ما هي مدة وتكلفة الشحن داخل السعودية؟" data-en="How long does shipping take across Saudi Arabia?">ما هي مدة وتكلفة الشحن داخل السعودية؟</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel open">
+              <p data-ar="الشحن مجاني تماماً للطلبات التي تتجاوز ٣٠٠ ريال. للطلبات الأقل، رسوم التوصيل ٢٥ ريال. نوفر توصيلاً في نفس اليوم داخل جدة للطلبات قبل الساعة ٤ عصراً، وخلال ٢ إلى ٤ أيام عمل لباقي مدن المملكة." data-en="Shipping is complimentary on all orders over 300 SAR (25 SAR flat rate below 300 SAR). Same-day courier delivery is available in Jeddah for orders placed before 4 PM, and 2–4 business days across the rest of Saudi Arabia.">
+                الشحن مجاني تماماً للطلبات التي تتجاوز ٣٠٠ ريال. للطلبات الأقل، رسوم التوصيل ٢٥ ريال. نوفر توصيلاً في نفس اليوم داخل جدة للطلبات قبل الساعة ٤ عصراً، وخلال ٢ إلى ٤ أيام عمل لباقي مدن المملكة.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-ar="كيف أختار المقاس المناسب لقصّات فيرا؟" data-en="How do VEYRA silhouettes fit?">كيف أختار المقاس المناسب لقصّات فيرا؟</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <p data-ar="معظم قطع فيرا مصمّمة بقصّة مريحة أو أوفرسايز خفيفة. للحصول على المظهر المقصود، اختر مقاسك المعتاد. وإذا كنت تفضل قصّة أقرب للجسم، ننصح باختيار مقاس أصغر بدرجة واحدة." data-en="Most VEYRA garments feature a relaxed or slightly boxy drape. Take your true size for the intended editorial silhouette, or size down once for a closer fit.">
+                معظم قطع فيرا مصمّمة بقصّة مريحة أو أوفرسايز خفيفة. للحصول على المظهر المقصود، اختر مقاسك المعتاد. وإذا كنت تفضل قصّة أقرب للجسم، ننصح باختيار مقاس أصغر بدرجة واحدة.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-ar="ما هي سياسة الاستبدال والاسترجاع؟" data-en="What is your returns and exchange policy?">ما هي سياسة الاستبدال والاسترجاع؟</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <p data-ar="يمكنك طلب الاستبدال أو الاسترجاع خلال ١٤ يوماً من تاريخ الاستلام، بشرط أن تكون القطعة بحالتها الأصلية مع البطاقات. نرتب استلام الشحنة من عنوانك مباشرة." data-en="You may request a return or size exchange within 14 days of delivery, provided items are unworn with original tags attached. We arrange doorstep pickup directly from your address.">
+                يمكنك طلب الاستبدال أو الاسترجاع خلال ١٤ يوماً من تاريخ الاستلام، بشرط أن تكون القطعة بحالتها الأصلية مع البطاقات. نرتب استلام الشحنة من عنوانك مباشرة.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-ar="كيف تتم عملية إتمام الطلب؟" data-en="How does checkout work in this store?">كيف تتم عملية إتمام الطلب؟</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <p data-ar="أضف القطع التي ترغب بها إلى سلة التسوق بالمقاس واللون المطلوب، ثم اضغط على إتمام الطلب عبر واتساب ليتم تجهيز ملخص طلبك الكامل وإرساله مباشرة للتأكيد." data-en="Add your selected pieces, sizes, and colors to your bag, then click Checkout via WhatsApp to generate your complete order summary ready for confirmation.">
+                أضف القطع التي ترغب بها إلى سلة التسوق بالمقاس واللون المطلوب، ثم اضغط على إتمام الطلب عبر واتساب ليتم تجهيز ملخص طلبك الكامل وإرساله مباشرة للتأكيد.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-ar="كيف أعتني بالقطع القطنية الثقيلة والكتان؟" data-en="How should I care for heavyweight cotton and linen?">كيف أعتني بالقطع القطنية الثقيلة والكتان؟</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <p data-ar="يُنصح بالغسيل البارد على دورة لطيفة من الداخل للخارج وتجفيف القطع في الظل دون مجفف حراري للحفاظ على ثبات اللون وبنية القماش." data-en="Machine wash cold inside-out on a gentle cycle and line dry in the shade. Avoid high-heat tumble drying to preserve fabric structure and color depth.">
+                يُنصح بالغسيل البارد على دورة لطيفة من الداخل للخارج وتجفيف القطع في الظل دون مجفف حراري للحفاظ على ثبات اللون وبنية القماش.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Band -->
+    <section class="newsletter-section">
+      <div class="container newsletter-box reveal">
+        <div class="newsletter-copy">
+          <span class="section-kicker" data-ar="قائمة الإصدارات الخاصة" data-en="PRIVATE DROP LIST">قائمة الإصدارات الخاصة</span>
+          <h2 class="section-title" data-ar="كن أول من يصل للإصدار القادم." data-en="Early access to the next capsule.">كن أول من يصل للإصدار القادم.</h2>
+          <p data-ar="رسائل مختصرة فقط عند إطلاق الدفعات الجديدة أو إعادة توفر القطع المحدودة." data-en="Quiet dispatches only — early access when new small-batch drops and restocks arrive.">
+            رسائل مختصرة فقط عند إطلاق الدفعات الجديدة أو إعادة توفر القطع المحدودة.
+          </p>
+        </div>
+
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label for="newsletterEmail" class="sr-only" data-ar="البريد الإلكتروني" data-en="Email address">البريد الإلكتروني</label>
+          <div class="newsletter-input-row">
+            <input type="email" id="newsletterEmail" required placeholder="name@example.com" data-ar-ph="بريدك الإلكتروني" data-en-ph="Enter your email">
+            <button type="submit" class="btn btn-dark" data-ar="اشترك" data-en="Subscribe">اشترك</button>
+          </div>
+          <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
-    <div class="cart-head">
-      <span data-en="Your cart" data-ar="سلتك">Your cart</span>
-      <button class="btn" id="closeCart" data-en="Close" data-ar="إغلاق">Close</button>
-    </div>
-    <div class="cart-items" id="cartItems">
-      <p class="cart-empty" data-en="Your cart is empty." data-ar="سلتك فارغة.">Your cart is empty.</p>
-    </div>
-    <div class="cart-foot">
-      <div class="cart-total"><span data-en="Total" data-ar="الإجمالي">Total</span><strong id="cartTotal">0</strong> <small style="color:var(--tx-2)">SAR</small></div>
-      <button class="btn btn-primary" id="checkoutBtn" data-en="Checkout" data-ar="الدفع">Checkout</button>
-      <p class="cart-empty" id="cartMsg" style="margin-top:6px;font-size:0.8rem"></p>
-    </div>
-  </aside>
-
+  <!-- Editorial Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 NEXORA CODE</span>
-      <span><a href="../../index.html" data-en="NEXORA CODE" data-ar="نيكسورا كود">NEXORA CODE</a></span>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-wordmark" data-ar="فيرا" data-en="VEYRA">فيرا</span>
+          <p data-ar="أساسيات معاصرة وأزياء شارع مصمّمة في جدة. خامات طبيعية، قصّات هادئة، وإصدارات محدودة." data-en="Modern essentials and architectural streetwear designed in Jeddah. Natural fabrics, calm silhouettes, small-batch drops.">
+            أساسيات معاصرة وأزياء شارع مصمّمة في جدة. خامات طبيعية، قصّات هادئة، وإصدارات محدودة.
+          </p>
+          <span class="footer-loc" data-ar="جدة، المملكة العربية السعودية · العملة: الريال السعودي (SAR)" data-en="Jeddah, Saudi Arabia · Currency: Saudi Riyal (SAR)">جدة، المملكة العربية السعودية · العملة: الريال السعودي (SAR)</span>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4 data-ar="التسوّق" data-en="Shop">التسوّق</h4>
+            <a href="#shop" data-nav-cat="new" data-ar="وصل حديثاً" data-en="New In">وصل حديثاً</a>
+            <a href="#shop" data-nav-cat="men" data-ar="الرجال" data-en="Men">الرجال</a>
+            <a href="#shop" data-nav-cat="women" data-ar="النساء" data-en="Women">النساء</a>
+            <a href="#shop" data-nav-cat="accessories" data-ar="الإكسسوارات" data-en="Accessories">الإكسسوارات</a>
+          </div>
+          <div class="footer-col">
+            <h4 data-ar="العلامة" data-en="House">العلامة</h4>
+            <a href="#lookbook" data-ar="قصة المجموعة" data-en="Collection Story">قصة المجموعة</a>
+            <a href="#values" data-ar="الخامات والجودة" data-en="Materials &amp; Craft">الخامات والجودة</a>
+            <a href="#faq" data-ar="الشحن والاسترجاع" data-en="Shipping &amp; Returns">الشحن والاسترجاع</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 VEYRA · <span data-ar="جدة" data-en="Jeddah">جدة</span></span>
+        <a href="../../index.html" class="nexora-credit" data-ar="متجر تجريبي من تصميم نيكسورا — للعرض فقط" data-en="Concept store designed by NEXORA — demo only">متجر تجريبي من تصميم نيكسورا — للعرض فقط</a>
+      </div>
     </div>
   </footer>
 
-  <script src="../_shared/demo.js"></script>
-  <script>
-    (function () {
-      const waNum = '966505639904';
-      const waLink = document.getElementById('waLink');
-      const status = document.getElementById('formStatus');
-      const isAr = () => document.documentElement.lang === 'ar';
-      if (waLink) waLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent('Hello NEXORA, I would like to start an e-commerce store project.')}`;
+  <!-- Mobile Navigation Drawer -->
+  <aside class="drawer mobile-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer="mobileNavDrawer"></div>
+    <div class="drawer-panel drawer-start">
+      <div class="drawer-head">
+        <span class="brand-wordmark" data-ar="فيرا" data-en="VEYRA">فيرا</span>
+        <button type="button" class="icon-btn" data-close-drawer="mobileNavDrawer" aria-label="Close menu">×</button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="#shop" data-nav-cat="new" data-ar="وصل حديثاً" data-en="New In">وصل حديثاً</a>
+        <a href="#shop" data-nav-cat="men" data-ar="الرجال" data-en="Men">الرجال</a>
+        <a href="#shop" data-nav-cat="women" data-ar="النساء" data-en="Women">النساء</a>
+        <a href="#shop" data-nav-cat="accessories" data-ar="الإكسسوارات" data-en="Accessories">الإكسسوارات</a>
+        <a href="#lookbook" data-ar="الإطلالات" data-en="Lookbook">الإطلالات</a>
+        <a href="#values" data-ar="قيم العلامة" data-en="Brand Values">قيم العلامة</a>
+        <a href="#faq" data-ar="الشحن والأسئلة" data-en="Shipping &amp; FAQ">الشحن والأسئلة</a>
+      </nav>
+    </div>
+  </aside>
 
-      const products = [
-        { id: 'jacket', title: { en: 'Obsidian Jacket', ar: 'جاكيت أوبسيديان' }, price: 490, img: 'assets/jacket.webp' },
-        { id: 'chrono', title: { en: 'Minimal Chrono', ar: 'ساعة كرونو بسيطة' }, price: 680, img: 'assets/chrono.webp' },
-        { id: 'pack', title: { en: 'Carbon Pack', ar: 'حقيبة كربون' }, price: 360, img: 'assets/pack.webp' },
-        { id: 'tee', title: { en: 'Essential Tee', ar: 'تيشيرت أساسي' }, price: 120, img: 'assets/tee.webp' },
-        { id: 'hoodie', title: { en: 'Heavy Hoodie', ar: 'هودي ثقيل' }, price: 220, img: 'assets/hoodie.webp' },
-        { id: 'cap', title: { en: 'Logo Cap', ar: 'براند كابس' }, price: 95, img: 'assets/cap.webp' }
-      ];
-      const cart = [];
-      const elProducts = document.getElementById('products');
-      const elCount = document.getElementById('cartCount');
-      const elTotal = document.getElementById('cartTotal');
-      const elItems = document.getElementById('cartItems');
-      const elDrawer = document.getElementById('cartDrawer');
-      const elMsg = document.getElementById('cartMsg');
+  <!-- Product Quick-View Modal -->
+  <div class="modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle" aria-hidden="true">
+    <div class="modal-backdrop" id="qvBackdrop"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="qvClose" aria-label="Close">×</button>
+      <div class="qv-grid" id="qvContent"></div>
+    </div>
+  </div>
 
-      function t(key) { return isAr() ? key.ar : key.en; }
+  <!-- Wishlist Drawer -->
+  <aside class="drawer" id="wishlistDrawer" aria-hidden="true" role="dialog" aria-label="Wishlist">
+    <div class="drawer-backdrop" data-close-drawer="wishlistDrawer"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 data-ar="قائمة المفضلة" data-en="Saved Pieces">قائمة المفضلة</h3>
+        <button type="button" class="icon-btn" data-close-drawer="wishlistDrawer" aria-label="Close">×</button>
+      </div>
+      <div class="drawer-body" id="wishlistItems"></div>
+    </div>
+  </aside>
 
-      function renderProducts() {
-        elProducts.innerHTML = products.map(p => `
-          <article class="product">
-            <div class="thumb"><img src="${p.img}" alt="${t(p.title)}" loading="lazy"></div>
-            <div class="body">
-              <h3>${t(p.title)}</h3>
-              <span class="price">${p.price} SAR</span>
-              <button class="btn btn-primary add" data-id="${p.id}" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
-            </div>
-          </article>
-        `).join('');
-      }
-      function renderCart() {
-        elCount.textContent = String(cart.reduce((s, i) => s + i.qty, 0));
-        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-        elTotal.textContent = total.toLocaleString();
-        if (!cart.length) {
-          elItems.innerHTML = '<p class="cart-empty" data-en="Your cart is empty." data-ar="سلتك فارغة.">Your cart is empty.</p>';
-          return;
-        }
-        elItems.innerHTML = cart.map((i, idx) => `
-          <div class="cart-item">
-            <div>${t(i.title)} × <strong>${i.qty}</strong></div>
-            <span>${(i.price * i.qty).toLocaleString()} SAR</span>
-            <button class="btn" data-rem="${idx}" data-en="Remove" data-ar="إزالة">×</button>
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true" role="dialog" aria-label="Shopping bag">
+    <div class="drawer-backdrop" data-close-drawer="cartDrawer"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 data-ar="حقيبة التسوق" data-en="Shopping Bag">حقيبة التسوق</h3>
+        <button type="button" class="icon-btn" data-close-drawer="cartDrawer" aria-label="Close">×</button>
+      </div>
+
+      <!-- Free Shipping Progress Bar -->
+      <div class="shipping-meter" id="shippingMeter">
+        <p class="shipping-meter-text" id="shippingMeterText"></p>
+        <div class="shipping-bar-track">
+          <div class="shipping-bar-fill" id="shippingBarFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="cartItems"></div>
+
+      <div class="drawer-foot" id="cartFooter">
+        <div class="cart-summary-rows">
+          <div class="summary-row">
+            <span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span>
+            <strong id="cartSubtotal">0</strong>
           </div>
-        `).join('');
-      }
-      function openCart() { elDrawer.classList.add('open'); elDrawer.setAttribute('aria-hidden', 'false'); }
-      function closeCart() { elDrawer.classList.remove('open'); elDrawer.setAttribute('aria-hidden', 'true'); }
+          <div class="summary-row">
+            <span data-ar="الشحن" data-en="Shipping">الشحن</span>
+            <span id="cartShipping">—</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span data-ar="الإجمالي" data-en="Total">الإجمالي</span>
+            <strong id="cartTotal">0</strong>
+          </div>
+        </div>
+        <button type="button" class="btn btn-dark btn-block" id="whatsappCheckoutBtn" data-ar="إتمام الطلب عبر واتساب" data-en="Checkout via WhatsApp">إتمام الطلب عبر واتساب</button>
+        <p class="checkout-note" data-ar="يفتح واتساب بملخص طلبك الكامل دون الحاجة لبطاقة دفع." data-en="Opens WhatsApp with your full order summary — demo checkout.">يفتح واتساب بملخص طلبك الكامل دون الحاجة لبطاقة دفع.</p>
+      </div>
+    </div>
+  </aside>
 
-      elProducts.addEventListener('click', (e) => {
-        const btn = e.target.closest('.add');
-        if (!btn) return;
-        const p = products.find(x => x.id === btn.dataset.id);
-        const exist = cart.find(x => x.id === p.id);
-        if (exist) exist.qty += 1; else cart.push({ ...p, qty: 1 });
-        renderCart(); openCart();
-      });
-      elItems.addEventListener('click', (e) => {
-        const rem = e.target.closest('[data-rem]');
-        if (!rem) return;
-        cart.splice(Number(rem.dataset.rem), 1);
-        renderCart();
-      });
-      document.getElementById('openCart').addEventListener('click', openCart);
-      document.getElementById('closeCart').addEventListener('click', closeCart);
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
 
-      const checkoutBtn = document.getElementById('checkoutBtn');
-      checkoutBtn.addEventListener('click', () => {
-        if (!cart.length) { elMsg.textContent = isAr() ? 'السلة فارغة.' : 'Cart is empty.'; return; }
-        const lines = cart.map(i => `- ${t(i.title)} ×${i.qty} = ${(i.price * i.qty).toLocaleString()} SAR`).join('\n');
-        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-        window.open(`https://wa.me/${waNum}?text=${encodeURIComponent('VEYRA Order:\n' + lines + '\nTotal: ' + total.toLocaleString() + ' SAR')}`, '_blank', 'noopener,noreferrer');
-        elMsg.textContent = isAr() ? 'تم فتح واتساب للدفع.' : 'WhatsApp opened for payment.';
-        cart.length = 0; renderCart(); closeCart();
-      });
-
-      const form = document.getElementById('contactForm');
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const brief = document.getElementById('brief').value.trim();
-        if (!name || !email || !brief) { status.textContent = isAr() ? 'يرجى تعبئة الحقول.' : 'Please complete the fields.'; status.classList.add('error'); return; }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = isAr() ? 'بريد غير صحيح.' : 'Invalid email.'; status.classList.add('error'); return; }
-        const body = `Name: ${name}\nEmail: ${email}\n\n${brief}`;
-        window.location.href = `mailto:nxoracode@gmail.com?subject=${encodeURIComponent('NEXORA E-commerce Inquiry')}&body=${encodeURIComponent(body)}`;
-        status.classList.remove('error');
-        status.textContent = isAr() ? 'تم تجهيز الطلب للبريد.' : 'Inquiry prepared for your email client.';
-        form.reset();
-      });
-
-      renderProducts(); renderCart();
-    })();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>

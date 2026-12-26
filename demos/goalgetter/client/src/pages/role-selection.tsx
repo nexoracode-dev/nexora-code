@@ -34,27 +34,27 @@ export default function RoleSelection() {
       </div>
 
       {/* Center Content */}
-      <div className="flex-1 flex items-center justify-center px-4 relative z-10">
+      <div className="flex-1 flex items-center justify-center px-4 py-12 sm:py-16 relative z-10 overflow-x-hidden">
         <div className="w-full max-w-4xl">
           {/* Main Header */}
-          <div className="text-center mb-12">
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="flex items-center gap-3">
-                <div className="w-16 h-16 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center shadow-xl">
-                  <HandHeart className="w-8 h-8 text-white" />
+          <div className="text-center mb-8 sm:mb-12">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-5">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center shadow-xl shrink-0">
+                  <HandHeart className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
                 </div>
                 <div className="text-right">
-                  <h1 className="text-3xl font-bold text-white">المنصة الوطنية</h1>
-                  <p className="text-lg text-teal-200">للعمل التطوعي</p>
+                  <h1 className="text-xl sm:text-3xl font-bold text-white">المنصة الوطنية</h1>
+                  <p className="text-sm sm:text-lg text-teal-200">للعمل التطوعي</p>
                 </div>
               </div>
-              <div className="w-px h-16 bg-white/30 mx-4" />
+              <div className="hidden sm:block w-px h-16 bg-white/30 mx-2" />
               <div className="text-left">
-                <h1 className="text-3xl font-bold text-white">VolunteerLink</h1>
-                <p className="text-lg text-teal-200">National Platform</p>
+                <h1 className="text-xl sm:text-3xl font-bold text-white">VolunteerLink</h1>
+                <p className="text-sm sm:text-lg text-teal-200">National Platform</p>
               </div>
             </div>
-            <p className="text-xl text-white/90 max-w-2xl mx-auto">
+            <p className="text-base sm:text-xl text-white/90 max-w-2xl mx-auto px-2">
               {currentLanguage.code === 'ar' 
                 ? 'اختر نوع حسابك للدخول إلى المنصة الوطنية للعمل التطوعي' 
                 : 'Choose your account type to access the National Volunteer Platform'
