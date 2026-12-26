@@ -1566,6 +1566,18 @@ html[dir="rtl"] .step-line {
 
 .field select option { background: #0d1117; color: var(--tx-1); }
 
+/* Keep browser autofill dark & on-brand (no light-blue flash) */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus,
+.field textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--tx-1);
+  caret-color: var(--tx-1);
+  -webkit-box-shadow: 0 0 0 1000px #0d1117 inset;
+  box-shadow: 0 0 0 1000px #0d1117 inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
 .field input:focus,
 .field select:focus,
 .field textarea:focus {

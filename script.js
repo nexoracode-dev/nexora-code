@@ -711,8 +711,11 @@
         submitSpan.textContent = currentLang === 'ar' ? 'جاري الإرسال...' : 'Sending...';
       }
       try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 12000);
         const res = await fetch(FORM_SUBMIT_ENDPOINT, {
           method: 'POST',
+          signal: ctrl.signal,
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             name: vals.name,
@@ -728,6 +731,7 @@
             message: vals.brief
           })
         });
+        clearTimeout(timer);
         const data = await res.json().catch(() => ({}));
         const ok = res.ok && (data.success === true || data.success === 'true' || Object.keys(data).length === 0);
         if (!ok) throw new Error(data.message || 'Form submission failed');
@@ -739,10 +743,25 @@
         );
         form.reset();
       } catch (err) {
+        // Graceful fallback: never leave the visitor at a dead end — open a prefilled email draft
+        const mailSubject = encodeURIComponent(`NEXORA CODE — ${vals.service} (${vals.name})`);
+        const mailBody = encodeURIComponent(
+          [
+            `${currentLang === 'ar' ? 'الاسم' : 'Name'}: ${vals.name}`,
+            `${currentLang === 'ar' ? 'البريد' : 'Email'}: ${vals.email}`,
+            vals.company ? `${currentLang === 'ar' ? 'العلامة/الشركة' : 'Company'}: ${vals.company}` : null,
+            `${currentLang === 'ar' ? 'الخدمة' : 'Service'}: ${vals.service}`,
+            vals.budget ? `${currentLang === 'ar' ? 'الميزانية' : 'Budget'}: ${vals.budget}` : null,
+            vals.timeline ? `${currentLang === 'ar' ? 'موعد البدء' : 'Start'}: ${vals.timeline}` : null,
+            '',
+            vals.brief
+          ].filter((l) => l !== null).join('\n')
+        );
+        window.location.href = `mailto:nxoracode@gmail.com?subject=${mailSubject}&body=${mailBody}`;
         setStatus(
           currentLang === 'ar'
-            ? 'تعذر إرسال الطلب حالياً. يمكنك المحاولة مجدداً أو الإرسال مباشرة عبر واتساب.'
-            : 'Could not send your inquiry right now. Please try again or send directly via WhatsApp.',
+            ? 'تعذر الإرسال المباشر، فتحنا لك رسالة بريد جاهزة بالتفاصيل — أو أرسلها عبر واتساب.'
+            : 'Direct send was unavailable — we opened a ready email draft with your details, or use WhatsApp.',
           'error'
         );
       } finally {
