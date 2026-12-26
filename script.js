@@ -286,7 +286,6 @@
       const liveLabel = lang === 'ar' ? 'معاينة حية ↗' : 'Live Demo ↗';
 
       if (p.featured) {
-        const featuredEyebrow = lang === 'ar' ? 'المشروع الاستعراضي الرئيسي' : 'FEATURED SHOWCASE PROJECT';
         const featuredLiveLabel = lang === 'ar' ? 'تجربة الموقع الحي ↗' : 'Launch Live Demo ↗';
         const featuredCaseLabel = lang === 'ar' ? 'استعراض دراسة الحالة' : 'Explore Case Study';
         const gallery = Array.isArray(p.featuredGallery) && p.featuredGallery.length
@@ -299,7 +298,6 @@
             <div class="featured-visual-col">
               <a href="${p.liveUrl || `case-study.html?project=${p.id}`}" class="portfolio-media featured-main-media" ${p.liveUrl ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${t(p.name)}">
                 <img src="${gallery[0].src}" alt="${t(p.name)} preview" class="featured-main-img" loading="eager">
-                <span class="demo-badge featured-pill">${t(p.badge)}</span>
               </a>
               ${gallery.length > 1 ? `
                 <div class="featured-thumbs" role="tablist" aria-label="${lang === 'ar' ? 'معاينة شاشات المشروع' : 'Project screens preview'}">
@@ -315,10 +313,6 @@
             </div>
 
             <div class="portfolio-body">
-              <div class="featured-kicker-row">
-                <span class="featured-kicker"><span class="kicker-dot" aria-hidden="true"></span>${featuredEyebrow}</span>
-                <span class="portfolio-status">${t(p.status)}</span>
-              </div>
               <div class="featured-title-group">
                 <span class="project-cat">${t(p.category)}</span>
                 <h3>${t(p.name)}</h3>
@@ -344,12 +338,10 @@
         <article class="portfolio-card">
           <a href="case-study.html?project=${p.id}" class="portfolio-media" aria-label="${t(p.name)}">
             <img src="${p.images.desktop}" alt="${t(p.name)} preview" loading="lazy">
-            <span class="demo-badge${p.isActualProject ? ' is-actual' : ''}">${t(p.badge)}</span>
           </a>
           <div class="portfolio-body">
             <div class="portfolio-meta">
               <span class="project-cat">${t(p.category)}</span>
-              <span class="portfolio-status">${t(p.status)}</span>
             </div>
             <h3>${t(p.name)}</h3>
             <p class="portfolio-desc">${t(p.shortDesc)}</p>
