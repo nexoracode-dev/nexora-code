@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>NEXORA CODE — Digital Studio | Building the Next Digital Era</title>
   <meta name="description" content="NEXORA is an independent digital studio crafting bespoke websites, restaurant platforms, e-commerce stores, booking systems, web applications, and AI digital solutions.">
   <meta name="keywords" content="NEXORA, digital studio, web design, web development, e-commerce, booking systems, AI digital solutions, Arabic English websites">
@@ -403,14 +405,15 @@
           </div>
 
           <form class="project-form" id="projectForm" novalidate>
+            <input type="text" name="_honey" id="formHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none">
             <div class="form-row">
               <div class="field">
                 <label for="clientName" data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
-                <input id="clientName" name="name" type="text" required placeholder="Your name" data-en-ph="Your name" data-ar-ph="اسمك الكريم">
+                <input id="clientName" name="name" type="text" maxlength="100" required placeholder="Your name" data-en-ph="Your name" data-ar-ph="اسمك الكريم">
               </div>
               <div class="field">
                 <label for="clientEmail" data-en="Email Address" data-ar="البريد الإلكتروني">Email Address</label>
-                <input id="clientEmail" name="email" type="email" required placeholder="you@company.com" data-en-ph="you@company.com" data-ar-ph="بريدك الإلكتروني">
+                <input id="clientEmail" name="email" type="email" maxlength="150" required placeholder="you@company.com" data-en-ph="you@company.com" data-ar-ph="بريدك الإلكتروني">
               </div>
             </div>
 
@@ -429,7 +432,7 @@
               </div>
               <div class="field">
                 <label for="companyName" data-en="Brand / Company (Optional)" data-ar="النشاط / العلامة التجارية (اختياري)">Brand / Company (Optional)</label>
-                <input id="companyName" name="company" type="text" placeholder="Brand name" data-en-ph="Brand name" data-ar-ph="اسم العلامة التجارية">
+                <input id="companyName" name="company" type="text" maxlength="100" placeholder="Brand name" data-en-ph="Brand name" data-ar-ph="اسم العلامة التجارية">
               </div>
             </div>
 
@@ -457,7 +460,7 @@
 
             <div class="field">
               <label for="projectBrief" data-en="Project Brief" data-ar="تفاصيل المشروع">Project Brief</label>
-              <textarea id="projectBrief" name="brief" rows="4" required placeholder="Tell us about your goals, pages, or target launch date..." data-en-ph="Tell us about your goals, pages, or target launch date..." data-ar-ph="اكتب أهداف مشروعك، المميزات المطلوبة، أو الموعد المتوقع للإطلاق..."></textarea>
+              <textarea id="projectBrief" name="brief" rows="4" maxlength="2000" required placeholder="Tell us about your goals, pages, or target launch date..." data-en-ph="Tell us about your goals, pages, or target launch date..." data-ar-ph="اكتب أهداف مشروعك، المميزات المطلوبة، أو الموعد المتوقع للإطلاق..."></textarea>
             </div>
 
             <p class="form-note" data-en="Quotes cover design, development, and launch setup; domains and hosting (when needed) are registered directly under the client's name." data-ar="التكلفة تشمل التصميم والتطوير والربط؛ ويُسجّل الدومين والاستضافة (إن وجدت) باسم العميل مباشرة لضمان ملكيته الكاملة.">

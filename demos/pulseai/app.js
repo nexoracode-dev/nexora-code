@@ -741,12 +741,21 @@
     }
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function renderChatMessages() {
     const box = document.getElementById('chatMessages');
     if (!box) return;
     box.innerHTML = chatHistory.map((m) => `
       <div class="chat-bubble ${m.from}">
-        <div>${m.raw ? m.raw : t(m.ar, m.en)}</div>
+        <div>${m.raw ? escapeHtml(m.raw) : t(m.ar, m.en)}</div>
         <span class="chat-bubble-meta">${m.from === 'bot' ? t('رد محاكى', 'Simulated reply') : t('أنت', 'You')}</span>
       </div>
     `).join('');

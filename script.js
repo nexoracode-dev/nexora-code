@@ -679,6 +679,28 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearInvalidFields();
+
+      // Anti-bot Honeypot check
+      const honey = document.getElementById('formHoney');
+      if (honey && honey.value.trim() !== '') {
+        form.reset();
+        return;
+      }
+
+      // Client-side rate limit (45s cooldown between successful submissions)
+      const nowMs = Date.now();
+      const lastSubmit = Number(localStorage.getItem('nexora_last_submit') || 0);
+      if (lastSubmit && nowMs - lastSubmit < 45000) {
+        const waitSec = Math.ceil((45000 - (nowMs - lastSubmit)) / 1000);
+        setStatus(
+          currentLang === 'ar'
+            ? `يرجى الانتظار ${waitSec} ثانية قبل إرسال طلب جديد.`
+            : `Please wait ${waitSec}s before sending another inquiry.`,
+          'error'
+        );
+        return;
+      }
+
       const vals = getBriefValues();
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -724,6 +746,7 @@
             _subject: `NEXORA CODE — New Inquiry: ${vals.service} (${vals.name})`,
             _template: 'table',
             _captcha: 'false',
+            _honey: '',
             service: vals.service,
             company: vals.company || '—',
             budget: vals.budget || (currentLang === 'ar' ? 'لم تتحدد بعد' : 'Not decided yet'),
@@ -735,6 +758,7 @@
         const data = await res.json().catch(() => ({}));
         const ok = res.ok && (data.success === true || data.success === 'true' || Object.keys(data).length === 0);
         if (!ok) throw new Error(data.message || 'Form submission failed');
+        localStorage.setItem('nexora_last_submit', String(Date.now()));
         setStatus(
           currentLang === 'ar'
             ? 'تم استلام طلب مشروعك بنجاح! سنراجع التفاصيل ونرد عليك قريباً.'
